@@ -7,9 +7,6 @@ export const STORAGE_NAMESPACE = CHANNEL.storageNamespace;
 
 export const STORAGE_KEYS = {
   locale: key("locale"),
-  localeAutoSelected: key("locale-auto-selected"),
-  localeSeenMatch: key("locale-seen-match"),
-  localeSwitchedFrom: key("locale-switched-from"),
   localeOfferDismissed: key("locale-offer-dismissed"),
   provider: key("provider"),
   endpoints: key("endpoints"),
@@ -51,9 +48,6 @@ const NON_DISPOSABLE_TIERS: Partial<Record<keyof typeof STORAGE_KEYS, Exclude<St
   rescueClaimedDay: "critical",
   modelRecords: "critical",
   locale: "preference",
-  localeAutoSelected: "preference",
-  localeSeenMatch: "preference",
-  localeSwitchedFrom: "preference",
   localeOfferDismissed: "preference",
   provider: "preference",
   recentTargetLanguages: "preference",

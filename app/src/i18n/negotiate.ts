@@ -124,3 +124,5 @@ export function matchInterfaceLocale(preferences: readonly string[], supported: 
   }
   return fallback;
 }
+
+export const visitLocale = (browserMatch: string | undefined, chosen: string | undefined, fallback: string): string => browserMatch || chosen || fallback;

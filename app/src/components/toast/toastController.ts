@@ -1,4 +1,4 @@
-export const TOAST_PRIORITY = { background: 0, info: 1, warning: 2, critical: 3 } as const;
+export const TOAST_PRIORITY = { suggestion: 0, background: 1, info: 2, warning: 3, critical: 4 } as const;
 
 export const PERSISTENT = Number.POSITIVE_INFINITY;
 

@@ -4,15 +4,13 @@ export interface LocaleGateOptions {
   supported: readonly string[];
   fallback: string;
   storageKey: string;
-  seenMatchKey: string;
 }
 
-export function renderLocaleResolver({ supported, fallback, storageKey, seenMatchKey }: LocaleGateOptions): string {
+export function renderLocaleResolver({ supported, fallback, storageKey }: LocaleGateOptions): string {
   const data = {
     supported,
     fallback,
     storageKey,
-    seenMatchKey,
     legacyScripts: LEGACY_SCRIPTS,
     traditionalRegions: TRADITIONAL_REGIONS,
     aliases: LANGUAGE_ALIASES,
@@ -77,13 +75,11 @@ export function renderLocaleResolver({ supported, fallback, storageKey, seenMatc
     return "";
   }
   var browserMatch = matchBrowser();
+  if (browserMatch) return browserMatch;
   try {
-    var choice = localStorage.getItem(config.storageKey);
-    if (config.supported.indexOf(choice) !== -1) {
-      var seenMatch = localStorage.getItem(config.seenMatchKey);
-      if (!browserMatch || browserMatch === choice || seenMatch === null || browserMatch === seenMatch) return choice;
-    }
+    var chosen = localStorage.getItem(config.storageKey);
+    if (config.supported.indexOf(chosen) !== -1) return chosen;
   } catch (error) {}
-  return browserMatch || config.fallback;
+  return config.fallback;
 })(${JSON.stringify(data)})`;
 }

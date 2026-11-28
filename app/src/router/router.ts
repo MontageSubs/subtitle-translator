@@ -2,7 +2,6 @@ import { LocaleCode, isLocaleCode, detectPreferredLocale, loadLocale, setLocale 
 import { LOCALE_SWITCH_SELECTOR } from '../config/localeSwitch';
 import { PAGE_IDS, PageId } from "./router.pages";
 import { NESTED_CHANNEL_PATHS } from '../config/channel';
-import { reconcileVisit } from '../i18n/localePreference';
 import { HOME_PAGE_ID, routePath, pageRoutePath } from '../render/paths';
 
 
@@ -89,13 +88,6 @@ async function dispatch(): Promise<void> {
   pendingScrollReset = false;
   if (canonicalPath) {
     history.replaceState(null, "", canonicalPath + location.search + location.hash);
-  }
-  if (!currentRoute) {
-    const upgraded = reconcileVisit(route.locale);
-    if (upgraded) {
-      location.replace(buildPath(upgraded, route.page, route.rest) + location.search + location.hash);
-      return;
-    }
   }
   if (currentRoute && route.locale !== currentRoute.locale) {
     location.reload();

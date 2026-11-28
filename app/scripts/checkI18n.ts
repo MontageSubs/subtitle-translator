@@ -1,8 +1,7 @@
 import { runInNewContext } from "node:vm";
 import { DEFAULT_LOCALE, LocaleCode } from "../src/i18n/locales.config";
 import { isInjectedMarkup } from "../src/i18n/injectedMarkup";
-import { matchInterfaceLocale } from "../src/i18n/negotiate";
-import { preferredLocaleOf } from "../src/i18n/preferenceRules";
+import { matchInterfaceLocale, visitLocale } from "../src/i18n/negotiate";
 import { isPluralKey, pluralBaseKey, pluralCategoriesOf, pluralKey } from "../src/i18n/plural";
 import { renderLocaleResolver } from "../vite-plugins/i18n/localeGate";
 import { discoverLocales, isLocaleFile, localeFileNames, readLocaleDictionary } from "../vite-plugins/i18n/locales";
@@ -70,19 +69,15 @@ function auditLocale(locale: LocaleCode, reference: Dictionary, groups: Map<stri
 function auditGateParity(): string[] {
   const supportedSets = [discoverLocales(), ["en", "zh-Hans", "zh-Hant", "pt-BR", "pt-PT", "nb", "sr-Cyrl", "sr-Latn", "ar", "fil"]];
   return supportedSets.flatMap((supported) => {
-    const resolver = renderLocaleResolver({ supported, fallback: DEFAULT_LOCALE, storageKey: "choice", seenMatchKey: "seen" });
-    const stored = [null, ...GATE_STORED_VALUES.filter((value) => supported.includes(value))];
-    return GATE_SAMPLE_TAGS.flatMap((tag) => {
-      const browserMatch = matchInterfaceLocale([tag], supported, "");
-      return stored.flatMap((choice) =>
-        [null, "", ...stored.slice(1), browserMatch].flatMap((seenMatch) => {
-          const memory: Record<string, string | null> = { choice, seen: seenMatch };
-          const gate = runInNewContext(resolver, { navigator: { languages: [tag] }, localStorage: { getItem: (key: string) => memory[key] } });
-          const runtime = preferredLocaleOf({ choice, seenMatch, browserMatch }) || DEFAULT_LOCALE;
-          return gate === runtime ? [] : [`gate/runtime mismatch for "${tag}" (choice ${choice}, seen ${seenMatch}) in [${supported}]: ${gate} vs ${runtime}`];
-        }),
-      );
-    });
+    const resolver = renderLocaleResolver({ supported, fallback: DEFAULT_LOCALE, storageKey: "choice" });
+    const choices = [undefined, ...GATE_STORED_VALUES.filter((value) => supported.includes(value))];
+    return GATE_SAMPLE_TAGS.flatMap((tag) =>
+      choices.flatMap((chosen) => {
+        const gate = runInNewContext(resolver, { navigator: { languages: [tag] }, localStorage: { getItem: () => chosen ?? null } });
+        const runtime = visitLocale(matchInterfaceLocale([tag], supported, ""), chosen, DEFAULT_LOCALE);
+        return gate === runtime ? [] : [`gate/runtime mismatch for "${tag}" (choice ${chosen}) in [${supported}]: ${gate} vs ${runtime}`];
+      }),
+    );
   });
 }
 

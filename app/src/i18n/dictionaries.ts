@@ -39,6 +39,8 @@ async function fetchDictionary(url: string): Promise<LocaleDictionary | undefine
   return dictionary && typeof dictionary === "object" ? (dictionary as LocaleDictionary) : undefined;
 }
 
+export const hasDictionary = (locale: LocaleCode): boolean => dictionaries.has(locale);
+
 export function loadLocale(locale: LocaleCode): Promise<void> {
   const url = localePacks[locale];
   if (dictionaries.has(locale) || !url) return Promise.resolve();

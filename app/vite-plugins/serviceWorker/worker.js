@@ -24,6 +24,7 @@ const slotKey = (id) => new URL(`__slot__/${id}`, SCOPE).href;
 const directoryUrl = (path) => new URL(path.replace(/(^|\/)index\.html$/, "$1"), SCOPE).href;
 const isLocaleGroup = (group) => group.startsWith(LOCALE_GROUP_PREFIX);
 const localeOfGroup = (group) => group.slice(LOCALE_GROUP_PREFIX.length);
+const isLocalePack = (url, group) => isLocaleGroup(group) && url === new URL(`locales/${localeOfGroup(group)}.json`, SCOPE).href;
 const isChineseLocaleGroup = (group) => isLocaleGroup(group) && /^zh(-|$)/i.test(localeOfGroup(group));
 
 let slotsPromise = null;
@@ -328,7 +329,7 @@ async function serve(event) {
   url.search = "";
   url.hash = "";
   const { response, group, missingHash } = await lookup(url.href).catch(() => ({}));
-  if (group) event.waitUntil(markUsed(group, missingHash !== undefined).catch(() => {}));
+  if (group && !isLocalePack(url.href, group)) event.waitUntil(markUsed(group, missingHash !== undefined).catch(() => {}));
   if (response) return response;
   const live = await fetch(event.request);
   if (missingHash && live.ok) event.waitUntil(cacheFetched(missingHash, live.clone()).catch(() => {}));

@@ -170,7 +170,7 @@ export function mountShell(root: HTMLElement): ShellHandle {
     measureCompactLayout();
     mountNoticeBanner(shell);
     setBannerLocale(ctx.locale);
-    syncLocaleOffer(route);
+    void syncLocaleOffer(route);
   }
 
   return { outlet, update };
