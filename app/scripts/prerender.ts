@@ -7,7 +7,7 @@ import type { CrawlRestriction } from "../src/config/crawlPolicy";
 import { resolveSiteConfig } from "../src/config/site";
 import { DEFAULT_LOCALE, LocaleCode } from "../src/i18n/locales.config";
 import { HOME_PAGE_ID } from "../src/render/paths";
-import { renderLanguageGatewayPage } from "./prerenderTemplates";
+import { renderLanguageGatewayPage, renderRedirectPage } from "./prerenderTemplates";
 import { resolveBuildChannel } from "../vite-plugins/channel";
 import { discoverLocales, readNativeName } from "../vite-plugins/i18n/locales";
 import { packPath } from "../vite-plugins/i18n/localePacks";
@@ -137,21 +137,49 @@ function writeScriptOnlyPages({ ssr, assetsHtml }: Prerender, locale: LocaleCode
   }
 }
 
-function writeGatewayPages({ ssr }: Prerender): void {
+type GatewayWriter = (subPath: string, canonicalSubPath?: string, restrictions?: readonly CrawlRestriction[], locales?: readonly LocaleCode[], defaultLocale?: LocaleCode) => string;
+
+function publishedLocalesOf(pages: readonly { locale: LocaleCode }[]): { published: LocaleCode[]; primary: LocaleCode } {
+  const published = LOCALES.filter((locale) => pages.some((page) => page.locale === locale));
+  return { published, primary: published.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : published[0] };
+}
+
+function writeRedirectPages({ ssr }: Prerender, gateway: GatewayWriter): void {
+  const brand = ssr.translate(DEFAULT_LOCALE, "app.brand");
+  const shortName = ssr.metadata(DEFAULT_LOCALE, "app.shortName") ?? brand;
+  for (const { from, to } of ssr.docRedirects) {
+    const targets = ssr.docPages.filter((page) => page.slug === to);
+    const { published, primary } = publishedLocalesOf(targets);
+    const { route, restrictions } = targets.find((page) => page.locale === primary) as (typeof targets)[number];
+    const targetSegments = route && route !== "docs" ? [route] : ["docs", to];
+    for (const locale of LOCALES) {
+      const targetLocale = published.includes(locale) ? locale : primary;
+      const targetTitle = (targets.find((page) => page.locale === targetLocale) as (typeof targets)[number]).title;
+      writePage([locale, "docs", from], renderRedirectPage({ basePath: BASE_PATH, siteUrl: SITE_URL, locale: targetLocale, targetPath: `${[targetLocale, ...targetSegments].join("/")}/`, targetTitle, brand, shortName, indexable: CHANNEL.indexable }));
+    }
+    const targetSubPath = `${targetSegments.join("/")}/`;
+    writePage(["docs", from], gateway(targetSubPath, targetSubPath, restrictions, published, primary));
+  }
+}
+
+function writeGatewayPages(prerender: Prerender): void {
+  const { ssr } = prerender;
   const localeNames = Object.fromEntries(LOCALES.map((loc) => [loc, readNativeName(loc)]));
   const brand = ssr.translate(DEFAULT_LOCALE, "app.brand");
-  const gateway = (subPath: string, canonicalSubPath = subPath, restrictions: readonly CrawlRestriction[] = []) =>
-    renderLanguageGatewayPage({ basePath: BASE_PATH, siteUrl: SITE_URL, subPath, canonicalSubPath, brand, shortName: ssr.metadata(DEFAULT_LOCALE, "app.shortName") ?? brand, locales: LOCALES, defaultLocale: DEFAULT_LOCALE, storageKey: storageKeyOf(CHANNEL, "locale"), seenMatchKey: storageKeyOf(CHANNEL, "locale-seen-match"), indexable: CHANNEL.indexable, restrictions, localeNames });
+  const gateway: GatewayWriter = (subPath, canonicalSubPath = subPath, restrictions = [], locales = LOCALES, defaultLocale = DEFAULT_LOCALE) =>
+    renderLanguageGatewayPage({ basePath: BASE_PATH, siteUrl: SITE_URL, subPath, canonicalSubPath, brand, shortName: ssr.metadata(DEFAULT_LOCALE, "app.shortName") ?? brand, locales, defaultLocale, storageKey: storageKeyOf(CHANNEL, "locale"), seenMatchKey: storageKeyOf(CHANNEL, "locale-seen-match"), indexable: CHANNEL.indexable, restrictions, localeNames });
   for (const segment of GATEWAY_SEGMENTS) {
     const restrictions = ssr.staticPages[segment]?.find((page) => page.locale === DEFAULT_LOCALE)?.restrictions ?? ssr.PAGE_CRAWL_RESTRICTIONS[segment];
     writePage([segment], gateway(`${segment}/`, `${segment}/`, restrictions));
   }
   writePage(["docs"], gateway("docs/"));
   for (const slug of new Set(ssr.docPages.map((page) => page.slug))) {
-    const source = ssr.docPages.find((page) => page.slug === slug && page.locale === DEFAULT_LOCALE);
-    const route = source?.route;
-    writePage(["docs", slug], gateway(`docs/${slug}/`, route && route !== "docs" ? `${route}/` : `docs/${slug}/`, source?.restrictions));
+    const pages = ssr.docPages.filter((page) => page.slug === slug);
+    const { published, primary } = publishedLocalesOf(pages);
+    const { route, restrictions } = pages.find((page) => page.locale === primary) as (typeof pages)[number];
+    writePage(["docs", slug], gateway(`docs/${slug}/`, route && route !== "docs" ? `${route}/` : `docs/${slug}/`, restrictions, published, primary));
   }
+  writeRedirectPages(prerender, gateway);
 }
 
 async function main(): Promise<void> {

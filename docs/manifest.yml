@@ -19,6 +19,12 @@
 #                comparators: <  <=  >  >=  =   separated by spaces, all must match
 #                examples: "<1.1.8"   ">1.1.8"   ">=1.0.0 <1.2.0"
 #
+# redirect: an entry with "from" and "to" instead of "slug" records a document that has moved.
+#   from:      the old slug, which must not be a published slug; no file is kept under docs/<from>/
+#   to:        the slug of the published document that replaces it
+#              Every locale gets a redirect page at <locale>/docs/<from>/. Without a locale, <from>
+#              shows the language picker and then leads to the new document.
+#
 # The announcement document updates in open pages without a new app version.
 # All other documents update with the app.
 
@@ -79,3 +85,5 @@
 - slug: about
   route: about
   category: general
+- from: abuse-protection
+  to: quotas-and-verification

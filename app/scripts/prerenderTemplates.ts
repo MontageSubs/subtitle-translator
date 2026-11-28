@@ -6,6 +6,7 @@ import { robotsMetaTag } from "../src/config/robots";
 import { renderIconLinks } from "../src/render/iconLinks";
 import { appleTouchIconHref } from "../vite-plugins/iconLinks";
 import type { CrawlRestriction } from "../src/config/crawlPolicy";
+import { LocaleCode, localeDirection } from "../src/i18n/locales.config";
 
 export interface GatewayPageOptions {
   basePath: string;
@@ -47,6 +48,42 @@ export function renderLanguageGatewayPage({ basePath, siteUrl, subPath, canonica
 </head>
 <body>
   ${gateBlock}
+</body>
+</html>`;
+}
+
+export interface RedirectPageOptions {
+  basePath: string;
+  siteUrl: string;
+  locale: LocaleCode;
+  targetPath: string;
+  targetTitle: string;
+  brand: string;
+  shortName: string;
+  indexable: boolean;
+}
+
+export function renderRedirectPage({ basePath, siteUrl, locale, targetPath, targetTitle, brand, shortName, indexable }: RedirectPageOptions): string {
+  const normalizedBase = basePath.endsWith("/") ? basePath : `${basePath}/`;
+  const cleanTarget = targetPath.replace(/^\/+/, "");
+  const href = `${normalizedBase}${cleanTarget}`;
+  const canonical = `${siteUrl.replace(/\/$/, "")}/${cleanTarget}`;
+  return `<!doctype html>
+<html lang="${locale}" dir="${localeDirection(locale)}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(targetTitle)}</title>
+  ${robotsMetaTag(indexable)}
+  <link rel="canonical" href="${canonical}" />
+  <meta http-equiv="refresh" content="0; url=${escapeHtml(href)}" />
+  <meta name="application-name" content="${escapeHtml(brand)}" />
+  <meta name="apple-mobile-web-app-title" content="${escapeHtml(shortName)}" />
+  ${renderIconLinks(normalizedBase, appleTouchIconHref())}
+  <script>location.replace(${JSON.stringify(href)} + location.search + location.hash);</script>
+</head>
+<body>
+  <p><a href="${escapeHtml(href)}">${escapeHtml(targetTitle)}</a></p>
 </body>
 </html>`;
 }

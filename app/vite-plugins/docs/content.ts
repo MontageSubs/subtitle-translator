@@ -5,7 +5,7 @@ import { load } from "js-yaml";
 import { CRAWL_RESTRICTIONS, type CrawlRestriction } from "../../src/config/crawlPolicy";
 import { repoFileUrl, SiteConfig } from "../../src/config/site";
 import { escapeHtml } from "../../src/utils/escapeHtml";
-import type { Announcement, BannerConfig, BannerTone, DocPage, DocsContent, StaticPage } from "../../src/types/docs";
+import type { Announcement, BannerConfig, BannerTone, DocPage, DocRedirect, DocsContent, StaticPage } from "../../src/types/docs";
 import { ANNOUNCEMENT_SLUG } from "../../src/config/announcement";
 import { assertVersionRange } from "../../src/utils/versionRange";
 import { readLocaleText } from "../i18n/locales";
@@ -32,6 +32,28 @@ interface ManifestEntry {
   restrict?: string | string[];
   banner?: { tone?: BannerTone; versions?: string };
   title?: Record<string, string>;
+}
+
+interface RedirectEntry {
+  from: string;
+  to: string;
+}
+
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+const isRedirectEntry = (entry: ManifestEntry | RedirectEntry): entry is RedirectEntry => "from" in entry;
+
+function redirectsOf(entries: readonly RedirectEntry[], manifest: readonly ManifestEntry[]): DocRedirect[] {
+  const slugs = new Set(manifest.map((entry) => entry.slug));
+  const sources = new Set<string>();
+  return entries.map(({ from, to }) => {
+    if (typeof from !== "string" || !SLUG_PATTERN.test(from)) throw new Error(`docs/manifest.yml: redirect source "${String(from)}" must be a slug made of lowercase letters, digits and hyphens`);
+    if (slugs.has(from)) throw new Error(`docs/manifest.yml: redirect source "${from}" is still a published document`);
+    if (!slugs.has(to)) throw new Error(`docs/manifest.yml: redirect "${from}" points to "${String(to)}", which is not a published document`);
+    if (sources.has(from)) throw new Error(`docs/manifest.yml: "${from}" is redirected more than once`);
+    sources.add(from);
+    return { from, to };
+  });
 }
 
 interface PageSource {
@@ -170,11 +192,13 @@ export const withShells = (pages: DocPage[]): DocPage[] => pages.map((page) => (
 
 async function buildDocsContent(options: DocsBuildOptions, onFile?: FileObserver): Promise<DocsContent> {
   const manifestPath = resolve(options.docsRoot, "manifest.yml");
-  const manifest = load(readFileSync(manifestPath, "utf-8")) as ManifestEntry[];
+  const entries = load(readFileSync(manifestPath, "utf-8")) as (ManifestEntry | RedirectEntry)[];
+  const manifest = entries.filter((entry): entry is ManifestEntry => !isRedirectEntry(entry));
   assertPublishable(manifest);
+  const redirects = redirectsOf(entries.filter(isRedirectEntry), manifest);
   const content = await buildManifestPages(options, manifest, slugInfoOf(options, manifest), onFile);
   onFile?.(manifestPath);
-  return content;
+  return { ...content, redirects };
 }
 
 export function createDocsSource(options: DocsBuildOptions): DocsSource {

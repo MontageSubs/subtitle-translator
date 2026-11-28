@@ -35,8 +35,8 @@ export function docsContentPlugin(source: DocsSource, locales: readonly LocaleCo
         return `export const docPages = ${JSON.stringify(withShells(docPages.filter((page) => page.locale === locale)))};\nexport const staticPages = ${JSON.stringify(ownStatic)};`;
       }
       if (id !== RESOLVED_VIRTUAL_ID) return;
-      const { docPages, staticPages } = await source.load((path) => this.addWatchFile(path));
-      return `export const docPages = ${JSON.stringify(options?.ssr ? docPages : withShells(docPages))};\nexport const staticPages = ${JSON.stringify(staticPages)};`;
+      const { docPages, staticPages, redirects } = await source.load((path) => this.addWatchFile(path));
+      return `export const docPages = ${JSON.stringify(options?.ssr ? docPages : withShells(docPages))};\nexport const staticPages = ${JSON.stringify(staticPages)};\nexport const docRedirects = ${JSON.stringify(redirects)};`;
     },
     async generateBundle() {
       for (const { relPath, absPath } of getEmittedAssets()) {

@@ -56,8 +56,14 @@ export interface DocPage extends StaticPage {
   hotShell?: boolean;
 }
 
+export interface DocRedirect {
+  from: string;
+  to: string;
+}
+
 export interface DocsContent {
   docPages: DocPage[];
   announcements: Announcement[];
   staticPages: Record<string, StaticPage[]>;
+  redirects: DocRedirect[];
 }

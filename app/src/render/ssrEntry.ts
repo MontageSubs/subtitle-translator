@@ -11,7 +11,7 @@ for (const [path, catalog] of Object.entries(bundledMetadata)) {
 }
 for (const [locale, dictionary] of dictionaries) storeDictionary(locale, dictionary);
 
-export { docPages, staticPages } from "virtual:docs-content";
+export { docPages, docRedirects, staticPages } from "virtual:docs-content";
 export type { DocPage, StaticPage } from "../types/docs";
 export { PAGE_IDS } from '../router/router.pages';
 export type { PageId } from '../router/router.pages';
