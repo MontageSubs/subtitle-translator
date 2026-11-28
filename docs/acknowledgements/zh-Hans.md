@@ -11,7 +11,7 @@
 
 ## 项目与模型
 
-用来加快人名和术语识别的字幕词表，是用下面这些开源项目的数据生成的：
+字幕词表（用于加快人名和术语识别）以及 SDH（听障人士字幕）内容的识别，离不开下面这些开源项目：
 
 | 项目 | 作者 | 许可证 | 用途 |
 | --- | --- | --- | --- |
@@ -19,6 +19,7 @@
 | [most-common-words-by-language](https://www.npmjs.com/package/most-common-words-by-language) | 项目维护者 | MIT | 词频列表 |
 | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) | hermitdave，数据来自 OpenSubtitles | CC BY-SA 4.0 | 上面词频列表背后的数据 |
 | [stdlib 英文人名数据集](https://github.com/stdlib-js/stdlib) | stdlib | Apache-2.0 | 英文名字 |
+| [Subtitle Edit](https://github.com/SubtitleEdit/subtitleedit) | Subtitle Edit 贡献者 | MIT | 识别 SDH 内容 |
 
 应用里可以下载的本地识别模型，来自这几位开发者：
 

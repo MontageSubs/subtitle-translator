@@ -11,7 +11,7 @@
 
 ## 專案與模型
 
-用來加快人名與詞彙辨識的字幕詞表，是以下列開源專案的資料產生的：
+字幕詞表（用於加快人名與詞彙辨識）以及 SDH（聽障字幕）內容的辨識，離不開下列開源專案：
 
 | 專案 | 作者 | 授權 | 用途 |
 | --- | --- | --- | --- |
@@ -19,6 +19,7 @@
 | [most-common-words-by-language](https://www.npmjs.com/package/most-common-words-by-language) | 專案維護者 | MIT | 詞頻清單 |
 | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) | hermitdave，資料來自 OpenSubtitles | CC BY-SA 4.0 | 上述詞頻清單背後的資料 |
 | [stdlib 英文人名資料集](https://github.com/stdlib-js/stdlib) | stdlib | Apache-2.0 | 英文名字 |
+| [Subtitle Edit](https://github.com/SubtitleEdit/subtitleedit) | Subtitle Edit 貢獻者 | MIT | 辨識 SDH 內容 |
 
 應用程式裡可以下載的本機辨識模型，來自這幾位開發者：
 

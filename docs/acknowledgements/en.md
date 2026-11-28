@@ -11,7 +11,7 @@ Montage Subtitle Translator rests on the work of many people, projects and organ
 
 ## Projects and Models
 
-The subtitle word lists that speed up name and term recognition are built from these open-source projects:
+The subtitle word lists that speed up name and term recognition, and the recognition of SDH content (captions for deaf and hard-of-hearing viewers), draw on these open-source projects:
 
 | Project | Made by | License | Used for |
 | --- | --- | --- | --- |
@@ -19,6 +19,7 @@ The subtitle word lists that speed up name and term recognition are built from t
 | [most-common-words-by-language](https://www.npmjs.com/package/most-common-words-by-language) | Its maintainers | MIT | Word frequency lists |
 | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) | hermitdave, from OpenSubtitles data | CC BY-SA 4.0 | The frequency data behind the lists above |
 | [stdlib first-name datasets](https://github.com/stdlib-js/stdlib) | stdlib | Apache-2.0 | English first names |
+| [Subtitle Edit](https://github.com/SubtitleEdit/subtitleedit) | Subtitle Edit contributors | MIT | Recognizing SDH content |
 
 The local recognition models you can download in the app come from these developers:
 
