@@ -12,7 +12,7 @@ import { resolveSecretRing } from "../../security/secretRing";
 import { issueSession } from "../../security/session";
 import { trace } from "../../logging/trace";
 import { countJobError } from "../../counters/jobCounters";
-import { DEFAULT_PROVIDER, isKnownProvider } from "../../translation/providers/registry";
+import { isKnownProvider } from "../../translation/providers/registry";
 import { resolveProviderLanguage } from "../../translation/providerLanguages";
 import { authorize } from "./authorization";
 import { MALFORMED_REQUEST_CODE } from "./errorCodes";
@@ -37,7 +37,7 @@ export async function handleTranslations(rc: RequestContext): Promise<Response> 
   const body = await readJsonBody<TranslationRequestBody>(rc.request, settingsFor(env).maxBodyBytes);
   if (!body) return malformed("Failed to parse JSON body", "malformed_json");
   if (!readClientReport(rc, body)) return malformed("Invalid last status report", "last_status_invalid");
-  const request = parseRequest(body, env.PROVIDER_DEFAULT || DEFAULT_PROVIDER);
+  const request = parseRequest(body);
   if (!request) return malformed("Invalid cues or missing source/target language", "invalid_fields");
 
   if (!isKnownProvider(request.providerName)) {

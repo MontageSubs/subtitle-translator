@@ -2,7 +2,7 @@ import type { Env } from "../config/env";
 import { settingsFor } from "../config/settings";
 import { getOrInsert } from "../support/getOrInsert";
 import { SUBREQUEST_LIMIT, initialDispatchCap } from "./engine/budget";
-import { DEFAULT_PROVIDER, getProvider, providerIds } from "./providers/registry";
+import { getProvider, providerIds } from "./providers/registry";
 
 export interface ModelLimits {
   maxBatchChars: number;
@@ -12,7 +12,6 @@ export interface ModelLimits {
 }
 
 export interface WorkerCapabilities {
-  defaultModel: string;
   models: Record<string, ModelLimits>;
 }
 
@@ -33,7 +32,6 @@ const cache = new WeakMap<Env, WorkerCapabilities>();
 
 export function capabilitiesFor(env: Env): WorkerCapabilities {
   return getOrInsert(cache, env, () => ({
-    defaultModel: env.PROVIDER_DEFAULT || DEFAULT_PROVIDER,
     models: Object.fromEntries(providerIds().map((id) => [id, limitsFor(env, id)])),
   }));
 }

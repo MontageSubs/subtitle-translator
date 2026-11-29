@@ -40,8 +40,8 @@ function parseTerms(value: unknown): TermInput[] | null {
 
 const parseDepth = (value: unknown): number | null => (Number.isInteger(value) && (value as number) >= 0 && (value as number) <= MAX_DEPTH ? (value as number) : null);
 
-export function parseTermsRequest(body: TermsBody, defaultProvider: string): ParsedTermsRequest | null {
+export function parseTermsRequest(body: TermsBody): ParsedTermsRequest | null {
   const terms = parseTerms(body.terms);
   if (!terms || !body.source || body.source === AUTO_LANGUAGE || !body.target) return null;
-  return { terms, source: body.source, target: body.target, providerName: body.provider || defaultProvider, depth: parseDepth(body.depth), lexicon: typeof body.lexicon === "boolean" ? body.lexicon : null };
+  return { terms, source: body.source, target: body.target, providerName: body.provider ?? "", depth: parseDepth(body.depth), lexicon: typeof body.lexicon === "boolean" ? body.lexicon : null };
 }

@@ -14,7 +14,7 @@ import { issueSession } from "../../security/session";
 import { SubrequestBudget } from "../../translation/engine/budget";
 import { limitsFor } from "../../translation/capabilities";
 import { isSameLanguage, resolveProviderLanguage } from "../../translation/providerLanguages";
-import { DEFAULT_PROVIDER, getProvider, isKnownProvider } from "../../translation/providers/registry";
+import { getProvider, isKnownProvider } from "../../translation/providers/registry";
 import { translateTerms } from "../../translation/terms/run";
 import { paRegionFor } from "../../upstream/paRegion";
 import { authorizeSessionToken } from "../translations/authorization";
@@ -40,7 +40,7 @@ export async function handleTermTranslations(rc: RequestContext): Promise<Respon
   const body = await readJsonBody<TermsBody>(rc.request, settingsFor(env).maxBodyBytes);
   if (!body) return malformed("Failed to parse JSON body", "malformed_json");
   if (!readClientReport(rc, body)) return malformed("Invalid last status report", "last_status_invalid");
-  const request = parseTermsRequest(body, env.PROVIDER_DEFAULT || DEFAULT_PROVIDER);
+  const request = parseTermsRequest(body);
   if (!request) return malformed("Invalid terms or missing source/target language", "invalid_fields");
 
   const { providerName, terms } = request;

@@ -102,7 +102,7 @@ export interface ParsedRequest {
   sceneSeconds: number | undefined;
 }
 
-export function parseRequest(body: TranslationRequestBody, defaultProvider: string): ParsedRequest | null {
+export function parseRequest(body: TranslationRequestBody): ParsedRequest | null {
   const scan = scanCues(body.cues);
   if (!scan || !body.source || !body.target) return null;
   return {
@@ -113,7 +113,7 @@ export function parseRequest(body: TranslationRequestBody, defaultProvider: stri
     glossary: isValidGlossary(body.glossary) ? body.glossary : {},
     source: body.source,
     target: body.target,
-    providerName: body.provider || defaultProvider,
+    providerName: body.provider ?? "",
     wantsRetryScope: Boolean(body.retryToken) || body.requestRetryToken === true,
     part: readBatchReport(body.batchReport),
     attempt: readAttempt(body.attemptNumber),

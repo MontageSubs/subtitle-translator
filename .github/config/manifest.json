@@ -138,11 +138,6 @@
   "TR_CONFIG": {
    "kind": "block",
    "keys": {
-    "PROVIDER_DEFAULT": {
-     "type": "str",
-     "required": true,
-     "to": "api"
-    },
     "PROVIDER_LIMITS": {
      "type": "json",
      "required": false,

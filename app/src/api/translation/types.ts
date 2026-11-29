@@ -20,7 +20,7 @@ export interface TranslationRequest {
   glossary: Record<string, string>;
   source: string;
   target: string;
-  provider?: string;
+  provider: string;
   sceneChangeSeconds?: number;
   caseSensitiveTerms?: boolean;
   contextText?: string;
@@ -72,7 +72,6 @@ export interface ModelLimits {
 }
 
 export interface WorkerCapabilities {
-  defaultModel: string;
   models: Record<string, ModelLimits>;
 }
 

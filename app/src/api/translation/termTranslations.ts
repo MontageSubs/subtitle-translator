@@ -14,7 +14,7 @@ export interface TermTranslationsRequest {
   terms: TermRequestItem[];
   source: string;
   target: string;
-  provider?: string;
+  provider: string;
   depth?: number;
   lexicon?: boolean;
 }

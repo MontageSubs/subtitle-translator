@@ -10,7 +10,6 @@ export interface Env {
   ENDPOINT_RESCUE_FALLBACK?: string;
   QUOTA_ALLOWANCE_REQUESTS?: string;
   QUOTA_ALLOWANCE_CHARS?: string;
-  PROVIDER_DEFAULT: string;
   PROVIDER_LIMITS?: string;
   LIMIT_BATCH_CHARS: string;
   LIMIT_CONTENT_CHARS: string;
