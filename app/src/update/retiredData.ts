@@ -13,6 +13,7 @@ const RENAMED_SESSION_KEYS = productionOnly<Rename>([["history.warningDismissed"
 const RETIRED_KEYS: readonly string[] = [
   ...[
     "locale-auto-selected",
+    "locale-offer-dismissed",
     "locale-seen-match",
     "locale-switched-from",
     "model-metadata",

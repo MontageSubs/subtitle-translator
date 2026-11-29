@@ -1,6 +1,6 @@
 import { LOCALE_NATIVE_NAMES } from "../i18n/catalog";
 import { hasDictionary, loadLocale, translate } from "../i18n/dictionaries";
-import { dismissLocaleOffer, offeredLocale } from "../i18n/localePreference";
+import { excludeFromLocaleOffer, offeredLocale } from "../i18n/localePreference";
 import { buildPath, Route } from "../router/router";
 import { dismissToast, PERSISTENT, showToast, TOAST_PRIORITY } from "./toast";
 
@@ -29,6 +29,6 @@ export async function syncLocaleOffer(route: Route): Promise<void> {
       switchesTo: target,
     },
     closeLabel: translate(target, "preview.close"),
-    onClose: () => dismissLocaleOffer(target),
+    onClose: () => excludeFromLocaleOffer(route.locale),
   });
 }

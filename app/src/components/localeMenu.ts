@@ -56,7 +56,7 @@ function switchLocale(event: MouseEvent): void {
   }
   switching = true;
   option.setAttribute("aria-busy", "true");
-  if (option.matches(LOCALE_OPTION_SELECTOR)) rememberLocale(option.hreflang);
+  rememberLocale(option.hreflang);
 }
 
 function settle(): void {

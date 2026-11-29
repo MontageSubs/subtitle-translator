@@ -16,14 +16,18 @@ export function detectPreferredLocale(): LocaleCode {
   return visitLocale(chosenLocale(), browserLocale(), DEFAULT_LOCALE);
 }
 
-export function offeredLocale(page: LocaleCode): LocaleCode | undefined {
-  const own = browserLocale();
-  if (!own || own === page || page === chosenLocale()) return undefined;
-  return own === persistentStorage.getItem(STORAGE_KEYS.localeOfferDismissed) ? undefined : own;
+function excludedPageLocales(): readonly string[] {
+  const stored = persistentStorage.readJson<unknown>(STORAGE_KEYS.localeOfferExcluded);
+  return Array.isArray(stored) ? stored : [];
 }
 
-export function dismissLocaleOffer(locale: LocaleCode): void {
-  persistentStorage.setItem(STORAGE_KEYS.localeOfferDismissed, locale);
+export function offeredLocale(page: LocaleCode): LocaleCode | undefined {
+  const own = chosenLocale() ?? browserLocale();
+  return own && own !== page && !excludedPageLocales().includes(page) ? own : undefined;
+}
+
+export function excludeFromLocaleOffer(page: LocaleCode): void {
+  persistentStorage.writeJson(STORAGE_KEYS.localeOfferExcluded, [...new Set([...excludedPageLocales(), page])]);
 }
 
 export function rememberLocale(locale: LocaleCode): void {
