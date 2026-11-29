@@ -68,7 +68,7 @@ Engines mangle things. They drop markers, add spaces inside them, leave source t
 - **Source cleanup.** Bilingual files can be split to the language you want, multi-track files let you pick a variant, and SDH annotations can be stripped while lyrics stay in their original language.
 - **Output.** Single-language or bilingual output with your choice of stacking order and cue layout, styled ASS with fonts chosen per platform, language-specific punctuation, spacing and line breaking, and bidirectional protection for right-to-left text.
 - **Review.** A side-by-side comparison, a cue editor with find and replace and undo, and automatic flags for missing translations, source text left behind, overlong lines and reading speeds that are too fast, using per-language thresholds.
-- **Your data.** History and downloaded models stay in your browser. The interface comes in 30 languages and installs as a PWA.
+- **Your data.** History and downloaded models stay in your browser. The interface is available in many languages and installs as a PWA.
 
 ## Known Limitations
 
@@ -123,7 +123,7 @@ subtitle-translator/
 │   │   ├── model-catalog/          # Model descriptors
 │   │   ├── pages/                  # Translator, history, models, docs, tools, about, contribute
 │   │   ├── render/                 # Prerendering of static pages
-│   │   └── i18n/locales/           # 30 interface languages
+│   │   └── i18n/locales/           # interface languages
 │   ├── scripts/                    # Prerender, i18n audit, build manifest
 │   ├── version.json                # Single source of the app version
 │   └── vite-plugins/               # Channel, service worker, 404 page, docs pipeline, sitemap, web manifest

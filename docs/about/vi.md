@@ -56,7 +56,7 @@ Cũng cần nói rõ: công cụ này không thể thay thế tay nghề của m
 
 ## Cùng tham gia
 
-MontageSubs là dự án của cộng đồng, và mọi hình thức đóng góp đều được chào đón: viết mã, báo lỗi, góp ý tưởng, dịch giao diện, phụ giúp cộng đồng, tặng hạn mức API, hay đơn giản là giới thiệu công cụ cho người khác.
+Trình dịch phụ đề Montage là dự án của cộng đồng, và mọi hình thức đóng góp đều được chào đón: viết mã, báo lỗi, góp ý tưởng, dịch giao diện, phụ giúp cộng đồng, tặng hạn mức API, hay đơn giản là giới thiệu công cụ cho người khác.
 
 - **Mã nguồn:** [Kho mã trên GitHub](https://github.com/MontageSubs/subtitle-translator)
 - **Cộng đồng:** [Tham gia cộng đồng](../community/vi.md)

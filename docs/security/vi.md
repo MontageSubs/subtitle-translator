@@ -2,7 +2,7 @@
 
 Trình dịch phụ đề Montage là dịch vụ công cộng, được thiết kế để dùng được mà không cần đăng ký hay đăng nhập, lấy quyền riêng tư làm cốt lõi. Vì ai cũng dùng được, các tài nguyên mà nó dựa vào phải được bảo vệ để luôn công bằng cho mọi người. Chúng mình làm điều đó bằng cơ chế chống lạm dụng tự xây dựng, kiểm tra theo từng tầng, và chúng mình rất nghiêm túc với an ninh của nó.
 
-Chúng mình trân trọng mọi người đã dành thời gian tìm ra các lỗ hổng tiềm ẩn và báo lại một cách có trách nhiệm. Công sức của bạn giúp dịch vụ an toàn và đáng tin cậy cho cả cộng đồng. Điều này bao gồm cả cơ chế chống lạm dụng nói trên. Chúng mình tự thiết kế nó, và rất muốn nghe báo cáo về những chỗ nó có thể vững hơn.
+Chúng mình trân trọng mọi người đã dành thời gian tìm ra các lỗ hổng tiềm ẩn và báo lại một cách có trách nhiệm. Công sức của bạn giúp dịch vụ an toàn và đáng tin cậy cho cả cộng đồng.
 
 Hướng dẫn này giải thích nên báo những vấn đề nào, cách công bố riêng tư, và điều bạn có thể mong đợi sau khi gửi báo cáo.
 
