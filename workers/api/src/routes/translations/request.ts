@@ -34,7 +34,7 @@ const MAX_LOGGED_SCENE_SECONDS = 9999;
 const UNCOUNTED_BATCH_CUES = 500;
 const CUE_CHARS_LIMIT = 512;
 const LONG_CUE_LENGTH_BITS = ~(CUE_CHARS_LIMIT - 1);
-const MEAN_CUE_CHARS_LIMIT = 200;
+const MEAN_CUE_CHARS_LIMIT = 300;
 const MEAN_CHECK_MIN_CUES = 8;
 
 export type CueShape = "subtitle" | "oversized_cue" | "dense_cues";
