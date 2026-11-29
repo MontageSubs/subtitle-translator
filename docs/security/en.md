@@ -2,7 +2,7 @@
 
 Montage Subtitle Translator is a public service designed to be accessible without registration or login, with privacy at its core. Because anyone can use it, the resources it relies on have to be protected so that they stay fairly available to everyone. We do this with our own abuse protection, which applies checks in tiers, and we take its security seriously.
 
-We appreciate everyone who takes the time to identify potential vulnerabilities and report them responsibly. Your efforts help us keep the service safe and reliable for the entire community. This includes the abuse protection mentioned above. We designed it ourselves, and we welcome reports on where it could hold up better.
+We appreciate everyone who takes the time to identify potential vulnerabilities and report them responsibly. Your efforts help us keep the service safe and reliable for the entire community.
 
 This guide explains what kinds of issues to report, how to disclose them privately, and what to expect once you've submitted a report.
 
