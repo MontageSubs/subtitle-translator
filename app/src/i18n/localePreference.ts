@@ -7,14 +7,19 @@ import { visitLocale } from "./negotiate";
 
 const browserLocale = (): LocaleCode | undefined => browserPreferredLocales()[0];
 
+function chosenLocale(): LocaleCode | undefined {
+  const stored = persistentStorage.getItem(STORAGE_KEYS.locale);
+  return stored && isLocaleCode(stored) ? stored : undefined;
+}
+
 export function detectPreferredLocale(): LocaleCode {
-  const chosen = persistentStorage.getItem(STORAGE_KEYS.locale);
-  return visitLocale(browserLocale(), chosen && isLocaleCode(chosen) ? chosen : undefined, DEFAULT_LOCALE);
+  return visitLocale(chosenLocale(), browserLocale(), DEFAULT_LOCALE);
 }
 
 export function offeredLocale(page: LocaleCode): LocaleCode | undefined {
   const own = browserLocale();
-  return own && own !== page && own !== persistentStorage.getItem(STORAGE_KEYS.localeOfferDismissed) ? own : undefined;
+  if (!own || own === page || page === chosenLocale()) return undefined;
+  return own === persistentStorage.getItem(STORAGE_KEYS.localeOfferDismissed) ? undefined : own;
 }
 
 export function dismissLocaleOffer(locale: LocaleCode): void {
@@ -23,8 +28,4 @@ export function dismissLocaleOffer(locale: LocaleCode): void {
 
 export function rememberLocale(locale: LocaleCode): void {
   persistentStorage.setItem(STORAGE_KEYS.locale, locale);
-  const own = browserLocale();
-  if (!own) return;
-  if (own === locale) persistentStorage.removeItem(STORAGE_KEYS.localeOfferDismissed);
-  else dismissLocaleOffer(own);
 }

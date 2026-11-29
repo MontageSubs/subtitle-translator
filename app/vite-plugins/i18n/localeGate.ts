@@ -74,12 +74,10 @@ export function renderLocaleResolver({ supported, fallback, storageKey }: Locale
     }
     return "";
   }
-  var browserMatch = matchBrowser();
-  if (browserMatch) return browserMatch;
   try {
     var chosen = localStorage.getItem(config.storageKey);
     if (config.supported.indexOf(chosen) !== -1) return chosen;
   } catch (error) {}
-  return config.fallback;
+  return matchBrowser() || config.fallback;
 })(${JSON.stringify(data)})`;
 }

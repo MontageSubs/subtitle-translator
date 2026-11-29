@@ -1,5 +1,5 @@
 import { CHANNEL } from "./channel";
-import { PRODUCTION_CHANNEL, storageKeyOf } from "./channelProfile";
+import { storageKeyOf } from "./channelProfile";
 
 const key = (name: string): string => storageKeyOf(CHANNEL, name);
 
@@ -79,13 +79,3 @@ export const MODEL_CACHE_NAME = key("models");
 export const announcementKey = (locale: string): string => key(`announcement:${locale}`);
 
 export const isNamespacedKey = (name: string): boolean => name.startsWith(`${STORAGE_NAMESPACE}:`);
-
-const productionOnly = (keys: Readonly<Record<string, string>>): Readonly<Record<string, string>> => (CHANNEL.id === PRODUCTION_CHANNEL ? keys : {});
-
-export const LEGACY_LOCAL_STORAGE_KEYS = productionOnly({
-  "translator.endpoints": STORAGE_KEYS.endpoints,
-});
-
-export const LEGACY_SESSION_STORAGE_KEYS = productionOnly({
-  "history.warningDismissed": STORAGE_KEYS.historyWarningDismissed,
-});

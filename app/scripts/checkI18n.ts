@@ -74,7 +74,7 @@ function auditGateParity(): string[] {
     return GATE_SAMPLE_TAGS.flatMap((tag) =>
       choices.flatMap((chosen) => {
         const gate = runInNewContext(resolver, { navigator: { languages: [tag] }, localStorage: { getItem: () => chosen ?? null } });
-        const runtime = visitLocale(matchInterfaceLocale([tag], supported, ""), chosen, DEFAULT_LOCALE);
+        const runtime = visitLocale(chosen, matchInterfaceLocale([tag], supported, ""), DEFAULT_LOCALE);
         return gate === runtime ? [] : [`gate/runtime mismatch for "${tag}" (choice ${chosen}) in [${supported}]: ${gate} vs ${runtime}`];
       }),
     );

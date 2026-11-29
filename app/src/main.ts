@@ -1,7 +1,7 @@
 import { getLocale } from "./i18n";
 import { loadLocaleDocs } from "./lib/docs/localeDocs";
 import { mountTouchViewportLock } from "./utils/viewportLock";
-import "./utils/legacyStorageMigration";
+import { purgeRetiredData } from "./update/retiredData";
 import "./styles/index.css";
 import { startRouter, onRouteChange, pageOfLink } from "./router/router";
 import { createPageHost, PageLoaders } from "./router/pageHost";
@@ -31,6 +31,7 @@ const PAGE_LOADERS: PageLoaders = {
   about: () => import("./pages/staticPages").then((module) => module.staticPageModule("about")),
 };
 
+purgeRetiredData();
 printBrandBanner();
 initUnsavedChangesListener();
 installStaleChunkRecovery();
