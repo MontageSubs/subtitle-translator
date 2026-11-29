@@ -16,7 +16,7 @@ const TELEGRAM_INVITE_BY_ENTRY: Readonly<Partial<Record<CommunityEntry, string>>
 export const SOCIAL_LINKS = {
   github: "https://github.com/MontageSubs",
   telegram: "https://t.me/+f6d4VJ0lEvMyNGRh",
-  discord: "https://discord.com/invite/UuQ8tFpMYy",
+  discord: "https://discord.com/invite/sFxTzbP5gQ",
   bluesky: "https://bsky.app/profile/montagesubs.bsky.social",
 };
 

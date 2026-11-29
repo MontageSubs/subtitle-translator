@@ -5,7 +5,7 @@
 ## 在哪里找到我们
 
 - [Telegram](https://t.me/+8x4oY25znpQ0NTMx)
-- [Discord](https://discord.com/invite/UuQ8tFpMYy)
+- [Discord](https://discord.com/invite/sFxTzbP5gQ)
 - [IRC](https://web.libera.chat/#MontageSubs)（Libera.Chat，`#MontageSubs`）
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

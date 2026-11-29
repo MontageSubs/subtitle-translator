@@ -5,7 +5,7 @@ Le Traducteur de sous-titres Montage se construit au grand jour, par des personn
 ## Où nous trouver
 
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
-- [Discord](https://discord.com/invite/UuQ8tFpMYy)
+- [Discord](https://discord.com/invite/sFxTzbP5gQ)
 - [IRC](https://web.libera.chat/#MontageSubs) (Libera.Chat, `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

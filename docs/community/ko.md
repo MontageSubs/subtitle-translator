@@ -5,7 +5,7 @@ Montage 자막 번역기는 자막, 번역, 영화를 아끼는 사람들이 열
 ## 저희를 찾을 수 있는 곳
 
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
-- [Discord](https://discord.com/invite/UuQ8tFpMYy)
+- [Discord](https://discord.com/invite/sFxTzbP5gQ)
 - [IRC](https://web.libera.chat/#MontageSubs) (Libera.Chat, `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)
