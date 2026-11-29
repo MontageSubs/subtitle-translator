@@ -105,9 +105,11 @@ export type ReleaseReading =
   | { state: "released"; version: string }
   | { state: "offline" | "not_deployed" | "unknown" };
 
-export type ReleaseId = "app" | "appBeta" | "api";
+export type ObservedReleaseId = "app" | "appBeta" | "api";
 
-export type Releases = Record<ReleaseId, ReleaseReading>;
+export type ReleaseId = ObservedReleaseId | "status";
+
+export type Releases = Record<ObservedReleaseId, ReleaseReading>;
 
 export interface SystemStatusSnapshot {
   meta: {

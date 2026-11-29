@@ -13,9 +13,13 @@
 | [Open the Tool](https://subs.js.org/subtitle-translator/) | [Report an Issue](https://github.com/MontageSubs/subtitle-translator/issues) | [Discussions](https://github.com/MontageSubs/subtitle-translator/discussions) |
 | :---: | :---: | :---: |
 
-![Service status](https://status.sub.qzz.io/badges/status/service.svg)
-![Total translations](https://status.sub.qzz.io/badges/translations/total.svg)
-![Translations in the last 24 hours](https://status.sub.qzz.io/badges/translations/24h.svg)
+[![Service status](https://status.sub.qzz.io/badges/status/service.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![Total translations](https://status.sub.qzz.io/badges/translations/total.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![Translations in the last 24 hours](https://status.sub.qzz.io/badges/translations/24h.svg)](https://github.com/MontageSubs/subtitle-translator)
+
+[![App version](https://status.sub.qzz.io/badges/version/app.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![App beta version](https://status.sub.qzz.io/badges/version/app-beta.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![Translation API version](https://status.sub.qzz.io/badges/version/api.svg)](https://github.com/MontageSubs/subtitle-translator)
 
 </div><br/>
 

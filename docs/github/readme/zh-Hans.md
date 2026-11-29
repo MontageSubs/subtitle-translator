@@ -13,9 +13,13 @@
 | [打开工具](https://subs.js.org/subtitle-translator/) | [反馈问题](https://github.com/MontageSubs/subtitle-translator/issues) | [参与讨论](https://github.com/MontageSubs/subtitle-translator/discussions) |
 | :---: | :---: | :---: |
 
-![服务状态](https://status.sub.qzz.io/badges/status/service.svg)
-![累计翻译次数](https://status.sub.qzz.io/badges/translations/total.svg)
-![近 24 小时翻译次数](https://status.sub.qzz.io/badges/translations/24h.svg)
+[![服务状态](https://status.sub.qzz.io/badges/status/service.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![累计翻译次数](https://status.sub.qzz.io/badges/translations/total.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![近 24 小时翻译次数](https://status.sub.qzz.io/badges/translations/24h.svg)](https://github.com/MontageSubs/subtitle-translator)
+
+[![应用版本](https://status.sub.qzz.io/badges/version/app.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![应用 Beta 版本](https://status.sub.qzz.io/badges/version/app-beta.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![翻译 API 版本](https://status.sub.qzz.io/badges/version/api.svg)](https://github.com/MontageSubs/subtitle-translator)
 
 </div><br/>
 

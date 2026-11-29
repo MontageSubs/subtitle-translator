@@ -1,6 +1,7 @@
 import { OverallStatus, ReleaseId, ReleaseReading, SystemStatusSnapshot, TranslationStats } from "../types";
 import {
   formatCompactMetric,
+  releaseReadingOf,
   releaseValueOf,
   renderReleaseBadge,
   renderDayTranslationsBadge,
@@ -24,6 +25,7 @@ const RELEASE_CARDS: ReadonlyArray<{ releaseId: ReleaseId; id: string; name: str
   { releaseId: "app", id: "app-version", name: "App Version", description: "Version currently published by the production web app" },
   { releaseId: "appBeta", id: "app-beta-version", name: "App Beta Version", description: "Version currently published by the beta web app" },
   { releaseId: "api", id: "api-version", name: "API Version", description: "Version most recently reported by the translation API; it does not indicate availability" },
+  { releaseId: "status", id: "status-version", name: "Status Version", description: "Version of the Status Worker that published this page" },
 ];
 
 const releaseDotClass = ({ state }: ReleaseReading): string =>
@@ -92,15 +94,18 @@ function buildBadgesList(
       currentValue: `${formatCompactMetric(stats?.last24h ?? 0)} in 24h`,
       statusClass: "dot-operational",
     },
-    ...RELEASE_CARDS.map(({ releaseId, id, name, description }) => ({
-      id,
-      name,
-      description,
-      badgePath: BADGE_ASSET_PATHS[releaseId],
-      badgeSvg: renderReleaseBadge(releaseId, snapshot.releases),
-      currentValue: releaseValueOf(snapshot.releases[releaseId]),
-      statusClass: releaseDotClass(snapshot.releases[releaseId]),
-    })),
+    ...RELEASE_CARDS.map(({ releaseId, id, name, description }) => {
+      const reading = releaseReadingOf(releaseId, snapshot.releases);
+      return {
+        id,
+        name,
+        description,
+        badgePath: BADGE_ASSET_PATHS[releaseId],
+        badgeSvg: renderReleaseBadge(releaseId, snapshot.releases),
+        currentValue: releaseValueOf(reading),
+        statusClass: releaseDotClass(reading),
+      };
+    }),
   ];
 }
 

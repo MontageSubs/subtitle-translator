@@ -14,7 +14,7 @@ import { buildDiscoveryAssets } from "./discovery";
 import { STATS_API_META } from "./meta";
 import { BADGE_ASSET_PATHS } from "./paths";
 
-const RELEASE_IDS: readonly ReleaseId[] = ["app", "appBeta", "api"];
+const RELEASE_IDS: readonly ReleaseId[] = ["app", "appBeta", "api", "status"];
 
 const SITE_HEADERS = `/*
   Access-Control-Allow-Origin: *
