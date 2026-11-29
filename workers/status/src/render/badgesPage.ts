@@ -1,14 +1,5 @@
 import { OverallStatus, ReleaseId, ReleaseReading, SystemStatusSnapshot, TranslationStats } from "../types";
-import {
-  formatCompactMetric,
-  releaseReadingOf,
-  releaseValueOf,
-  renderReleaseBadge,
-  renderDayTranslationsBadge,
-  renderServiceStatusBadge,
-  renderTotalTranslationsBadge,
-  renderUptimeBadge,
-} from "./badge";
+import { BadgeSet, formatCompactMetric, releaseReadingOf, releaseValueOf } from "./badge";
 import { stripTrailingSlashes } from "../config";
 import { BADGE_ASSET_PATHS } from "../publish/paths";
 import { renderSiteFooter } from "./footer";
@@ -52,6 +43,7 @@ interface BadgeItem {
 
 function buildBadgesList(
   snapshot: SystemStatusSnapshot,
+  badges: BadgeSet,
   stats?: TranslationStats | null,
 ): BadgeItem[] {
   const overallStatus = snapshot.summary.overallStatus;
@@ -63,7 +55,7 @@ function buildBadgesList(
       name: "Service Status",
       description: "Real-time overall operational availability of the subtitle translator service",
       badgePath: BADGE_ASSET_PATHS.service,
-      badgeSvg: renderServiceStatusBadge(overallStatus),
+      badgeSvg: badges.service,
       currentValue: overallShort,
       statusClass: `dot-${overallStatus}`,
     },
@@ -72,7 +64,7 @@ function buildBadgesList(
       name: "Rolling 90-Day Uptime",
       description: "Continuous availability percentage over the rolling 90-day monitoring window",
       badgePath: BADGE_ASSET_PATHS.uptime,
-      badgeSvg: renderUptimeBadge(snapshot.summary.rolling90dRatio),
+      badgeSvg: badges.uptime,
       currentValue: `${snapshot.summary.rolling90dRatio.toFixed(2)}%`,
       statusClass: "dot-operational",
     },
@@ -81,7 +73,7 @@ function buildBadgesList(
       name: "Total Translations",
       description: "Cumulative count of successfully translated subtitle files and tasks",
       badgePath: BADGE_ASSET_PATHS.totalTranslations,
-      badgeSvg: renderTotalTranslationsBadge(stats?.total ?? 0),
+      badgeSvg: badges.totalTranslations,
       currentValue: `${formatCompactMetric(stats?.total ?? 0)} total`,
       statusClass: "dot-operational",
     },
@@ -90,7 +82,7 @@ function buildBadgesList(
       name: "Past 24-Hour Translations",
       description: "Number of subtitle translation jobs processed during the last 24 hours",
       badgePath: BADGE_ASSET_PATHS.dayTranslations,
-      badgeSvg: renderDayTranslationsBadge(stats?.last24h ?? 0),
+      badgeSvg: badges.dayTranslations,
       currentValue: `${formatCompactMetric(stats?.last24h ?? 0)} in 24h`,
       statusClass: "dot-operational",
     },
@@ -101,7 +93,7 @@ function buildBadgesList(
         name,
         description,
         badgePath: BADGE_ASSET_PATHS[releaseId],
-        badgeSvg: renderReleaseBadge(releaseId, snapshot.releases),
+        badgeSvg: badges[releaseId],
         currentValue: releaseValueOf(reading),
         statusClass: releaseDotClass(reading),
       };
@@ -212,6 +204,7 @@ function renderBadgeCard(item: BadgeItem, baseUrl: string): string {
 export function renderBadgesHtml(
   snapshot: SystemStatusSnapshot,
   ctx: RenderContext,
+  badges: BadgeSet,
   stats?: TranslationStats | null,
 ): string {
   const overallKey = snapshot.summary.overallStatus || "operational";
@@ -219,7 +212,7 @@ export function renderBadgesHtml(
 
   const statusBase = stripTrailingSlashes(ctx.statusUrl);
   const mainSiteBase = stripTrailingSlashes(ctx.mainSiteUrl);
-  const badgeItems = buildBadgesList(snapshot, stats);
+  const badgeItems = buildBadgesList(snapshot, badges, stats);
   const totalBadges = badgeItems.length;
 
   const structuredData = jsonLdScript({

@@ -54,7 +54,7 @@ function parseOptions(argv: string[]): Options {
   return options;
 }
 
-const readMinimumClientVersion = (file: string): string => /MIN_CLIENT_VERSION\s*=\s*"(\d+\.\d+\.\d+)[^"]*"/.exec(readFileSync(file, "utf8"))?.[1] ?? NOT_ENFORCED_VERSION;
+const readMinimumClientVersion = (file: string): string => /MIN_CLIENT_VERSION\s*=\s*"([^"]+)"/.exec(readFileSync(file, "utf8"))?.[1] ?? NOT_ENFORCED_VERSION;
 
 const readAppVersion = (dir: string): string => (JSON.parse(readFileSync(resolve(dir, "version.json"), "utf8")) as { version: string }).version;
 

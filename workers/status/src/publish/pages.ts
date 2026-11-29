@@ -90,27 +90,32 @@ async function callApi<T>(url: string, token: string, init?: RequestInit): Promi
   return body.result;
 }
 
-async function uploadAssets(jwt: string, assets: Asset[], hashes: string[]): Promise<void> {
-  const jsonHeaders = { "Content-Type": "application/json" };
-  await callApi(`${API}/pages/assets/upload`, jwt, {
+const postAssetRequest = <T>(endpoint: "check-missing" | "upload" | "upsert-hashes", jwt: string, body: unknown): Promise<T> =>
+  callApi<T>(`${API}/pages/assets/${endpoint}`, jwt, {
     method: "POST",
-    headers: jsonHeaders,
-    body: JSON.stringify(
-      assets.map((asset, index) => ({
-        key: hashes[index],
-        value: toBase64(asset.content),
-        metadata: { contentType: asset.contentType },
-        base64: true,
-      })),
-    ),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
   });
-  logPagesDeployment("Uploaded asset payloads");
 
-  await callApi(`${API}/pages/assets/upsert-hashes`, jwt, {
-    method: "POST",
-    headers: jsonHeaders,
-    body: JSON.stringify({ hashes }),
+async function findMissingHashes(jwt: string, hashes: string[]): Promise<Set<string>> {
+  const missing = await postAssetRequest<string[]>("check-missing", jwt, { hashes }).catch((error) => {
+    logSystemError("PagesCheckMissing", error);
+    return hashes;
   });
+  return new Set(missing);
+}
+
+async function uploadAssets(jwt: string, assets: Asset[], hashes: string[]): Promise<void> {
+  const missing = await findMissingHashes(jwt, hashes);
+  const payload = assets.flatMap((asset, index) =>
+    missing.has(hashes[index])
+      ? [{ key: hashes[index], value: toBase64(asset.content), metadata: { contentType: asset.contentType }, base64: true }]
+      : [],
+  );
+  if (payload.length > 0) await postAssetRequest("upload", jwt, payload);
+  logPagesDeployment("Uploaded changed asset payloads", { uploaded: payload.length, reused: assets.length - payload.length });
+
+  await postAssetRequest("upsert-hashes", jwt, { hashes });
   logPagesDeployment("Upserted asset hashes");
 }
 

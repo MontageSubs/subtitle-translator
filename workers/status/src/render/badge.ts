@@ -1,4 +1,5 @@
-import { OverallStatus, ReleaseId, ReleaseReading, Releases } from "../types";
+import { OverallStatus, ReleaseId, ReleaseReading, Releases, SystemStatusSnapshot, TranslationStats } from "../types";
+import { BADGE_ASSET_PATHS } from "../publish/paths";
 import { OVERALL_COLORS } from "./overall";
 import { STATUS_WORKER_VERSION } from "../version";
 
@@ -82,22 +83,22 @@ function renderBadgeSvg(label: string, value: string, color: string): string {
 </svg>`;
 }
 
-export function renderServiceStatusBadge(status: OverallStatus): string {
+function renderServiceStatusBadge(status: OverallStatus): string {
   const key = status in STATUS_LABELS ? status : "operational";
   return renderBadgeSvg("service", STATUS_LABELS[key], OVERALL_COLORS[key]);
 }
 
-export function renderUptimeBadge(ratio: number): string {
+function renderUptimeBadge(ratio: number): string {
   const safe = Number.isFinite(ratio) ? Math.max(0, Math.min(100, ratio)) : 100;
   const color = safe >= 99.5 ? "#10b981" : safe >= 95 ? "#f59e0b" : "#ef4444";
   return renderBadgeSvg("uptime", `${safe.toFixed(2)}%`, color);
 }
 
-export function renderTotalTranslationsBadge(total: number): string {
+function renderTotalTranslationsBadge(total: number): string {
   return renderBadgeSvg("translations", formatCompactMetric(total), "#0284c7");
 }
 
-export function renderDayTranslationsBadge(last24h: number): string {
+function renderDayTranslationsBadge(last24h: number): string {
   return renderBadgeSvg("past 24h", formatCompactMetric(last24h), "#059669");
 }
 
@@ -118,9 +119,24 @@ export const releaseValueOf = (reading: ReleaseReading): string =>
 export const releaseReadingOf = (id: ReleaseId, releases: Releases): ReleaseReading =>
   id === "status" ? { state: "released", version: STATUS_WORKER_VERSION } : releases[id];
 
-export function renderReleaseBadge(id: ReleaseId, releases: Releases): string {
+function renderReleaseBadge(id: ReleaseId, releases: Releases): string {
   const { label, color } = RELEASE_BADGES[id];
   const reading = releaseReadingOf(id, releases);
   const fill = reading.state === "released" ? color : reading.state === "offline" ? OVERALL_COLORS.major_outage : UNAVAILABLE_COLOR;
   return renderBadgeSvg(label, releaseValueOf(reading), fill);
+}
+
+export type BadgeSet = Record<keyof typeof BADGE_ASSET_PATHS, string>;
+
+export function renderBadgeSet({ summary, releases }: SystemStatusSnapshot, stats?: TranslationStats | null): BadgeSet {
+  return {
+    service: renderServiceStatusBadge(summary.overallStatus),
+    uptime: renderUptimeBadge(summary.rolling90dRatio),
+    totalTranslations: renderTotalTranslationsBadge(stats?.total ?? 0),
+    dayTranslations: renderDayTranslationsBadge(stats?.last24h ?? 0),
+    app: renderReleaseBadge("app", releases),
+    appBeta: renderReleaseBadge("appBeta", releases),
+    api: renderReleaseBadge("api", releases),
+    status: renderReleaseBadge("status", releases),
+  };
 }

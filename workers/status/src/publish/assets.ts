@@ -1,20 +1,12 @@
-import { ReleaseId, SystemStatusSnapshot, TranslationStats } from "../types";
+import { SystemStatusSnapshot, TranslationStats } from "../types";
 import { renderNotFoundHtml } from "../render/notFound";
 import { RenderContext, renderStatusHtml } from "../render/page";
 import { renderBadgesHtml } from "../render/badgesPage";
-import {
-  renderDayTranslationsBadge,
-  renderReleaseBadge,
-  renderServiceStatusBadge,
-  renderTotalTranslationsBadge,
-  renderUptimeBadge,
-} from "../render/badge";
+import { BadgeSet, renderBadgeSet } from "../render/badge";
 import { Asset } from "./pages";
 import { buildDiscoveryAssets } from "./discovery";
 import { STATS_API_META } from "./meta";
 import { BADGE_ASSET_PATHS } from "./paths";
-
-const RELEASE_IDS: readonly ReleaseId[] = ["app", "appBeta", "api", "status"];
 
 const SITE_HEADERS = `/*
   Access-Control-Allow-Origin: *
@@ -61,40 +53,20 @@ export function buildSiteAssets(
   context: RenderContext,
   stats?: TranslationStats | null,
 ): Asset[] {
-  const totalTranslations = stats?.total ?? 0;
-  const dayTranslations = stats?.last24h ?? 0;
-  const serviceBadgeContent = renderServiceStatusBadge(snapshot.summary.overallStatus);
+  const badges = renderBadgeSet(snapshot, stats);
 
   const assets: Asset[] = [
     { path: "index.html", content: renderStatusHtml(snapshot, context), contentType: "text/html" },
     { path: "404.html", content: renderNotFoundHtml(snapshot.summary.overallStatus), contentType: "text/html" },
-    { path: "badges/index.html", content: renderBadgesHtml(snapshot, context, stats), contentType: "text/html" },
+    { path: "badges/index.html", content: renderBadgesHtml(snapshot, context, badges, stats), contentType: "text/html" },
     { path: "status.json", content: JSON.stringify(snapshot, null, 2), contentType: "application/json" },
-    {
-      path: BADGE_ASSET_PATHS.service,
-      content: serviceBadgeContent,
+    ...(Object.keys(BADGE_ASSET_PATHS) as Array<keyof BadgeSet>).map((id) => ({
+      path: BADGE_ASSET_PATHS[id],
+      content: badges[id],
       contentType: "image/svg+xml",
-    },
-    {
-      path: BADGE_ASSET_PATHS.uptime,
-      content: renderUptimeBadge(snapshot.summary.rolling90dRatio),
-      contentType: "image/svg+xml",
-    },
-    {
-      path: BADGE_ASSET_PATHS.totalTranslations,
-      content: renderTotalTranslationsBadge(totalTranslations),
-      contentType: "image/svg+xml",
-    },
-    {
-      path: BADGE_ASSET_PATHS.dayTranslations,
-      content: renderDayTranslationsBadge(dayTranslations),
-      contentType: "image/svg+xml",
-    },
+    })),
   ];
 
-  for (const id of RELEASE_IDS) {
-    assets.push({ path: BADGE_ASSET_PATHS[id], content: renderReleaseBadge(id, snapshot.releases), contentType: "image/svg+xml" });
-  }
   assets.push(...buildDiscoveryAssets(context.statusUrl, snapshot.meta.generatedAt));
   assets.push({ path: "_headers", content: SITE_HEADERS, contentType: "text/plain" });
 

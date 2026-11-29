@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { PRODUCTION_CHANNEL, isChannelId, releaseVersion, resolveChannelProfile, type ChannelProfile } from "../src/config/channelProfile";
 
 const APP_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const VERSION_PATTERN = /^\d+\.\d+\.\d+$/;
+const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$/;
+const MAX_VERSION_LENGTH = 32;
 
 export interface BuildChannel extends ChannelProfile {
   version: string;
@@ -14,7 +15,9 @@ export interface BuildChannel extends ChannelProfile {
 
 function readAppVersion(): string {
   const { version } = JSON.parse(readFileSync(resolve(APP_DIR, "version.json"), "utf8")) as { version?: string };
-  if (!version || !VERSION_PATTERN.test(version)) throw new Error(`app/version.json must hold a major.minor.patch version, found "${version}"`);
+  if (!version || version.length > MAX_VERSION_LENGTH || !VERSION_PATTERN.test(version)) {
+    throw new Error(`app/version.json must hold major.minor.patch with an optional suffix such as -rc1, at most ${MAX_VERSION_LENGTH} characters, found "${version}"`);
+  }
   return version;
 }
 
