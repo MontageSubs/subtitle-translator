@@ -1,6 +1,8 @@
-import { OverallStatus, SystemStatusSnapshot, TranslationStats } from "../types";
+import { OverallStatus, ReleaseId, ReleaseReading, SystemStatusSnapshot, TranslationStats } from "../types";
 import {
   formatCompactMetric,
+  releaseValueOf,
+  renderReleaseBadge,
   renderDayTranslationsBadge,
   renderServiceStatusBadge,
   renderTotalTranslationsBadge,
@@ -16,7 +18,16 @@ import { BADGES_CLIENT_SCRIPT } from "./badgesClientScript";
 import { BADGES_PAGE_STYLES } from "./badgesStyles";
 
 const BADGES_PAGE_TITLE = "Status Badges | Montage Subtitle Translator";
-const BADGES_PAGE_DESCRIPTION = "Embeddable live SVG status badges for Montage Subtitle Translator services and metrics.";
+const BADGES_PAGE_DESCRIPTION = "Embeddable live SVG status badges for Montage Subtitle Translator services, metrics and release versions.";
+
+const RELEASE_CARDS: ReadonlyArray<{ releaseId: ReleaseId; id: string; name: string; description: string }> = [
+  { releaseId: "app", id: "app-version", name: "App Version", description: "Version currently published by the production web app" },
+  { releaseId: "appBeta", id: "app-beta-version", name: "App Beta Version", description: "Version currently published by the beta web app" },
+  { releaseId: "api", id: "api-version", name: "API Version", description: "Version most recently reported by the translation API; it does not indicate availability" },
+];
+
+const releaseDotClass = ({ state }: ReleaseReading): string =>
+  state === "released" ? "dot-operational" : state === "offline" ? "dot-major_outage" : "dot-unknown";
 
 const OVERALL_SHORT_LABELS: Record<OverallStatus, string> = {
   operational: "Operational",
@@ -81,6 +92,15 @@ function buildBadgesList(
       currentValue: `${formatCompactMetric(stats?.last24h ?? 0)} in 24h`,
       statusClass: "dot-operational",
     },
+    ...RELEASE_CARDS.map(({ releaseId, id, name, description }) => ({
+      id,
+      name,
+      description,
+      badgePath: BADGE_ASSET_PATHS[releaseId],
+      badgeSvg: renderReleaseBadge(releaseId, snapshot.releases),
+      currentValue: releaseValueOf(snapshot.releases[releaseId]),
+      statusClass: releaseDotClass(snapshot.releases[releaseId]),
+    })),
   ];
 }
 
@@ -271,7 +291,7 @@ ${BADGES_PAGE_STYLES}
         <div class="hero-title-group">
           <h1 id="badges-hero-title">Status Badges</h1>
           <p class="hero-desc">
-            Production-grade live SVG badges representing real-time subtitle translation operational availability, rolling uptime, and processing metrics.
+            Production-grade live SVG badges representing real-time subtitle translation operational availability, rolling uptime, processing metrics, and release versions.
           </p>
         </div>
       </div>

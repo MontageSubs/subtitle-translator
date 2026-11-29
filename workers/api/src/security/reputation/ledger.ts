@@ -1,8 +1,12 @@
 import type { Env } from "../../config/env";
 import { DAY_MS, settingsFor, type Settings } from "../../config/settings";
+import { MAX_COMMIT_HOLD_MS } from "../../config/timing";
+import { settleWithin } from "../../support/settleWithin";
 import { reportFault } from "../../logging/fault";
 import { trace } from "../../logging/trace";
-import { cachedPaSessionToken, prefetchPaSessionToken, selectPaSessionToken } from "../../upstream/paSessionStore";
+import { awaitsReleaseConfirmation, reconcileRelease } from "../../storage/releaseReport";
+import { CONFIG_KEYS, selectConfigValues, toConfigMap, type DeferredWrite } from "../../storage/systemConfig";
+import { cachedPaSessionToken, claimPaSessionTokenWrite, prefetchPaSessionToken } from "../../upstream/paSessionStore";
 import {
   blankReputation, budgetUsedToday, dayBucket, evaluateGate, isBudgetEnforced, nextEscalationDays, todaysCaptchaCount, windowBucket,
   type BudgetRow, type Gate, type ReputationRow,
@@ -12,6 +16,7 @@ import { chargeBudget, insertSeal, selectBudget, selectReputation, selectSeal, u
 export interface LedgerReadOptions {
   sealVersion?: string;
   paSessionToken?: boolean;
+  releaseVersion?: string;
 }
 
 export interface LedgerOpening {
@@ -37,6 +42,8 @@ export class ReputationLedger {
   private budgetUsed = 0;
   private opening: Promise<LedgerOpening> | null = null;
   private pending = noPendingEffects();
+  private releaseWrite: DeferredWrite | null = null;
+  private readonly outstanding: Promise<unknown>[] = [];
 
   constructor(private readonly env: Env, readonly ipHash: string, private readonly now: number) {
     this.settings = settingsFor(env);
@@ -47,16 +54,21 @@ export class ReputationLedger {
     return (this.opening ??= this.read(options));
   }
 
-  private async read({ sealVersion, paSessionToken }: LedgerReadOptions): Promise<LedgerOpening> {
+  private async read({ sealVersion, paSessionToken, releaseVersion }: LedgerReadOptions): Promise<LedgerOpening> {
     const { DB: db } = this.env;
     const queries = [selectReputation(db, this.ipHash)];
     const budgetSlot = this.budgetEnforced ? queries.push(selectBudget(db)) - 1 : -1;
     const sealSlot = sealVersion ? queries.push(selectSeal(db, sealVersion)) - 1 : -1;
-    const tokenSlot = paSessionToken && cachedPaSessionToken() === null ? queries.push(selectPaSessionToken(db)) - 1 : -1;
+    const wantsToken = Boolean(paSessionToken) && cachedPaSessionToken() === null;
+    const reportedVersion = releaseVersion && awaitsReleaseConfirmation(this.env) ? releaseVersion : null;
+    const configKeys = [...(wantsToken ? [CONFIG_KEYS.paSessionToken] : []), ...(reportedVersion ? [CONFIG_KEYS.workerRelease] : [])];
+    const configSlot = configKeys.length ? queries.push(selectConfigValues(db, configKeys)) - 1 : -1;
     const results = await db.batch(queries);
     this.row = (results[0]!.results[0] as ReputationRow | undefined) ?? blankReputation();
     if (budgetSlot >= 0) this.budgetUsed = budgetUsedToday(results[budgetSlot]!.results[0] as BudgetRow | undefined, this.now);
-    if (tokenSlot >= 0) prefetchPaSessionToken(results[tokenSlot]!.results[0] as { value: string } | undefined);
+    const config = toConfigMap(configSlot >= 0 ? results[configSlot]!.results : []);
+    if (wantsToken) prefetchPaSessionToken(config.get(CONFIG_KEYS.paSessionToken));
+    if (reportedVersion) this.releaseWrite = reconcileRelease(db, reportedVersion, config.get(CONFIG_KEYS.workerRelease), this.now);
     const storedSeal = sealSlot >= 0 ? ((results[sealSlot]!.results[0] as { seal: string } | undefined)?.seal ?? null) : null;
     return { gate: evaluateGate(this.settings, this.row, this.now), storedSeal };
   }
@@ -109,19 +121,31 @@ export class ReputationLedger {
     this.pending.seals.push([version, seal]);
   }
 
-  applyInBackground(ctx: ExecutionContext, effect: () => void): void {
-    ctx.waitUntil(
+  holdCommitFor(stream: Promise<unknown>): void {
+    this.outstanding.push(settleWithin(stream, MAX_COMMIT_HOLD_MS));
+  }
+
+  applyInBackground(effect: () => void): void {
+    this.outstanding.push(
       this.open()
-        .then(() => {
-          effect();
-          return this.flush();
-        })
+        .then(effect)
         .catch((error) => reportFault("ledger_background_failed", error, this.ipHash))
     );
   }
 
   settle(ctx: ExecutionContext): void {
-    ctx.waitUntil(this.flush());
+    ctx.waitUntil(this.commit());
+  }
+
+  private async commit(): Promise<void> {
+    await Promise.allSettled(this.outstanding);
+    await this.flush();
+  }
+
+  private claimDeferredWrites(): DeferredWrite[] {
+    const writes = [this.releaseWrite, claimPaSessionTokenWrite(this.env.DB, this.now)];
+    this.releaseWrite = null;
+    return writes.filter((write): write is DeferredWrite => write !== null);
   }
 
   private drain(): D1PreparedStatement[] {
@@ -141,11 +165,14 @@ export class ReputationLedger {
   }
 
   private async flush(): Promise<void> {
-    const statements = this.drain();
+    const deferred = this.claimDeferredWrites();
+    const statements = [...this.drain(), ...deferred.map(({ statement }) => statement)];
     if (!statements.length) return;
     try {
       await this.env.DB.batch(statements);
+      for (const write of deferred) write.committed();
     } catch (error) {
+      for (const write of deferred) write.abandoned();
       reportFault("ledger_commit_failed", error, this.ipHash);
     }
   }

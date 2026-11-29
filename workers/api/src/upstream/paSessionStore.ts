@@ -1,7 +1,8 @@
-const TOKEN_KEY = "pa_session_token";
+import { CONFIG_KEYS, upsertConfigValue, type DeferredWrite } from "../storage/systemConfig";
 
 let hotToken: string | null = null;
-let prefetchedToken: string | null | undefined;
+let prefetchedToken: string | null = null;
+let unsavedToken: string | null = null;
 
 export const cachedPaSessionToken = (): string | null => hotToken;
 
@@ -9,19 +10,25 @@ export const cachePaSessionToken = (token: string): void => {
   hotToken = token;
 };
 
-export const selectPaSessionToken = (db: D1Database): D1PreparedStatement => db.prepare("SELECT value FROM system_config WHERE key = ?1").bind(TOKEN_KEY);
+export const prefetchedPaSessionToken = (): string | null => prefetchedToken;
 
-export const prefetchPaSessionToken = (row: { value: string } | undefined): void => {
-  prefetchedToken = row?.value || null;
+export const prefetchPaSessionToken = (token: string | undefined): void => {
+  prefetchedToken = token || null;
 };
 
-export async function readPaSessionToken(db: D1Database): Promise<string | null> {
-  if (prefetchedToken !== undefined) return prefetchedToken;
-  return (await selectPaSessionToken(db).first<{ value: string }>())?.value || null;
-}
+export const queuePaSessionTokenWrite = (token: string): void => {
+  unsavedToken = token;
+};
 
-export const writePaSessionToken = (db: D1Database, token: string): Promise<unknown> =>
-  db
-    .prepare("INSERT INTO system_config (key, value, updated_at) VALUES (?1, ?2, ?3) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at")
-    .bind(TOKEN_KEY, token, Date.now())
-    .run();
+export function claimPaSessionTokenWrite(db: D1Database, now: number): DeferredWrite | null {
+  const token = unsavedToken;
+  if (token === null) return null;
+  unsavedToken = null;
+  return {
+    statement: upsertConfigValue(db, CONFIG_KEYS.paSessionToken, token, now),
+    committed: () => undefined,
+    abandoned: () => {
+      if (token === hotToken) unsavedToken ??= token;
+    },
+  };
+}

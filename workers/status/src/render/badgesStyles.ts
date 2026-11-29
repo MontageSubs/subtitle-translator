@@ -210,7 +210,8 @@ ${BASE_STYLES}
       flex-shrink: 0;
     }
     .pulse-dot.dot-degraded { background: #f59e0b; }
-    .pulse-dot.dot-outage { background: #ef4444; }
+    .pulse-dot.dot-major_outage { background: #ef4444; }
+    .pulse-dot.dot-unknown { background: #6b7280; }
     .pulse-dot.dot-maintenance { background: #2563eb; }
 
     .badges-panel {

@@ -1,4 +1,4 @@
-import { OverallStatus } from "../types";
+import { OverallStatus, ReleaseId, ReleaseReading, Releases } from "../types";
 import { OVERALL_COLORS } from "./overall";
 
 const STATUS_LABELS: Record<OverallStatus, string> = {
@@ -98,4 +98,24 @@ export function renderTotalTranslationsBadge(total: number): string {
 
 export function renderDayTranslationsBadge(last24h: number): string {
   return renderBadgeSvg("past 24h", formatCompactMetric(last24h), "#059669");
+}
+
+const RELEASE_BADGES: Record<ReleaseId, { label: string; color: string }> = {
+  app: { label: "app", color: "#0284c7" },
+  appBeta: { label: "app beta", color: "#7c3aed" },
+  api: { label: "api", color: "#0284c7" },
+};
+
+const RELEASE_STATE_LABELS = { offline: "offline", not_deployed: "not deployed", unknown: "unknown" } as const;
+
+const UNAVAILABLE_COLOR = "#6b7280";
+
+export const releaseValueOf = (reading: ReleaseReading): string =>
+  reading.state === "released" ? `v${reading.version}` : RELEASE_STATE_LABELS[reading.state];
+
+export function renderReleaseBadge(id: ReleaseId, releases: Releases): string {
+  const { label, color } = RELEASE_BADGES[id];
+  const reading = releases[id];
+  const fill = reading.state === "released" ? color : reading.state === "offline" ? OVERALL_COLORS.major_outage : UNAVAILABLE_COLOR;
+  return renderBadgeSvg(label, releaseValueOf(reading), fill);
 }

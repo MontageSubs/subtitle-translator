@@ -3,7 +3,7 @@ import { registerRuntimeSecret } from "../../../../http/outputGuard";
 import { reportFault } from "../../../../logging/fault";
 import { resolveChromeUserAgent } from "../../../../upstream/clientUserAgent";
 import { egressBrowserFetch } from "../../../../upstream/egress";
-import { cachedPaSessionToken, cachePaSessionToken, readPaSessionToken, writePaSessionToken } from "../../../../upstream/paSessionStore";
+import { cachedPaSessionToken, cachePaSessionToken, prefetchedPaSessionToken, queuePaSessionTokenWrite } from "../../../../upstream/paSessionStore";
 
 const ELEMENT_SCRIPT_URL = "https://translate.google.com/translate_a/element.js";
 const BUNDLE_URL_PATTERN = /['"]((?:https?:)?\\?\/\\?\/translate\.googleapis\.com\\?\/_\\?\/translate_http\\?\/_\\?\/js\\?\/[^'"]+)['"]/i;
@@ -14,6 +14,11 @@ let activeRefresh: Promise<string> | null = null;
 function remember(token: string): void {
   cachePaSessionToken(token);
   registerRuntimeSecret(token);
+}
+
+function adopt(token: string): void {
+  remember(token);
+  queuePaSessionTokenWrite(token);
 }
 
 async function scrapeToken(userAgent: string): Promise<string> {
@@ -35,12 +40,11 @@ async function scrapeToken(userAgent: string): Promise<string> {
   return tokenMatch[1];
 }
 
-export function refreshSessionToken(env: Env, clientUserAgent?: string): Promise<string> {
+export function refreshSessionToken(clientUserAgent?: string): Promise<string> {
   activeRefresh ??= (async () => {
     try {
       const token = await scrapeToken(resolveChromeUserAgent(clientUserAgent));
-      remember(token);
-      await writePaSessionToken(env.DB, token).catch((error) => reportFault("google_pa_token_persist_failed", error));
+      adopt(token);
       return token;
     } finally {
       activeRefresh = null;
@@ -52,15 +56,14 @@ export function refreshSessionToken(env: Env, clientUserAgent?: string): Promise
 export async function getSessionToken(env: Env, clientUserAgent?: string): Promise<string> {
   const cached = cachedPaSessionToken();
   if (cached) return cached;
-  const persisted = await readPaSessionToken(env.DB).catch(() => null);
+  const persisted = prefetchedPaSessionToken();
   if (persisted) {
     remember(persisted);
     return persisted;
   }
   if (env.PROVIDER_KEY_GOOGLE) {
-    remember(env.PROVIDER_KEY_GOOGLE);
-    await writePaSessionToken(env.DB, env.PROVIDER_KEY_GOOGLE).catch(() => undefined);
+    adopt(env.PROVIDER_KEY_GOOGLE);
     return env.PROVIDER_KEY_GOOGLE;
   }
-  return refreshSessionToken(env, clientUserAgent);
+  return refreshSessionToken(clientUserAgent);
 }

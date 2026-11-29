@@ -45,7 +45,7 @@ export async function screenHandshake(rc: RequestContext): Promise<Response | nu
   if (score < BLOCK_SCORE) return null;
   const causes = signals.map((signal) => signal.cause).join(",");
   const { ipHash, ledger } = await identifyClient(rc);
-  ledger.applyInBackground(rc.ctx, () => ledger.quarantine("handshake_screen"));
+  ledger.applyInBackground(() => ledger.quarantine("handshake_screen"));
   trace(1, "security", "HANDSHAKE_SCREEN_FAILED", `Request headers failed handshake screen causes=${causes} score=${score} -> quarantined`, ipHash);
   return verificationFailed(rc, `handshake_screen causes=${causes}`, ipHash);
 }

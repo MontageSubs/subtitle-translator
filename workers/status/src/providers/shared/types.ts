@@ -35,6 +35,7 @@ export interface ProviderReport {
 export interface ProviderExecutionContext {
   windowMetrics: WindowMetrics;
   sharedState: Map<string, any>;
+  paSessionToken: string | null;
 }
 
 export interface ProviderIdentity {

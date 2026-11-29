@@ -7,6 +7,6 @@ export default {
   fetch: (request, env, ctx) => handleRequest(request, env, ctx, WORKER_VERSION),
 
   async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
-    runScheduledTasks(env, ctx);
+    runScheduledTasks(env, ctx, WORKER_VERSION);
   },
 } satisfies ExportedHandler<Env>;

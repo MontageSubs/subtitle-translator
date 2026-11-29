@@ -24,17 +24,17 @@ async function rollupCounters(env: Env): Promise<TaskResult> {
   return config ? rollupAgedTranslationCounters(config) : SKIPPED;
 }
 
-async function runCycle(env: Env): Promise<void> {
+async function runCycle(env: Env, workerVersion: string): Promise<void> {
   const [maintenance, rolled] = await Promise.all([
-    attempt("d1_maintenance_failed", () => runD1Maintenance(env)),
+    attempt("d1_maintenance_failed", () => runD1Maintenance(env, workerVersion)),
     attempt("counter_rollup_failed", () => rollupCounters(env)),
   ]);
   const failed = maintenance === FAILED || rolled === FAILED;
-  const { pruned, seals, endpoints } = maintenance === FAILED ? { pruned: FAILED, seals: FAILED, endpoints: FAILED } : maintenance;
-  writeLine(failed ? "error" : "log", "cron", failed ? "failed" : "ok", `pruned=${pruned} seals=${seals} rolled=${rolled} endpoints=${endpoints}`);
+  const { pruned, seals, endpoints, release } = maintenance === FAILED ? { pruned: FAILED, seals: FAILED, endpoints: FAILED, release: FAILED } : maintenance;
+  writeLine(failed ? "error" : "log", "cron", failed ? "failed" : "ok", `pruned=${pruned} seals=${seals} rolled=${rolled} endpoints=${endpoints} release=${release}`);
 }
 
-export function runScheduledTasks(env: Env, ctx: ExecutionContext): void {
+export function runScheduledTasks(env: Env, ctx: ExecutionContext, workerVersion: string): void {
   applyDebugLevel(env.LOG_DEBUG);
-  ctx.waitUntil(runCycle(env));
+  ctx.waitUntil(runCycle(env, workerVersion));
 }

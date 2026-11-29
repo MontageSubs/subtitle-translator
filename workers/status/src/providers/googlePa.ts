@@ -11,8 +11,8 @@ export const googlePaProvider = defineProvider(
     group: "translation_engines",
     referenceUrl: "https://status.cloud.google.com/",
   },
-  async (env) => {
-    const result = await probeGooglePA(env.DB).catch(() => ({
+  async (_env, { paSessionToken }) => {
+    const result = await probeGooglePA(paSessionToken).catch(() => ({
       componentId: "google_translate_public",
       success: false,
       httpStatus: 0,

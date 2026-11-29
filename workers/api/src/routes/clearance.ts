@@ -12,7 +12,7 @@ import { logRequest } from "../logging/requestLog";
 import { trace } from "../logging/trace";
 
 export async function handleClearance(rc: RequestContext): Promise<Response> {
-  const { env, ctx, request } = rc;
+  const { env, request } = rc;
   if (!env.CAPTCHA_SECRET) {
     logRequest(rc, "error", "status=501 reason=captcha_unconfigured");
     return jsonResponse(rc, { error: "captcha not configured" }, 501);
@@ -28,7 +28,7 @@ export async function handleClearance(rc: RequestContext): Promise<Response> {
     return reject(rc, { status: 403, body: { error: "captcha verification failed" }, reason: "captcha_verification_failed", ipHash });
   }
 
-  ledger.applyInBackground(ctx, () => ledger.recordCaptchaSolved());
+  ledger.applyInBackground(() => ledger.recordCaptchaSolved());
 
   const ring = await resolveSecretRing(env);
   const [clearance, session] = await Promise.all([

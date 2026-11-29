@@ -22,7 +22,7 @@ export function createGooglePaTransport(env: Env, preferred: PaRegion): GoogleHt
         let response = await post(await getSessionToken(env, clientUserAgent));
         let text = await response.text();
         if (isGooglePaAuthFailure(response.status, text)) {
-          response = await post(await refreshSessionToken(env, clientUserAgent));
+          response = await post(await refreshSessionToken(clientUserAgent));
           text = await response.text();
         }
         if (!response.ok) throw parseUpstreamError(response.status, text, PROVIDER_ID);

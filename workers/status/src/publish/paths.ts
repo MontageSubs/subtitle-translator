@@ -3,6 +3,9 @@ export const BADGE_ASSET_PATHS = {
   uptime: "badges/status/uptime.svg",
   totalTranslations: "badges/translations/total.svg",
   dayTranslations: "badges/translations/24h.svg",
+  app: "badges/version/app.svg",
+  appBeta: "badges/version/app-beta.svg",
+  api: "badges/version/api.svg",
 } as const;
 
 export const BADGE_ASSET_TITLES: Record<keyof typeof BADGE_ASSET_PATHS, string> = {
@@ -10,4 +13,7 @@ export const BADGE_ASSET_TITLES: Record<keyof typeof BADGE_ASSET_PATHS, string> 
   uptime: "Rolling uptime badge",
   totalTranslations: "Total translations badge",
   dayTranslations: "Translations in the last 24 hours badge",
+  app: "App version badge",
+  appBeta: "App beta version badge",
+  api: "Translation API version badge",
 };

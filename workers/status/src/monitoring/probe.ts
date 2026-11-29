@@ -24,8 +24,6 @@ const withTrailingSlash = (url: string): string => (url.endsWith("/") ? url : `$
 
 const cacheBusted = (url: string): string => `${url}?_t=${Date.now()}`;
 
-const describeError = (error: unknown): string => (error instanceof Error ? error.message : String(error));
-
 interface FrontendProbeOptions {
   retries?: number;
   acceptRedirect?: boolean;
@@ -135,26 +133,6 @@ export async function probeWebApp(siteUrl: string, fallbackUrl: string): Promise
   return { primary, fallback, redirectTarget: { url: relocatedUrl, probe } };
 }
 
-const PA_SESSION_TOKEN_KEY = "pa_session_token";
-
-const readPaSessionToken = async (db: D1Database): Promise<string | null> =>
-  (await db.prepare("SELECT value FROM system_config WHERE key = ?1").bind(PA_SESSION_TOKEN_KEY).first<{ value: string }>())?.value || null;
-
-async function loadGooglePaSessionToken(db?: D1Database): Promise<string | null> {
-  if (!db) {
-    logDiagnostic("ProbeGooglePA", "D1 database binding not provided");
-    return null;
-  }
-  try {
-    const token = await readPaSessionToken(db);
-    logDiagnostic("ProbeGooglePA", `Session token loaded from D1: ${Boolean(token)}`);
-    return token;
-  } catch (error) {
-    logDiagnostic("ProbeGooglePA", `D1 session token lookup error: ${describeError(error)}`);
-    return null;
-  }
-}
-
 async function attemptGooglePa(
   sessionToken: string | null,
   { signal, attempt, elapsed }: AttemptContext,
@@ -215,8 +193,7 @@ async function attemptGooglePa(
   return { result };
 }
 
-export async function probeGooglePA(db?: D1Database, retries = 2): Promise<ProbeResult> {
-  const sessionToken = await loadGooglePaSessionToken(db);
+export function probeGooglePA(sessionToken: string | null, retries = 2): Promise<ProbeResult> {
   return runProbe({
     logTag: "ProbeGooglePA",
     failureLabel: "google_pa",

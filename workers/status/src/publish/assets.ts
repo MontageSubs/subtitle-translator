@@ -1,9 +1,10 @@
-import { SystemStatusSnapshot, TranslationStats } from "../types";
+import { ReleaseId, SystemStatusSnapshot, TranslationStats } from "../types";
 import { renderNotFoundHtml } from "../render/notFound";
 import { RenderContext, renderStatusHtml } from "../render/page";
 import { renderBadgesHtml } from "../render/badgesPage";
 import {
   renderDayTranslationsBadge,
+  renderReleaseBadge,
   renderServiceStatusBadge,
   renderTotalTranslationsBadge,
   renderUptimeBadge,
@@ -12,6 +13,8 @@ import { Asset } from "./pages";
 import { buildDiscoveryAssets } from "./discovery";
 import { STATS_API_META } from "./meta";
 import { BADGE_ASSET_PATHS } from "./paths";
+
+const RELEASE_IDS: readonly ReleaseId[] = ["app", "appBeta", "api"];
 
 const SITE_HEADERS = `/*
   Access-Control-Allow-Origin: *
@@ -89,6 +92,9 @@ export function buildSiteAssets(
     },
   ];
 
+  for (const id of RELEASE_IDS) {
+    assets.push({ path: BADGE_ASSET_PATHS[id], content: renderReleaseBadge(id, snapshot.releases), contentType: "image/svg+xml" });
+  }
   assets.push(...buildDiscoveryAssets(context.statusUrl, snapshot.meta.generatedAt));
   assets.push({ path: "_headers", content: SITE_HEADERS, contentType: "text/plain" });
 

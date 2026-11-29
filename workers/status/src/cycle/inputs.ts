@@ -7,6 +7,7 @@ import {
   readTrackingStart,
   readTranslationStats,
 } from "../data/turso";
+import { EMPTY_WORKER_SHARED_CONFIG, readWorkerSharedConfig, type WorkerSharedConfig } from "../data/workerSharedConfig";
 import { fetchMaintenanceSchedule } from "../incidents/maintenance";
 import { probeStatusSite, probeWebApp } from "../monitoring/probe";
 import { fetchPublishedStatusJson } from "../publish/pages";
@@ -25,6 +26,7 @@ export interface CycleInputs {
   webAppProbes: WebAppProbes;
   maintenanceItems: Awaited<ReturnType<typeof fetchMaintenanceSchedule>>;
   publishedSnapshot: Awaited<ReturnType<typeof fetchPublishedStatusJson>>;
+  sharedConfig: WorkerSharedConfig;
 }
 
 interface GuardedRead<T> {
@@ -71,6 +73,7 @@ export async function collectCycleInputs(
     webAppProbes,
     maintenanceItems,
     publishedSnapshot,
+    sharedConfig,
   ] = await Promise.all([
     guardedRead(
       enabled,
@@ -120,6 +123,10 @@ export async function collectCycleInputs(
     probeWebApp(site.mainSiteUrl, site.fallbackSiteUrl),
     fetchMaintenanceSchedule(maintenanceDocUrl),
     fetchPublishedStatusJson(env),
+    readWorkerSharedConfig(env.DB).catch((error) => {
+      logSystemError("D1ReadSharedConfig", error);
+      return EMPTY_WORKER_SHARED_CONFIG;
+    }),
   ]);
 
   return {
@@ -132,5 +139,6 @@ export async function collectCycleInputs(
     webAppProbes,
     maintenanceItems,
     publishedSnapshot,
+    sharedConfig,
   };
 }

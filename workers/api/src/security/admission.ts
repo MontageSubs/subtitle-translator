@@ -22,7 +22,7 @@ const isFromRiskyAsn = (rc: RequestContext): boolean => {
 export async function throttleClient(rc: RequestContext): Promise<Outcome<Client>> {
   const client = await identifyClient(rc);
   if (await consumeBurst(rc.env, client.ipHash)) return proceed(client);
-  client.ledger.applyInBackground(rc.ctx, () => client.ledger.quarantine("burst_tripped"));
+  client.ledger.applyInBackground(() => client.ledger.quarantine("burst_tripped"));
   trace(1, "security", "BURST_TRIPPED", `Burst trip on ${rc.path} -> Escalating quarantine in D1 ip_shield`, client.ipHash);
   return halt(verificationRequired(rc, "burst_tripped", client.ipHash));
 }

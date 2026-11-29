@@ -1,6 +1,6 @@
 import { Env, isTursoConfigured, resolveMaintenanceDocUrl, resolveSiteConfig, resolveTursoConfig, SiteConfig } from "../config";
 import { orderEndpoints, recommendedUrlOf, resolveEndpoints, resolveServiceEndpoint } from "../endpoints/resolve";
-import { readReportedServiceEndpoints } from "../data/reportedServiceEndpoints";
+import { probeAppReleases } from "../monitoring/releaseProbe";
 import { ensureTrackingStart, initDatabaseSchema, pruneExpiredMetrics } from "../data/turso";
 import { arbitrateSystemStatus } from "../arbitration/arbitrator";
 import { assessReachability } from "../signals/reachability";
@@ -9,7 +9,7 @@ import { runAllProviders, ProviderReport } from "../providers/index";
 import { buildSiteAssets } from "../publish/assets";
 import { deployAssets } from "../publish/pages";
 import { logCycleSummary, logDiagnostic, logSystemError, setDebugMode } from "../logger";
-import { Incident, ServiceEndpoint, TursoConfig } from "../types";
+import { Incident, ReleaseReading, ServiceEndpoint, TursoConfig } from "../types";
 import { STATUS_DISPLAY_DAYS, collectCycleInputs } from "./inputs";
 
 export interface CycleOptions {
@@ -19,6 +19,8 @@ export interface CycleOptions {
 }
 
 const todayIsoDate = (): string => new Date().toISOString().slice(0, 10);
+
+const apiReleaseOf = (version: string | null): ReleaseReading => (version ? { state: "released", version } : { state: "unknown" });
 
 const describeError = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
@@ -93,10 +95,6 @@ export async function runStatusCycle(env: Env, ctx: ExecutionContext, options: C
   }
 
   const nowUtc = new Date();
-  const providerReports = await runAllProviders(env, {
-    windowMetrics: inputs.windowMetrics,
-    sharedState: new Map<string, any>(),
-  });
   const reachabilitySignals = assessReachability({
     mainSiteUrl: site.mainSiteUrl,
     statusUrl: site.statusUrl,
@@ -104,12 +102,20 @@ export async function runStatusCycle(env: Env, ctx: ExecutionContext, options: C
     statusSiteProbes: inputs.statusSiteProbes,
   });
 
-  const reportedServiceEndpoints = await readReportedServiceEndpoints(env.DB).catch((error) => {
-    logSystemError("D1ReadServiceEndpoints", error);
-    return null;
-  });
-  const serviceEndpoint = resolveServiceEndpoint(reportedServiceEndpoints);
+  const serviceEndpoint = resolveServiceEndpoint(inputs.sharedConfig.serviceEndpoints);
   const endpoints = orderEndpoints([...resolveEndpoints(site, inputs.webAppProbes, inputs.statusSiteProbes), ...(serviceEndpoint ? [serviceEndpoint] : [])]);
+  const webAppEndpoint = endpoints.find((endpoint) => endpoint.id === "web_app");
+  const isMainSiteAvailable = inputs.webAppProbes.primary.success || webAppEndpoint?.recommendedSource !== "primary";
+  const servingSite = applyRecommendedWebApp(site, webAppEndpoint);
+
+  const [providerReports, appReleases] = await Promise.all([
+    runAllProviders(env, {
+      windowMetrics: inputs.windowMetrics,
+      sharedState: new Map<string, any>(),
+      paSessionToken: inputs.sharedConfig.paSessionToken,
+    }),
+    probeAppReleases(isMainSiteAvailable ? servingSite.mainSiteUrl : null),
+  ]);
   const existingIncidents = mergeIncidents(inputs.publishedSnapshot?.incidents, options.manualIncident);
   const snapshot = arbitrateSystemStatus({
     windowMetrics: inputs.windowMetrics,
@@ -119,6 +125,7 @@ export async function runStatusCycle(env: Env, ctx: ExecutionContext, options: C
     providerReports,
     reachabilitySignals,
     endpoints,
+    releases: { ...appReleases, api: apiReleaseOf(inputs.sharedConfig.apiVersion) },
     maintenanceResult: evaluateMaintenanceSchedule(inputs.maintenanceItems, nowUtc, {
       storedIncidents: existingIncidents,
       retentionDays: STATUS_DISPLAY_DAYS,
@@ -133,9 +140,6 @@ export async function runStatusCycle(env: Env, ctx: ExecutionContext, options: C
     purgeCutoffSec: options.purgeCutoffSec,
   });
 
-  const webAppEndpoint = endpoints.find((endpoint) => endpoint.id === "web_app");
-  const isMainSiteAvailable = inputs.webAppProbes.primary.success || webAppEndpoint?.recommendedSource !== "primary";
-  const servingSite = applyRecommendedWebApp(site, webAppEndpoint);
   const assets = buildSiteAssets(
     snapshot,
     {

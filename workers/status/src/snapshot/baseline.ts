@@ -1,6 +1,8 @@
-import { SystemStatusSnapshot } from "../types";
+import { Releases, SystemStatusSnapshot } from "../types";
 import { COMPONENT_DEFINITIONS } from "../arbitration/components";
 import { STATUS_API_META } from "../publish/meta";
+
+export const UNKNOWN_RELEASES: Releases = { app: { state: "unknown" }, appBeta: { state: "unknown" }, api: { state: "unknown" } };
 
 export function createBaselineSnapshot(statusUrl: string, retentionDays = 90): SystemStatusSnapshot {
   return {
@@ -29,5 +31,6 @@ export function createBaselineSnapshot(statusUrl: string, retentionDays = 90): S
     incidents: [],
     externalReferences: [],
     endpoints: [],
+    releases: UNKNOWN_RELEASES,
   };
 }

@@ -101,6 +101,14 @@ export interface ReportedServiceEndpoints {
   fallback: string;
 }
 
+export type ReleaseReading =
+  | { state: "released"; version: string }
+  | { state: "offline" | "not_deployed" | "unknown" };
+
+export type ReleaseId = "app" | "appBeta" | "api";
+
+export type Releases = Record<ReleaseId, ReleaseReading>;
+
 export interface SystemStatusSnapshot {
   meta: {
     generatedAt: string;
@@ -121,6 +129,7 @@ export interface SystemStatusSnapshot {
   incidents: Incident[];
   externalReferences: ExternalReference[];
   endpoints: ServiceEndpoint[];
+  releases: Releases;
 }
 
 export interface TranslationStats {

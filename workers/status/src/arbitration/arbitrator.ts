@@ -1,4 +1,4 @@
-import { CellOverrides, Incident, ProbeResult, ServiceEndpoint, SystemStatusSnapshot, WindowMetrics } from "../types";
+import { CellOverrides, Incident, ProbeResult, Releases, ServiceEndpoint, SystemStatusSnapshot, WindowMetrics } from "../types";
 import { MaintenanceEvaluationResult } from "../incidents/maintenance";
 import { ProviderReport } from "../providers/index";
 import { reconcileSnapshotHistory } from "../snapshot/reconcile";
@@ -19,6 +19,7 @@ export interface ArbitrationInputs {
   providerReports: ProviderReport[];
   reachabilitySignals: ReachabilitySignal[];
   endpoints: ServiceEndpoint[];
+  releases: Releases;
   maintenanceResult?: MaintenanceEvaluationResult;
   existingIncidents?: Incident[];
   statusDistributionColdStart?: boolean;
@@ -75,6 +76,7 @@ export function arbitrateSystemStatus(inputs: ArbitrationInputs): SystemStatusSn
       incidents: book.incidents,
       externalReferences: buildExternalReferences(providerReports),
       endpoints: inputs.endpoints,
+      releases: inputs.releases,
     },
     { overrides: inputs.historyOverrides, nowMs: nowUtc.getTime(), refreshStatuses: false },
   );
