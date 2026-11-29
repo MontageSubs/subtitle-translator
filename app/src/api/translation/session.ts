@@ -7,7 +7,7 @@ import { FALLBACK_CAPABILITIES, parseCapabilities } from "./capabilities";
 import { buildHello } from "./hello";
 import { recordInteractionFailure } from "./lastStatus";
 import { withRetry } from "./retry";
-import { adoptSession, hasFreshSession, takeFreshSession, type Session } from "./sessionStore";
+import { hasFreshSession, sessionFrom, storeSession, takeFreshSession, type Session } from "./sessionStore";
 import { currentClearance } from "./tokens";
 import { postJson } from "./transport";
 import type { WorkerCapabilities } from "./types";
@@ -21,9 +21,8 @@ function assertWorkerCompatible(workerVersion: unknown): void {
 
 let capabilities: WorkerCapabilities | null = tabStorage.readJson<WorkerCapabilities>(STORAGE_KEYS.capabilities);
 
-export function openSession(signal?: AbortSignal): Promise<void> {
+function requestSession(signal?: AbortSignal): Promise<Session> {
   return withRetry(async () => {
-    if (hasFreshSession()) return;
     const clearance = currentClearance();
     const payload = await postJson("/session", { ...(clearance ? { clearance } : {}), ...(await buildHello()) }, signal);
     assertWorkerCompatible(payload.worker_version);
@@ -32,8 +31,13 @@ export function openSession(signal?: AbortSignal): Promise<void> {
       capabilities = parsed;
       tabStorage.writeJson(STORAGE_KEYS.capabilities, parsed);
     }
-    adoptSession(payload);
+    return sessionFrom(payload);
   }, signal, false);
+}
+
+export async function openSession(signal?: AbortSignal): Promise<void> {
+  if (hasFreshSession()) return;
+  storeSession(await requestSession(signal));
 }
 
 export async function resolveCapabilities(signal?: AbortSignal): Promise<WorkerCapabilities> {
@@ -42,8 +46,5 @@ export async function resolveCapabilities(signal?: AbortSignal): Promise<WorkerC
 }
 
 export async function takeSession(signal?: AbortSignal): Promise<Session> {
-  const ready = takeFreshSession();
-  if (ready) return ready;
-  await openSession(signal);
-  return takeFreshSession()!;
+  return (await takeFreshSession()) ?? requestSession(signal);
 }

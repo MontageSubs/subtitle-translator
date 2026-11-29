@@ -1,6 +1,6 @@
-import { IDLE_STANDBY_MARGIN_MS } from "../../config/environment";
+import { SESSION_USABLE_RATIO } from "../../config/environment";
 import { STORAGE_KEYS } from "../../config/storage";
-import { tabStorage } from "../../utils/safeStorage";
+import { persistentStorage } from "../../utils/safeStorage";
 import { WorkerRequestError } from "./errors";
 import { readSessionClaims, type SessionClaims } from "./tokens";
 import type { WorkerSessionPayload } from "./types";
@@ -9,40 +9,56 @@ export interface Session extends WorkerSessionPayload, SessionClaims {
   issuedAt: number;
 }
 
+const TAKE_LOCK = `${STORAGE_KEYS.session}:take`;
+
+let unpersisted: Session | null = null;
+
 function isFresh(candidate: Session | null): candidate is Session {
-  return candidate !== null && Date.now() - candidate.issuedAt < candidate.ttl - IDLE_STANDBY_MARGIN_MS;
+  if (candidate === null) return false;
+  const elapsed = Date.now() - candidate.issuedAt;
+  return elapsed >= 0 && elapsed < candidate.ttl * SESSION_USABLE_RATIO;
 }
 
-function restoreSession(): Session | null {
-  const stored = tabStorage.readJson<Session>(STORAGE_KEYS.session);
+function readFreshSession(): Session | null {
+  const stored = persistentStorage.readJson<Session>(STORAGE_KEYS.session) ?? unpersisted;
   if (isFresh(stored)) return stored;
-  if (stored !== null) tabStorage.removeItem(STORAGE_KEYS.session);
+  if (stored !== null) discardSession();
   return null;
 }
 
-let session: Session | null = restoreSession();
-
-export function hasFreshSession(): boolean {
-  if (isFresh(session)) return true;
-  session = restoreSession();
-  return session !== null;
+function exclusively<T>(action: () => T): Promise<T> {
+  return "locks" in navigator ? navigator.locks.request(TAKE_LOCK, action) : Promise.resolve(action());
 }
 
-export function adoptSession({ token, challengeKey }: WorkerSessionPayload): void {
+export function sessionFrom({ token, challengeKey }: WorkerSessionPayload): Session {
   const claims = readSessionClaims(token);
   if (!claims) throw new WorkerRequestError("worker issued an unreadable session", { code: "session_unreadable" });
-  session = { token, challengeKey, ...claims, issuedAt: Date.now() };
-  tabStorage.writeJson(STORAGE_KEYS.session, session);
+  return { token, challengeKey, ...claims, issuedAt: Date.now() };
+}
+
+export function storeSession(issued: Session): void {
+  const current = readFreshSession();
+  if (current && current.ts > issued.ts) return;
+  unpersisted = persistentStorage.tryWriteJson(STORAGE_KEYS.session, issued) ? null : issued;
+}
+
+export function adoptSession(payload: WorkerSessionPayload): void {
+  storeSession(sessionFrom(payload));
+}
+
+export function hasFreshSession(): boolean {
+  return readFreshSession() !== null;
 }
 
 export function discardSession(): void {
-  session = null;
-  tabStorage.removeItem(STORAGE_KEYS.session);
+  unpersisted = null;
+  persistentStorage.removeItem(STORAGE_KEYS.session);
 }
 
-export function takeFreshSession(): Session | null {
-  if (!hasFreshSession()) return null;
-  const active = session!;
-  discardSession();
-  return active;
+export function takeFreshSession(): Promise<Session | null> {
+  return exclusively(() => {
+    const active = readFreshSession();
+    if (active) discardSession();
+    return active;
+  });
 }

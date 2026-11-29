@@ -17,14 +17,15 @@ function readTokenPayload(token: string): Record<string, unknown> | null {
 }
 
 export interface SessionClaims {
+  ts: number;
   nonce: number;
   ttl: number;
   recipe: Recipe;
 }
 
 export function readSessionClaims(token: string): SessionClaims | null {
-  const { nonce, ttl, recipe } = readTokenPayload(token) ?? {};
-  return Number.isInteger(nonce) && typeof ttl === "number" && ttl > 0 && recipe && typeof recipe === "object" ? { nonce: nonce as number, ttl, recipe: recipe as Recipe } : null;
+  const { ts, nonce, ttl, recipe } = readTokenPayload(token) ?? {};
+  return typeof ts === "number" && Number.isFinite(ts) && Number.isInteger(nonce) && typeof ttl === "number" && ttl > 0 && recipe && typeof recipe === "object" ? { ts, nonce: nonce as number, ttl, recipe: recipe as Recipe } : null;
 }
 
 export function isTokenFresh(token: string): boolean {

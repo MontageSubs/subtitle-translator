@@ -15,7 +15,7 @@ export const TURNSTILE_SITE_KEY: string =
   import.meta.env.VITE_TURNSTILE_SITE_KEY || "";
 
 export const REQUEST_TIMEOUT_MS = 30_000;
-export const IDLE_STANDBY_MARGIN_MS = 2_000;
+export const SESSION_USABLE_RATIO = 0.9;
 
 export function assertConfigured(): void {
   if (!WORKER_URL) {
