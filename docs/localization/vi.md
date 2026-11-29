@@ -9,7 +9,7 @@ Bản địa hóa tốt không chỉ là dịch từng chữ. Quan trọng là l
 * **Dịch theo ý, không dịch từng chữ.** Hãy dành chút thời gian xem một nút hay một tùy chọn thực sự làm gì rồi hẵng dịch. Sau đó diễn đạt ý ấy rõ ràng và tự nhiên bằng ngôn ngữ của bạn.
 * **AI là công cụ hỗ trợ, không thay được con người rà soát.** AI giúp dịch nhanh, nhưng dễ trượt giọng điệu, sắc thái và ngữ cảnh. Chúng mình không nhận bản dịch hoàn toàn bằng máy mà chưa có người đọc lại.
 * **Chỗ nào chưa rõ, cứ hỏi.** Công cụ phụ đề có khá nhiều thuật ngữ chuyên ngành. Nếu chưa chắc một tính năng hay tùy chọn có nghĩa là gì, bạn hãy hỏi trong cộng đồng hoặc trên GitHub Discussions, rồi cùng nhau chọn cách diễn đạt phù hợp.
-* **Giữ mã ngôn ngữ nhất quán.** Chúng mình theo chuẩn [ISO 639](https://vi.wikipedia.org/wiki/ISO_639) và [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Nếu được, hãy dùng mã ngôn ngữ hai chữ cái, ví dụ `en` cho tiếng Anh. Với biến thể theo vùng, hãy dùng thẻ BCP 47, ví dụ `pt-BR` cho tiếng Bồ Đào Nha ở Brazil.
+* **Giữ mã ngôn ngữ nhất quán.** Chúng mình theo chuẩn [ISO 639](https://en.wikipedia.org/wiki/ISO_639) và [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Nếu được, hãy dùng mã ngôn ngữ hai chữ cái, ví dụ `en` cho tiếng Anh. Với biến thể theo vùng, hãy dùng thẻ BCP 47, ví dụ `pt-BR` cho tiếng Bồ Đào Nha ở Brazil.
 * **Biết về giấy phép.** Mọi đóng góp đều theo Giấy phép MIT. Bạn nhớ đọc [Bộ quy tắc ứng xử](../code-of-conduct/vi.md) trước khi đóng góp nhé.
 
 ---
@@ -71,4 +71,4 @@ Ghé chào một tiếng, chia sẻ ý tưởng, và cùng làm cho việc dịc
 
 **Lời cảm ơn**
 
-Những người đóng góp được ghi tên ở trang [Lời cảm ơn](../acknowledgements/vi.md). Có xuất hiện ở đó hay không, và dưới tên nào, hoàn toàn do bạn quyết định: muốn có tên hoặc muốn giấu tên, cứ nói với một người bảo trì hoặc nhắn trong cộng đồng. Chúng mình không bao giờ công khai thông tin cá nhân khi chưa có sự đồng ý của bạn.
+Người đóng góp có thể được ghi tên ở trang [Lời cảm ơn](../acknowledgements/vi.md). Có xuất hiện ở đó hay không, và dưới tên nào, hoàn toàn do bạn quyết định: muốn có tên hoặc muốn giấu tên, cứ nói với một người bảo trì hoặc nhắn trong cộng đồng. Chúng mình không bao giờ công khai thông tin cá nhân khi chưa có sự đồng ý của bạn.

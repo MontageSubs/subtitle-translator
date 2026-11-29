@@ -72,4 +72,4 @@
 *   **项目阵地**：[GitHub 讨论区](https://github.com/MontageSubs/subtitle-translator/discussions) | [源代码仓库](https://github.com/MontageSubs/subtitle-translator)
 
 **关于致谢**：
-每一位贡献者都会记录在[致谢](../acknowledgements/zh-Hans.md)页面。要不要列出、用什么名字，完全由你决定：想出现在那里，或者希望保持低调，告诉维护者或在社区里说一声就行。没有你的同意，我们不会公开任何个人信息。
+贡献者可以记录在[致谢](../acknowledgements/zh-Hans.md)页面。要不要列出、用什么名字，完全由你决定：想出现在那里，或者希望保持低调，告诉维护者或在社区里说一声就行。没有你的同意，我们不会公开任何个人信息。

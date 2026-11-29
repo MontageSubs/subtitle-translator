@@ -83,7 +83,7 @@ La confianza debe poder comprobarse, no solo prometerse. Fieles a nuestro compro
 
 ## Contacto
 
-- **Informar de problemas**: abre una [incidencia en GitHub](https://github.com/MontageSubs/subtitle-translator/issues).
+- **Informar de problemas**: consulta [Comentarios y sugerencias](../feedback/es.md) para saber cómo y dónde hacerlo.
 - **Contacto de privacidad**: para dudas generales, abre una incidencia en GitHub; para asuntos que impliquen información sensible, como tu dirección IP, envía un mensaje privado a un mantenedor desde los chats de la página [Únete a la comunidad](../community/es.md). Al hacerlo, consientes que usemos esa información para atender tu solicitud, por ejemplo para eliminar el identificador correspondiente.
 
 

@@ -72,4 +72,4 @@ Come say hello, share your ideas, and help make subtitle translation easier for 
 
 **Acknowledgements**
 
-Contributors are credited on our [Acknowledgements](../acknowledgements/en.md) page. Whether to be listed, and under what name, is entirely up to you: if you'd like to appear there, or would rather not, just tell a maintainer or let us know in the community. We never publish personal information without your say-so.
+Contributors can be credited on our [Acknowledgements](../acknowledgements/en.md) page. Whether to be listed, and under what name, is entirely up to you: if you'd like to appear there, or would rather not, just tell a maintainer or let us know in the community. We never publish personal information without your say-so.

@@ -87,7 +87,7 @@
 
 ## 聯絡我們
 
-- **問題回報**：請提交 [GitHub Issue](https://github.com/MontageSubs/subtitle-translator/issues)。
+- **問題回報**：請參閱[問題回報與建議](../feedback/zh-Hant.md)，了解回報管道與方式。
 - **隱私相關事宜**：一般問題請提交 GitHub Issue。如果涉及你的 IP 位址等敏感資訊，請透過[加入社群](../community/zh-Hant.md)中列出的聊天管道私訊管理員。這表示你同意我們使用你提供的資訊處理相關請求，例如刪除對應的防濫用識別碼。
 
 

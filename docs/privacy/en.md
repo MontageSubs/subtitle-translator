@@ -83,7 +83,7 @@ Trust should be verifiable, not merely promised. In keeping with our commitment 
 
 ## Contact
 
-- **Issue reports**: please file a [GitHub issue](https://github.com/MontageSubs/subtitle-translator/issues).
+- **Report a problem**: See [Feedback & Suggestions](../feedback/en.md) for how and where to report it.
 - **Privacy contact**: for general questions, please file a GitHub issue; for matters involving sensitive information such as your IP address, please message a maintainer privately through the chats on our [Join the Community](../community/en.md) page. By doing so, you consent to our use of that information to process your request, such as deleting the corresponding identifier.
 
 

@@ -50,14 +50,14 @@ Công cụ này chạy trên các nền tảng sau hoặc dùng các dịch vụ
 ### 1. Nền tảng hạ tầng
 
 - **GitHub**: lưu trữ trang web và triển khai mã nguồn. [Chính sách quyền riêng tư](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
-- **Cloudflare**: vận hành bộ chuyển tiếp dịch; cung cấp phát hiện chống lạm dụng và giới hạn tần suất, dịch vụ CDN cho một số phần của công cụ, lưu trữ một số tài nguyên tĩnh, thông tin trạng thái và xác minh con người; đồng thời chỉ lưu mã định danh chống lạm dụng của các truy cập bất thường trong cơ sở dữ liệu. Các mã này không được chia sẻ với bất kỳ nền tảng nào khác. [Chính sách quyền riêng tư](https://www.cloudflare.com/vi-vn/privacypolicy/)
+- **Cloudflare**: vận hành bộ chuyển tiếp dịch; cung cấp phát hiện chống lạm dụng và giới hạn tần suất, dịch vụ CDN cho một số phần của công cụ, lưu trữ một số tài nguyên tĩnh, thông tin trạng thái và xác minh con người; đồng thời chỉ lưu mã định danh chống lạm dụng của các truy cập bất thường trong cơ sở dữ liệu. Các mã này không được chia sẻ với bất kỳ nền tảng nào khác. [Chính sách quyền riêng tư](https://www.cloudflare.com/privacypolicy/)
 - **Turso**: chỉ lưu số lượt dịch và số lượng từng loại lỗi, không chứa thông tin cá nhân.
 
 ### 2. Nhà cung cấp dịch vụ dịch
 
 Chúng tôi dùng kiến trúc chuyển tiếp: nội dung phụ đề của bạn được xử lý trong trình duyệt và trên máy chủ của chúng tôi trước khi chuyển đến nhà cung cấp dịch vụ. Họ nhận yêu cầu từ máy chủ của chúng tôi, không phải địa chỉ IP của bạn. Chúng tôi chuyển tiếp văn bản cần dịch, bảng thuật ngữ, ghi chú bối cảnh và các thông tin liên quan khác đến các nhà cung cấp sau. Chúng tôi cũng có thể chuyển tiếp loại trình duyệt của bạn (User-Agent) để giúp bảo đảm dịch vụ luôn sẵn sàng.
 
-- **Dịch vụ được hỗ trợ và chính sách quyền riêng tư của họ**: [Google](https://policies.google.com/privacy?hl=vi), [DeepL](https://www.deepl.com/privacy), [Microsoft](https://www.microsoft.com/vi-vn/privacy/privacystatement).
+- **Dịch vụ được hỗ trợ và chính sách quyền riêng tư của họ**: [Google](https://policies.google.com/privacy), [DeepL](https://www.deepl.com/privacy), [Microsoft](https://www.microsoft.com/en-us/privacy/privacystatement).
 - **Lưu ý quan trọng về rủi ro**: khi nội dung phụ đề đã được giao cho nhà cung cấp, cách xử lý do chính sách của nhà cung cấp đó quyết định. Một số nhà cung cấp có thể dùng dữ liệu được gửi để cải thiện hoặc huấn luyện mô hình của họ. **Xin đừng gửi nội dung phụ đề chứa thông tin cá nhân nhạy cảm, bí mật kinh doanh hay tài liệu cực kỳ riêng tư**, vì một khi đã gửi, dữ liệu đó nằm ngoài tầm kiểm soát của chúng tôi.
 
 ### 3. Diễn đàn thảo luận tích hợp
@@ -83,7 +83,7 @@ Niềm tin cần được kiểm chứng chứ không chỉ dựa vào lời h�
 
 ## Liên hệ
 
-- **Báo vấn đề**: xin gửi một [GitHub issue](https://github.com/MontageSubs/subtitle-translator/issues).
+- **Báo vấn đề**: xem cách và nơi báo tại [Phản hồi và góp ý](../feedback/vi.md).
 - **Liên hệ về quyền riêng tư**: với các câu hỏi chung, xin gửi một GitHub issue; với những việc liên quan đến thông tin nhạy cảm như địa chỉ IP của bạn, xin nhắn riêng cho một người bảo trì qua các nhóm chat ở trang [Tham gia cộng đồng](../community/vi.md). Khi làm vậy, bạn đồng ý để chúng tôi dùng thông tin đó để xử lý yêu cầu của bạn, chẳng hạn xóa mã định danh tương ứng.
 
 

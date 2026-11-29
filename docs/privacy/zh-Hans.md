@@ -83,7 +83,7 @@
 
 ## 联系方式
 
-- **问题反馈**：请提交 [GitHub 议题（Issue）](https://github.com/MontageSubs/subtitle-translator/issues)。
+- **问题反馈**：请参阅[反馈与建议](../feedback/zh-Hans.md)，了解反馈渠道与方式。
 - **隐私联系**：一般性问题请提交 GitHub 议题；涉及你的 IP 地址等敏感信息，请通过[加入社区](../community/zh-Hans.md)中列出的聊天渠道私信管理员，这代表你同意我们使用该信息来处理你的请求（例如删除对应编号）。
 
 

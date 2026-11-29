@@ -38,9 +38,9 @@ Muốn biết thêm về công nghệ đằng sau các tính năng này, xin xem
 
 Công cụ hỗ trợ hơn 200 ngôn ngữ. Phủ rộng không có nghĩa chất lượng đồng đều ở mọi cặp ngôn ngữ, và một số trường hợp vẫn cần cải thiện. Chúng tôi tiếp tục tinh chỉnh dựa trên góp ý từ cộng đồng.
 
-Chúng tôi thường được hỏi vì sao không dùng mô hình ngôn ngữ lớn (LLM). Nhìn chung LLM dịch hay hơn, nhưng một tệp phụ đề thường dài khoảng 1.500 dòng, và xử lý chừng đó cho từng người dùng là quá tốn kém với một dịch vụ cộng đồng miễn phí, trong khi chất lượng tăng thêm không đủ để bù khoản chi ấy.
+Chúng tôi thường được hỏi vì sao không dùng AI mô hình ngôn ngữ lớn (LLM). Nhìn chung LLM dịch hay hơn, nhưng một tệp phụ đề thường dài khoảng 1.500 dòng, và xử lý chừng đó cho từng người dùng là quá tốn kém với một dịch vụ cộng đồng miễn phí, trong khi chất lượng tăng thêm không đủ để bù khoản chi ấy.
 
-Vì vậy chúng tôi chọn dịch máy nơ-ron (NMT) và đầu tư nhiều công sức vào khâu xử lý xung quanh nó. Các công cụ NMT hiện nay đã thấm nhiều ưu điểm của LLM, phản hồi nhanh, chi phí thấp, và bớt hẳn sự cứng nhắc của dịch máy kiểu cũ. Điểm yếu nằm ở cách phụ đề thường được xử lý: các dịch vụ dịch phụ đề bằng máy truyền thống làm việc không có ngữ cảnh, thường dịch từng dòng, nên câu chữ hay lệch ý. Chúng tôi giải quyết điều này bằng dịch theo cảnh, cùng bảng thuật ngữ bắt buộc, nhận diện tên riêng, khôi phục thời gian và tự động sửa lỗi. Phần việc này chiếm phần lớn mã nguồn của dự án, và nhờ đó chúng tôi đẩy chất lượng NMT lên mức cao nhất có thể. Nếu chi phí LLM giảm đủ nhiều, chúng tôi sẵn lòng hỗ trợ, và rất hoan nghênh hạn mức API hoặc nguồn lực khác. Chi tiết ở [Cách đóng góp](../contribute/vi.md).
+Vì vậy chúng tôi chọn dịch máy nơ-ron (NMT) và đầu tư nhiều công sức vào khâu xử lý xung quanh nó. Các công cụ NMT hiện nay đã thấm nhiều ưu điểm của LLM (AI), phản hồi nhanh, chi phí thấp, và bớt hẳn sự cứng nhắc của dịch máy kiểu cũ. Điểm yếu nằm ở cách phụ đề thường được xử lý: các dịch vụ dịch phụ đề bằng máy truyền thống làm việc không có ngữ cảnh, thường dịch từng dòng, nên câu chữ hay lệch ý. Chúng tôi giải quyết điều này bằng dịch theo cảnh, cùng bảng thuật ngữ bắt buộc, nhận diện tên riêng, khôi phục thời gian và tự động sửa lỗi. Phần việc này chiếm phần lớn mã nguồn của dự án, và nhờ đó chúng tôi đẩy chất lượng NMT lên mức cao nhất có thể. Nếu chi phí LLM giảm đủ nhiều, chúng tôi sẵn lòng hỗ trợ, và rất hoan nghênh hạn mức API hoặc nguồn lực khác. Chi tiết ở [Cách đóng góp](../contribute/vi.md).
 
 ## Quyền riêng tư và minh bạch
 
@@ -56,7 +56,7 @@ Cũng cần nói rõ: công cụ này không thể thay thế tay nghề của m
 
 ## Cùng tham gia
 
-Trình dịch phụ đề Montage là dự án của cộng đồng, và mọi hình thức đóng góp đều được chào đón: viết mã, báo lỗi, góp ý tưởng, dịch giao diện, phụ giúp cộng đồng, tặng hạn mức API, hay đơn giản là giới thiệu công cụ cho người khác.
+MontageSubs là dự án của cộng đồng, và mọi hình thức đóng góp đều được chào đón: viết mã, báo lỗi, góp ý tưởng, dịch giao diện, phụ giúp cộng đồng, tặng hạn mức API, hay đơn giản là giới thiệu công cụ cho người khác.
 
 - **Mã nguồn:** [Kho mã trên GitHub](https://github.com/MontageSubs/subtitle-translator)
 - **Cộng đồng:** [Tham gia cộng đồng](../community/vi.md)

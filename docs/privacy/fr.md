@@ -83,7 +83,7 @@ La confiance doit pouvoir se vérifier, pas seulement se promettre. Fidèle à n
 
 ## Contact
 
-- **Signaler un problème** : ouvrez un [ticket GitHub](https://github.com/MontageSubs/subtitle-translator/issues).
+- **Signaler un problème :** consultez [Retours et suggestions](../feedback/fr.md) pour savoir comment et où le faire.
 - **Contact pour la confidentialité** : pour une question d’ordre général, ouvrez un ticket GitHub ; pour tout sujet touchant à des informations sensibles comme votre adresse IP, écrivez en message privé à un mainteneur via les messageries de la page [Rejoindre la communauté](../community/fr.md). Ce faisant, vous consentez à ce que nous utilisions ces informations pour traiter votre demande, par exemple pour supprimer l’identifiant correspondant.
 
 
