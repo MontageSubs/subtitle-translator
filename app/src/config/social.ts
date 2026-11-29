@@ -17,7 +17,7 @@ export const SOCIAL_LINKS = {
   github: "https://github.com/MontageSubs",
   telegram: "https://t.me/+f6d4VJ0lEvMyNGRh",
   discord: "https://discord.com/invite/sFxTzbP5gQ",
-  bluesky: "https://bsky.app/profile/montagesubs.bsky.social",
+  bluesky: "https://bsky.app/profile/subtitletranslator.bsky.social",
 };
 
 export const telegramInviteFor = (entry: CommunityEntry): string => TELEGRAM_INVITE_BY_ENTRY[entry] ?? SOCIAL_LINKS.telegram;
