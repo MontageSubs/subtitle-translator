@@ -3,6 +3,8 @@ import { AnCorner, TopAlign } from '../topAlign';
 import { parseAssTimestamp } from '../clock';
 import { normalizeNewlines, tidyLines } from '../text';
 import { packAssTags } from './overrides';
+import { upgradeSsaScript } from './ssaUpgrade';
+import { bareStyleName } from './styleSection';
 
 const DIALOGUE_FIELD_COUNT = 10;
 const OVERRIDE_BLOCK_PATTERN = /\{[^}]*\}/g;
@@ -58,7 +60,7 @@ function parseDialogueText(raw: string): DialogueBody {
 }
 
 export function parseAss(content: string): Cue[] {
-  const lines = normalizeNewlines(content).split("\n");
+  const lines = upgradeSsaScript(normalizeNewlines(content).split("\n"));
   const cues: Cue[] = [];
   const headerLines: string[] = [];
   let accumulated: string[] = [];
@@ -84,7 +86,7 @@ export function parseAss(content: string): Cue[] {
       text: body.text,
       topAlign: body.topAlign,
       assTags: body.tags,
-      cueSettings: [layer, style, name, marginL, marginR, marginV, effect].map((f) => f.trim()).join("|"),
+      cueSettings: [layer, bareStyleName(style), name, marginL, marginR, marginV, effect].map((f) => f.trim()).join("|"),
     };
     if (accumulated.length) {
       cue.leadingBlocks = accumulated;

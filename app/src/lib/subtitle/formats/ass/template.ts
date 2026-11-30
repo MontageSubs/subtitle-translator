@@ -1,10 +1,12 @@
 import { SITE_URL } from "../../../../config/environment";
 import { assFontFor, sharesFontFamily, FontPlatform } from "./fontCatalog";
+import { sectionBounds, splitStyleFields, styleColumns, STYLE_FORMAT_FIELDS, STYLES_SECTION_TITLE } from "./styleSection";
 import { isAppleHost } from "./hostPlatform";
 import type { StyleAlignments } from "./render";
 
 const ASS_PLAY_RESOLUTION = { width: 1920, height: 1080 } as const;
 const IMPLICIT_PLAY_RESOLUTION = { width: 384, height: 288 } as const;
+const STYLE_ROW_PATTERN = /^(Format|Style):/i;
 
 function assStyleNameFor(langCode: string): string {
   return (langCode || "secondary").replace(/[^A-Za-z0-9-]/g, "");
@@ -87,31 +89,9 @@ export function defaultAssFontPlan(primaryLang: string, secondaryLang: string, b
   return { primaryFont: assFontFor(primaryLang, platform), primarySize, secondaryFont: assFontFor(secondaryLang, platform), secondarySize };
 }
 
-const STYLE_FORMAT_FIELDS = ["Name", "Fontname", "Fontsize", "PrimaryColour", "SecondaryColour", "OutlineColour", "BackColour", "Bold", "Italic", "Underline", "StrikeOut", "ScaleX", "ScaleY", "Spacing", "Angle", "BorderStyle", "Outline", "Shadow", "Alignment", "MarginL", "MarginR", "MarginV", "Encoding"];
-const STYLE_ROW_PATTERN = /^(Format|Style):/i;
-
-interface StyleColumns {
-  name: number;
-  font: number;
-  size: number;
-}
-
-function styleColumns(formatLine: string | undefined): StyleColumns {
-  const fields = formatLine ? splitStyleFields(formatLine).map((f) => f.toLowerCase()) : STYLE_FORMAT_FIELDS.map((f) => f.toLowerCase());
-  const at = (field: string, fallback: number) => {
-    const index = fields.indexOf(field);
-    return index === -1 ? fallback : index;
-  };
-  return { name: at("name", 0), font: at("fontname", 1), size: at("fontsize", 2) };
-}
-
-function splitStyleFields(line: string): string[] {
-  return line.slice(line.indexOf(":") + 1).split(",").map((field) => field.trim());
-}
-
 export function assHeaderStyleSize(header: string, styleName: string): number | undefined {
   const lines = header.split("\n");
-  const bounds = sectionBounds(lines, "[V4+ Styles]");
+  const bounds = sectionBounds(lines, STYLES_SECTION_TITLE);
   if (!bounds) return undefined;
   const rows = lines.slice(bounds[0] + 1, bounds[1]).map((line) => line.trim());
   const columns = styleColumns(rows.find((row) => /^Format:/i.test(row)));
@@ -132,14 +112,6 @@ export interface AssMergeOptions {
 }
 
 const PLAY_RESOLUTION_PATTERN = /^PlayRes([XY]):\s*(\d+)/i;
-
-function sectionBounds(lines: string[], title: string): [number, number] | undefined {
-  const start = lines.findIndex((line) => line.trim() === title);
-  if (start === -1) return undefined;
-  let end = start + 1;
-  while (end < lines.length && !lines[end].trim().startsWith("[")) end++;
-  return [start, end];
-}
 
 function declareMissingPlayResolution(lines: string[]): void {
   const bounds = sectionBounds(lines, "[Script Info]");
@@ -169,7 +141,7 @@ export function mergeIntoOriginalAssHeader(originalHeader: string, options: AssM
   }
   declareMissingPlayResolution(lines);
 
-  const stylesBounds = sectionBounds(lines, "[V4+ Styles]");
+  const stylesBounds = sectionBounds(lines, STYLES_SECTION_TITLE);
   if (!stylesBounds) return lines.join("\n");
   const [stylesIdx, sectionEnd] = stylesBounds;
 
@@ -233,7 +205,7 @@ export function buildAssHeader(options: AssHeaderOptions): string {
     "PlayDepth: 0",
     "ScaledBorderAndShadow: Yes",
     "",
-    "[V4+ Styles]",
+    STYLES_SECTION_TITLE,
     `Format: ${STYLE_FORMAT_FIELDS.join(", ")}`,
     styleRow(DEFAULT_ASS_STYLE, fonts.primaryFont, fonts.primarySize, styleAlignments?.primary),
     ...(bilingual ? [styleRow(secondaryStyleName(DEFAULT_ASS_STYLE, secondaryLang), fonts.secondaryFont, fonts.secondarySize, styleAlignments?.secondary)] : []),

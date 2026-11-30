@@ -2,6 +2,7 @@ import { TranslatedCue } from '../../types';
 import { CueRenderContext } from '../renderShared';
 import { isSplitLayout, splitBlockAns } from '../cueLayout';
 import { renderAssEvents } from './render';
+import { pruneUnreferencedStyles } from './styleSection';
 import { assHeaderStyleSize, buildAssHeader, cueStyleName, defaultAssFontPlan, fontPlatformFor, mergeIntoOriginalAssHeader, sharesSourceAssSize, sourceAssSizing, AssFontPreset } from './template';
 
 export interface AssDocumentOptions {
@@ -39,5 +40,6 @@ export function renderAssDocument(cues: TranslatedCue[], context: CueRenderConte
         fonts: defaultAssFontPlan(primaryLang, secondaryLang, bilingual, equalSize, { preset: fontPreset, customPrimarySize, customSecondarySize }),
       });
 
-  return `${header}\n${renderAssEvents(cues, context, { useSecondaryStyleTag: bilingual, secondaryLang, styleAlignments })}`;
+  const events = renderAssEvents(cues, context, { useSecondaryStyleTag: bilingual, secondaryLang, styleAlignments });
+  return `${bilingual ? pruneUnreferencedStyles(header, events) : header}\n${events}`;
 }
