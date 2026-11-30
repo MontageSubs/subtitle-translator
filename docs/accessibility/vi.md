@@ -55,4 +55,4 @@ Nếu có chỗ nào trong công cụ khó hoặc không thể dùng, xin cho ch
 - **Nhắn riêng:** liên hệ một người bảo trì qua [Tham gia cộng đồng](../community/vi.md) nếu bạn không muốn đăng công khai.
 - **Pull request:** các bản sửa rất được hoan nghênh. Xem [Cách đóng góp](../contribute/vi.md).
 
-Dự án do tình nguyện viên vận hành. Chúng mình đọc mọi báo cáo và rất coi trọng các vấn đề về tiếp cận. Với các lỗi và ý tưởng khác, xem [Phản hồi và góp ý](../feedback/vi.md).
+Dự án do tình nguyện viên vận hành. Chúng mình đọc mọi báo cáo và đặc biệt coi trọng các vấn đề về tiếp cận. Với các lỗi và ý tưởng khác, xem [Phản hồi và góp ý](../feedback/vi.md).
