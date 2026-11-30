@@ -120,6 +120,7 @@
   "error.newerHistoryRecords": "Sebagian catatan berasal dari versi yang lebih baru dan dilewati. Perbarui aplikasi, lalu impor lagi.",
   "error.noDialogueLines": "“{name}” tidak punya baris subtitle yang bisa diterjemahkan.",
   "error.noSupportedSubtitle": "“{name}” tidak punya trek subtitle yang didukung.",
+  "error.skippedSubtitleTracks": "Beberapa trek subtitle di “{name}” tidak dapat dibaca sehingga dilewati.",
   "error.notAFile": "Di sini hanya file yang bisa ditambahkan. Seret file subtitle, arsip ZIP, atau video berisi subtitle seperti MKV.",
   "error.outputBlocked": "Mesin memblokir hasil ini. Coba lagi atau ganti mesin.",
   "error.pageLoadFailed": "Halaman ini tidak bisa dimuat. Periksa koneksi, lalu muat ulang.",

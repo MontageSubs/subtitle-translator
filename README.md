@@ -68,7 +68,7 @@ Engines mangle things. They drop markers, add spaces inside them, leave source t
 
 ## Features
 
-- **Input.** SRT, VTT, ASS and SSA, several files, a folder or a ZIP at once, and automatic encoding detection. Subtitles can be read straight out of MKV videos in your browser, and the video itself is never uploaded.
+- **Input.** SRT, VTT, ASS and SSA, several files, a folder or a ZIP at once, and automatic encoding detection. Subtitles can be read straight out of MKV videos in your browser with [mkv-subs](https://github.com/MontageSubs/mkv-subs), and the video itself is never uploaded.
 - **Source cleanup.** Bilingual files can be split to the language you want, multi-track files let you pick a variant, and SDH annotations can be stripped while lyrics stay in their original language.
 - **Output.** Single-language or bilingual output with your choice of stacking order and cue layout, styled ASS with fonts chosen per platform, language-specific punctuation, spacing and line breaking, and bidirectional protection for right-to-left text.
 - **Review.** A side-by-side comparison, a cue editor with find and replace and undo, and automatic flags for missing translations, source text left behind, overlong lines and reading speeds that are too fast, using per-language thresholds.
@@ -114,7 +114,6 @@ subtitle-translator/
 │   │   ├── components/             # UI components, including the review and editing modal
 │   │   ├── lib/subtitle/
 │   │   │   ├── formats/            # srt/, vtt/, ass/ parsers and renderers
-│   │   │   ├── container/matroska/ # In-browser MKV subtitle extraction
 │   │   │   ├── language/           # Script families, language rules, SDH patterns
 │   │   │   ├── bilingual/          # Bilingual detection and side splitting
 │   │   │   ├── variants/           # Multi-track variants, SDH inference

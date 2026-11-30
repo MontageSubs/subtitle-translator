@@ -120,6 +120,7 @@
   "error.newerHistoryRecords": "Một số bản ghi đến từ phiên bản mới hơn nên đã bị bỏ qua. Hãy cập nhật ứng dụng rồi nhập lại.",
   "error.noDialogueLines": "“{name}” không có dòng phụ đề nào để dịch.",
   "error.noSupportedSubtitle": "“{name}” không có luồng phụ đề nào được hỗ trợ.",
+  "error.skippedSubtitleTracks": "Không đọc được một số rãnh phụ đề trong “{name}” nên đã bỏ qua.",
   "error.notAFile": "Ở đây chỉ thêm được tệp. Hãy kéo thả tệp phụ đề, tệp ZIP hoặc video có phụ đề như MKV.",
   "error.outputBlocked": "Công cụ dịch đã chặn kết quả này. Hãy thử lại hoặc đổi sang công cụ khác.",
   "error.pageLoadFailed": "Không tải được trang này. Hãy kiểm tra kết nối rồi tải lại.",

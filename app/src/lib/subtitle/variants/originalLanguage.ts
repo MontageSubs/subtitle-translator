@@ -1,5 +1,5 @@
+import type { AudioTrack } from "mkv-subs";
 import { detectTextLanguages, normalizeDetectedCode } from "../../../utils/detect";
-import type { MatroskaAudioTrack } from "../container/matroska/tracks";
 import { baseLanguage } from "../common/languageCodes";
 import { resolveTrackLanguageHint, selectableTagFor } from "./trackLanguage";
 
@@ -14,9 +14,9 @@ export const dedupeByBaseLanguage = (languages: readonly string[]): string[] => 
   return languages.filter((language) => !seen.has(baseLanguage(language)) && seen.add(baseLanguage(language)));
 };
 
-export function audioLanguagesOf(audioTracks: readonly MatroskaAudioTrack[]): string[] {
+export function audioLanguagesOf(audioTracks: readonly AudioTrack[]): string[] {
   const ordered = [...audioTracks].sort((a, b) => Number(b.isDefault) - Number(a.isDefault));
-  return dedupeByBaseLanguage(ordered.flatMap((track) => resolveTrackLanguageHint({ language: track.language, languageTag: track.languageTag, name: null }).primary ?? []));
+  return dedupeByBaseLanguage(ordered.flatMap((track) => resolveTrackLanguageHint({ language: track.language, languageBcp47: track.languageBcp47, name: null }).primary ?? []));
 }
 
 export function titleWordsOf(baseName: string): string[] {

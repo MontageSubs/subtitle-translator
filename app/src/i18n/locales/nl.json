@@ -121,6 +121,7 @@
   "error.newerHistoryRecords": "Sommige items komen uit een nieuwere versie en zijn overgeslagen. Werk de app bij en importeer opnieuw.",
   "error.noDialogueLines": "“{name}” bevat geen regels om te vertalen.",
   "error.noSupportedSubtitle": "“{name}” bevat geen ondersteunde ondertitelsporen.",
+  "error.skippedSubtitleTracks": "Sommige ondertitelsporen in “{name}” konden niet worden gelezen en zijn weggelaten.",
   "error.notAFile": "Je kunt hier alleen bestanden toevoegen. Sleep ondertitelbestanden, ZIP-bestanden of video’s met ondertitels, zoals MKV, hierheen.",
   "error.outputBlocked": "De engine heeft dit resultaat geblokkeerd. Probeer het opnieuw of kies een andere engine.",
   "error.pageLoadFailed": "Deze pagina kon niet worden geladen. Controleer je verbinding en laad de pagina opnieuw.",

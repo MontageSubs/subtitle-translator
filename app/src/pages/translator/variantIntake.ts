@@ -1,5 +1,5 @@
+import { PauseGate } from "mkv-subs";
 import type { IntakeItem, IntakeStream, PendingMatroska, RawSource, RejectedInput } from "../../lib/subtitle/archive";
-import { PauseGate } from "../../lib/subtitle/container/matroska/pauseGate";
 import type { MatroskaOutcome } from "../../lib/subtitle/variants/matroskaGroup";
 import { defaultKeyOf, LanguagePreference, needsChoice, resolveKey } from "../../lib/subtitle/variants/selection";
 import { bilingualGroupOf } from "../../lib/subtitle/variants/sourceGroup";
@@ -21,6 +21,7 @@ export interface IntakeContext {
   dropProvisional(fileId: string): void;
   markUnsettled(fileId: string): void;
   chooseVariants(groups: VariantGroup[]): Promise<VariantChoiceResult | null>;
+  reportSkippedTracks(name: string): void;
 }
 
 export interface IntakeResult {
@@ -40,7 +41,7 @@ type ScanOutcome = MatroskaOutcome | { kind: "skipped" } | { kind: "rejected"; r
 
 const loadMatroskaReader = (): Promise<typeof import("../../lib/subtitle/variants/matroskaGroup")> => import("../../lib/subtitle/variants/matroskaGroup");
 
-export const warmMatroskaReader = (): void => void loadMatroskaReader();
+export const warmMatroskaReader = (): void => void loadMatroskaReader().then(({ warmMatroskaWorkers }) => warmMatroskaWorkers());
 
 const isAbort = (error: unknown): boolean => error instanceof DOMException && error.name === "AbortError";
 
@@ -148,8 +149,10 @@ export async function resolveVariantSources(stream: IntakeStream, context: Intak
         await context.flushAdded();
         scanned += 1;
         const outcome = await scanMatroska(item.pending, { index: scanned, batch: scanned > 1 || (await items.hasNext()) }, context, batch);
-        if (outcome.kind === "group") await admit(outcome.group);
-        else if (outcome.kind === "rejected") rejectedInputs.push({ name: item.pending.relativePath, reason: outcome.reason, ...(outcome.reason === "videoUnreadable" ? { retry: item.pending } : {}) });
+        if (outcome.kind === "group") {
+          if (outcome.hasSkippedTracks) context.reportSkippedTracks(item.pending.relativePath);
+          await admit(outcome.group);
+        } else if (outcome.kind === "rejected") rejectedInputs.push({ name: item.pending.relativePath, reason: outcome.reason, ...(outcome.reason === "videoUnreadable" ? { retry: item.pending } : {}) });
       }
     }
   } finally {

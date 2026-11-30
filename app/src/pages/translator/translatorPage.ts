@@ -1,7 +1,6 @@
 import { mountSelectionClickGuard } from "../../components/selectionClickGuard";
 import { warmLanguageDetector } from "../../utils/detect";
 import { preloadLineBreakSegmenter } from "../../lib/subtitle/postprocess/lineWrap";
-import { warmScanWorker } from "../../lib/subtitle/container/matroska/scanPool";
 import { warmArchiveReader } from "../../lib/subtitle/archive";
 import { workersFunctional } from "../../utils/workerProbe";
 import { warmMatroskaReader } from "./variantIntake";
@@ -78,7 +77,6 @@ function createContext(host: HTMLElement, signal: AbortSignal): WorkspaceContext
 function warmRuntimeAssets(targetCode: string): void {
   warmLanguageDetector();
   preloadLineBreakSegmenter(targetCode);
-  warmScanWorker();
   warmArchiveReader();
   warmMatroskaReader();
   void workersFunctional();

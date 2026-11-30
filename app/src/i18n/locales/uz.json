@@ -121,6 +121,7 @@
   "error.newerHistoryRecords": "Ayrim yozuvlar yangiroq versiyadan olingan va oʻtkazib yuborildi. Ilovani yangilab, qayta import qiling.",
   "error.noDialogueLines": "“{name}” faylida tarjima qilinadigan subtitr qatorlari yoʻq.",
   "error.noSupportedSubtitle": "“{name}” faylida qoʻllab-quvvatlanadigan subtitr treki yoʻq.",
+  "error.skippedSubtitleTracks": "“{name}” faylidagi ayrim subtitr treklarini o‘qib bo‘lmadi, shuning uchun ular tashlab ketildi.",
   "error.notAFile": "Bu yerga faqat fayllarni qoʻshish mumkin. Subtitr fayllari, ZIP arxivlar yoki MKV kabi subtitrli videolarni tashlang.",
   "error.outputBlocked": "Tizim bu natijani blokladi. Qayta urinib koʻring yoki boshqa tizimni tanlang.",
   "error.pageLoadFailed": "Sahifani yuklab boʻlmadi. Internetni tekshirib, qayta yuklang.",

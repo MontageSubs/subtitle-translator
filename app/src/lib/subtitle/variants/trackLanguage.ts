@@ -1,14 +1,11 @@
+import type { SubtitleTrack } from "mkv-subs";
 import { SELECTABLE_LANGUAGE_CODES } from "../../../utils/languageProfiles";
 import { nativeLanguageName } from "../../../utils/languageNames";
 import { canonicalTag } from "../../../utils/providerLanguages";
 import { regionFromTag, regionFromTrackName } from "./trackNameTraits";
 import { isKnownThreeLetterCode, twoLetterCodeOf, UNDETERMINED_CODES } from "./iso6392";
 
-export interface TrackLanguageMetadata {
-  language: string | null;
-  languageTag: string | null;
-  name: string | null;
-}
+export type TrackLanguageMetadata = Pick<SubtitleTrack, "language" | "languageBcp47" | "name">;
 
 const SIMPLIFIED = "zh-Hans";
 const TRADITIONAL = "zh-Hant";
@@ -135,9 +132,9 @@ export function languageFromTrackName(name: string | null): string | null {
 const LEGACY_TWO_LETTER_CODES: ReadonlyMap<string, string> = new Map([["iw", "he"], ["in", "id"], ["ji", "yi"], ["jw", "jv"], ["mo", "ro"]]);
 const SCRIPT_EVIDENCE = /hans|hant|[-_](?:cn|sg|tw|hk|mo)\b|简|簡|繁|simplified|traditional|big5|\bchs\b|\bcht\b|\bgb\b|台|臺|香港/i;
 
-function languageFromCodes({ language, languageTag }: TrackLanguageMetadata): string | null {
-  if (languageTag) {
-    const fromTag = selectableTagFor(languageTag);
+function languageFromCodes({ language, languageBcp47 }: TrackLanguageMetadata): string | null {
+  if (languageBcp47) {
+    const fromTag = selectableTagFor(languageBcp47);
     if (fromTag) return fromTag;
   }
   const code = language?.trim().toLowerCase();
@@ -149,7 +146,7 @@ function languageFromCodes({ language, languageTag }: TrackLanguageMetadata): st
 function withRegion(language: string | null, metadata: TrackLanguageMetadata): string | null {
   if (!language || language.includes("-")) return language;
   const base = baseOf(language);
-  const region = regionFromTag(metadata.languageTag, base) ?? regionFromTrackName(metadata.name, base);
+  const region = regionFromTag(metadata.languageBcp47, base) ?? regionFromTrackName(metadata.name, base);
   return region ? `${language}-${region}` : language;
 }
 
@@ -159,8 +156,8 @@ export interface TrackLanguageHint {
   chineseScriptUnspecified: boolean;
 }
 
-function chineseScriptIsSpecified({ languageTag, name }: TrackLanguageMetadata): boolean {
-  return SCRIPT_EVIDENCE.test(languageTag ?? "") || SCRIPT_EVIDENCE.test(name?.normalize("NFKC") ?? "");
+function chineseScriptIsSpecified({ languageBcp47, name }: TrackLanguageMetadata): boolean {
+  return SCRIPT_EVIDENCE.test(languageBcp47 ?? "") || SCRIPT_EVIDENCE.test(name?.normalize("NFKC") ?? "");
 }
 
 export function resolveTrackLanguageHint(metadata: TrackLanguageMetadata): TrackLanguageHint {

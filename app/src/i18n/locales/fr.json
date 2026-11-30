@@ -122,6 +122,7 @@
   "error.newerHistoryRecords": "Certaines entrées proviennent d’une version plus récente et ont été ignorées. Mettez l’application à jour, puis importez à nouveau.",
   "error.noDialogueLines": "« {name} » ne contient aucune ligne de sous-titres à traduire.",
   "error.noSupportedSubtitle": "« {name} » ne contient aucune piste de sous-titres prise en charge.",
+  "error.skippedSubtitleTracks": "Certaines pistes de sous-titres de « {name} » n’ont pas pu être lues et ont été ignorées.",
   "error.notAFile": "Seuls des fichiers peuvent être ajoutés ici. Déposez des fichiers de sous-titres, des archives ZIP ou des vidéos avec sous-titres, comme le MKV.",
   "error.outputBlocked": "Le moteur a bloqué ce résultat. Réessayez ou changez de moteur.",
   "error.pageLoadFailed": "Impossible de charger cette page. Vérifiez votre connexion, puis rechargez-la.",

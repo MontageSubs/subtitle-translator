@@ -121,6 +121,7 @@
   "error.newerHistoryRecords": "Bazı kayıtlar daha yeni bir sürümden geldiği için atlandı. Uygulamayı güncelleyip yeniden içe aktarın.",
   "error.noDialogueLines": "“{name}” içinde çevrilecek altyazı satırı yok.",
   "error.noSupportedSubtitle": "“{name}” içinde desteklenen altyazı izi yok.",
+  "error.skippedSubtitleTracks": "“{name}” içindeki bazı altyazı parçaları okunamadığı için atlandı.",
   "error.notAFile": "Buraya yalnızca dosya eklenebilir. Altyazı dosyalarını, ZIP arşivlerini ya da MKV gibi altyazılı videoları bırakın.",
   "error.outputBlocked": "Motor bu sonucu engelledi. Yeniden deneyin ya da motoru değiştirin.",
   "error.pageLoadFailed": "Bu sayfa yüklenemedi. Bağlantınızı kontrol edip yeniden yükleyin.",

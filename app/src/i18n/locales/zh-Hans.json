@@ -120,6 +120,7 @@
   "error.newerHistoryRecords": "部分记录来自更新的版本，已跳过。请更新应用后重新导入。",
   "error.noDialogueLines": "“{name}”中没有可翻译的字幕。",
   "error.noSupportedSubtitle": "“{name}”中没有受支持的字幕格式。",
+  "error.skippedSubtitleTracks": "“{name}”中的部分字幕轨道无法读取，已略过。",
   "error.notAFile": "这里只能添加文件。请拖入字幕文件、ZIP 压缩包，或带字幕的 MKV 视频。",
   "error.outputBlocked": "引擎拦截了结果，请重试或更换引擎。",
   "error.pageLoadFailed": "页面未能载入。请检查网络连接后重新加载。",

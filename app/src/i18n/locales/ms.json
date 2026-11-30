@@ -120,6 +120,7 @@
   "error.newerHistoryRecords": "Sesetengah rekod datang daripada versi yang lebih baharu dan dilangkau. Kemas kini apl, kemudian import semula.",
   "error.noDialogueLines": "“{name}” tiada baris sari kata untuk diterjemah.",
   "error.noSupportedSubtitle": "“{name}” tiada trek sari kata yang disokong.",
+  "error.skippedSubtitleTracks": "Sesetengah trek sari kata dalam “{name}” tidak dapat dibaca dan telah diketepikan.",
   "error.notAFile": "Hanya fail boleh ditambah di sini. Lepaskan fail sari kata, arkib ZIP, atau video yang mengandungi sari kata seperti MKV.",
   "error.outputBlocked": "Enjin menyekat hasil ini. Cuba lagi atau tukar enjin.",
   "error.pageLoadFailed": "Halaman ini tidak dapat dimuatkan. Semak sambungan anda, kemudian muat semula.",

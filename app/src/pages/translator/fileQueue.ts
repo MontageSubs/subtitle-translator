@@ -156,6 +156,7 @@ export function mountFileQueue(ctx: WorkspaceContext): FileQueueHandle {
     dropProvisional,
     markUnsettled: (fileId) => unsettledFileIds.add(fileId),
     chooseVariants: (groups) => openVariantChoiceModal({ groups, preference: variantLanguagePreference(), avoidLanguage: state.targetLang }),
+    reportSkippedTracks: (name) => showToast({ key: `skipped-tracks:${name}`, message: t("error.skippedSubtitleTracks", { name }), priority: TOAST_PRIORITY.warning, durationMs: 8000 }),
   };
 
   function render(): void {

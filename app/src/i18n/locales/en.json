@@ -121,6 +121,7 @@
   "error.newerHistoryRecords": "Some records come from a newer version and were skipped. Update the app, then import again.",
   "error.noDialogueLines": "“{name}” has no subtitle lines to translate.",
   "error.noSupportedSubtitle": "“{name}” has no supported subtitle tracks.",
+  "error.skippedSubtitleTracks": "Some subtitle tracks in “{name}” couldn’t be read and were left out.",
   "error.notAFile": "Only files can be added here. Drop subtitle files, ZIP archives, or videos with subtitles such as MKV.",
   "error.outputBlocked": "The engine blocked this result. Try again or switch engines.",
   "error.pageLoadFailed": "This page couldn't be loaded. Check your connection, then reload.",

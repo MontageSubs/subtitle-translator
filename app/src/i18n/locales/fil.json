@@ -121,6 +121,7 @@
   "error.newerHistoryRecords": "May mga record na galing sa mas bagong bersyon kaya nilaktawan ang mga ito. I-update ang app, saka mag-import ulit.",
   "error.noDialogueLines": "Walang linya ng subtitle na maisasalin sa “{name}”.",
   "error.noSupportedSubtitle": "Walang sinusuportahang subtitle track sa “{name}”.",
+  "error.skippedSubtitleTracks": "Hindi nabasa ang ilang subtitle track sa “{name}” kaya hindi isinama ang mga ito.",
   "error.notAFile": "File lang ang puwedeng idagdag dito. I-drop ang mga subtitle file, ZIP archive o video na may subtitle gaya ng MKV.",
   "error.outputBlocked": "Hinarang ng engine ang resultang ito. Subukan ulit o lumipat ng engine.",
   "error.pageLoadFailed": "Hindi ma-load ang page na ito. Tingnan ang koneksyon mo, saka i-reload.",

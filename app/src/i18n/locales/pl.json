@@ -123,6 +123,7 @@
   "error.newerHistoryRecords": "Część rekordów pochodzi z nowszej wersji i została pominięta. Zaktualizuj aplikację i zaimportuj ponownie.",
   "error.noDialogueLines": "W pliku „{name}” nie ma linijek do przetłumaczenia.",
   "error.noSupportedSubtitle": "W pliku „{name}” nie ma obsługiwanych ścieżek napisów.",
+  "error.skippedSubtitleTracks": "Nie udało się odczytać niektórych ścieżek napisów w „{name}”, więc je pominięto.",
   "error.notAFile": "Można tu dodawać tylko pliki. Upuść pliki z napisami, archiwa ZIP lub filmy z napisami, np. MKV.",
   "error.outputBlocked": "Silnik zablokował ten wynik. Spróbuj ponownie lub zmień silnik.",
   "error.pageLoadFailed": "Nie udało się wczytać tej strony. Sprawdź połączenie i odśwież ją.",

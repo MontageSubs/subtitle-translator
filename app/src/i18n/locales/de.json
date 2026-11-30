@@ -121,6 +121,7 @@
   "error.newerHistoryRecords": "Einige Einträge stammen aus einer neueren Version und wurden übersprungen. Aktualisiere die App und importiere erneut.",
   "error.noDialogueLines": "„{name}“ enthält keine Untertitelzeilen zum Übersetzen.",
   "error.noSupportedSubtitle": "„{name}“ enthält keine unterstützten Untertitelspuren.",
+  "error.skippedSubtitleTracks": "Einige Untertitelspuren in „{name}“ konnten nicht gelesen werden und wurden ausgelassen.",
   "error.notAFile": "Hier lassen sich nur Dateien hinzufügen. Ziehe Untertiteldateien, ZIP-Archive oder Videos mit Untertiteln wie MKV hinein.",
   "error.outputBlocked": "Die Engine hat dieses Ergebnis blockiert. Versuche es erneut oder wechsle die Engine.",
   "error.pageLoadFailed": "Diese Seite konnte nicht geladen werden. Prüfe deine Verbindung und lade sie neu.",

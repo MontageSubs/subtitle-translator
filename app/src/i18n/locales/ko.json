@@ -120,6 +120,7 @@
   "error.newerHistoryRecords": "일부 기록은 더 새로운 버전에서 만들어져 건너뛰었습니다. 앱을 업데이트한 뒤 다시 가져와 주세요.",
   "error.noDialogueLines": "“{name}” 파일에는 번역할 자막 줄이 없습니다.",
   "error.noSupportedSubtitle": "“{name}” 파일에는 지원되는 자막 트랙이 없습니다.",
+  "error.skippedSubtitleTracks": "“{name}”의 일부 자막 트랙을 읽을 수 없어 제외했습니다.",
   "error.notAFile": "여기에는 파일만 추가할 수 있습니다. 자막 파일, ZIP 압축 파일, 또는 MKV 같은 자막 포함 영상을 끌어다 놓아 주세요.",
   "error.outputBlocked": "엔진이 이 결과를 차단했습니다. 다시 시도하거나 다른 엔진을 선택해 주세요.",
   "error.pageLoadFailed": "페이지를 불러오지 못했습니다. 연결을 확인한 뒤 새로고침해 주세요.",

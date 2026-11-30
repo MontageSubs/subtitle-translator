@@ -121,6 +121,7 @@
   "error.newerHistoryRecords": "Egyes bejegyzések újabb verzióból származnak, ezért kimaradtak. Frissítsd az alkalmazást, és importáld újra.",
   "error.noDialogueLines": "{name}: nincsenek benne lefordítható feliratsorok.",
   "error.noSupportedSubtitle": "{name}: nincs benne támogatott feliratsáv.",
+  "error.skippedSubtitleTracks": "A(z) „{name}” néhány feliratsávját nem sikerült beolvasni, ezért kimaradtak.",
   "error.notAFile": "Ide csak fájlokat adhatsz hozzá. Húzz ide feliratfájlokat, ZIP-fájlokat vagy feliratot tartalmazó videókat (például MKV).",
   "error.outputBlocked": "A motor blokkolta ezt az eredményt. Próbáld újra, vagy válts motort.",
   "error.pageLoadFailed": "Az oldal nem tölthető be. Ellenőrizd a kapcsolatot, és töltsd újra.",

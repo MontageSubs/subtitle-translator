@@ -91,7 +91,7 @@ export default defineConfig(({ mode }) => ({
   ],
   css: { postcss: { plugins: [mobileLayoutScope({ query: MOBILE_MEDIA_QUERY, scope: COMPACT_LAYOUT_SCOPE })] } },
   resolve: { conditions: [RUNTIME_RESOLVE_CONDITION] },
-  optimizeDeps: { esbuildOptions: { conditions: [RUNTIME_RESOLVE_CONDITION] } },
+  optimizeDeps: { exclude: ["mkv-subs"], esbuildOptions: { conditions: [RUNTIME_RESOLVE_CONDITION] } },
   worker: { format: "es", rollupOptions: { output: { entryFileNames: (chunk) => `assets/${STANDALONE_WORKER_CHUNKS.has(chunk.name) ? chunk.name : MODEL_WORKER_CHUNK}-[hash].js` } } },
   build: {
     outDir: CHANNEL.outDir,

@@ -122,6 +122,7 @@
   "error.newerHistoryRecords": "Unele înregistrări provin dintr-o versiune mai nouă și au fost omise. Actualizează aplicația, apoi importă din nou.",
   "error.noDialogueLines": "„{name}” nu are replici de tradus.",
   "error.noSupportedSubtitle": "„{name}” nu are piste de subtitrări acceptate.",
+  "error.skippedSubtitleTracks": "Unele piste de subtitrare din „{name}” nu au putut fi citite și au fost omise.",
   "error.notAFile": "Aici se pot adăuga doar fișiere. Trage fișiere de subtitrări, arhive ZIP sau videoclipuri cu subtitrări, precum MKV.",
   "error.outputBlocked": "Motorul a blocat acest rezultat. Încearcă din nou sau schimbă motorul.",
   "error.pageLoadFailed": "Pagina nu s-a putut încărca. Verifică conexiunea, apoi reîncarcă-o.",
