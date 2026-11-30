@@ -21,7 +21,7 @@
     "@noble/hashes": "^2.4.0",
     "eld": "^2.1.0",
     "jszip": "^3.10.1",
-    "mkv-subs": "^0.1.1",
+    "mkv-subs": "^0.1.2",
     "onnxruntime-web": "1.30.0",
     "segmentit": "^2.0.3",
     "tiny-segmenter": "^0.2.0"
