@@ -9,7 +9,7 @@ Lokalisasi yang baik bukan sekadar menerjemahkan kata per kata. Intinya membuat 
 * **Terjemahkan maknanya, bukan kata-katanya.** Luangkan waktu memahami apa yang sebenarnya dilakukan sebuah tombol atau opsi sebelum menerjemahkannya. Lalu ungkapkan maksud itu dengan jelas dan wajar dalam bahasamu.
 * **AI itu alat bantu, bukan pengganti tinjauan manusia.** AI membantu menerjemahkan dengan cepat, tapi mudah meleset soal nada, nuansa, dan konteks. Kami tidak menerima terjemahan murni mesin yang belum dibaca ulang oleh orang.
 * **Tanya kalau ragu.** Alat subtitle punya cukup banyak istilah teknis. Kalau belum yakin apa arti sebuah fitur atau opsi, tanyakan di komunitas atau GitHub Discussions, lalu kita cari ungkapan yang pas bersama.
-* **Konsisten dengan kode bahasa.** Kami mengikuti standar [ISO 639](https://en.wikipedia.org/wiki/ISO_639) dan [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Jika memungkinkan, gunakan kode bahasa dua huruf, misalnya `en` untuk bahasa Inggris. Untuk varian regional, gunakan tag BCP 47, misalnya `pt-BR` untuk bahasa Portugis Brasil.
+* **Konsisten dengan kode bahasa.** Kami mengikuti standar [ISO 639](https://id.wikipedia.org/wiki/ISO_639) dan [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Jika memungkinkan, gunakan kode bahasa dua huruf, misalnya `en` untuk bahasa Inggris. Untuk varian regional, gunakan tag BCP 47, misalnya `pt-BR` untuk bahasa Portugis Brasil.
 * **Kenali lisensinya.** Semua kontribusi berada di bawah Lisensi MIT. Baca [Kode Etik](../code-of-conduct/id.md) sebelum berkontribusi.
 
 ---
@@ -31,7 +31,7 @@ Terjemahan antarmuka dikelola lewat Weblate dan Crowdin, bukan dengan mengedit b
 
 ### 2. Dokumentasi
 
-Panduan dan dokumen komunitas ditulis dalam [Markdown](https://en.wikipedia.org/wiki/Markdown) dan disimpan di folder `docs/` repositori.
+Panduan dan dokumen komunitas ditulis dalam [Markdown](https://id.wikipedia.org/wiki/Markdown) dan disimpan di folder `docs/` repositori.
 
 * **Di mana berkontribusi:** edit dokumen langsung di GitHub lalu kirim PR.
 * **Edit cepat:** klik "Bantu perbaiki halaman ini" di bagian atas halaman atau di samping judul untuk membuka berkas yang sesuai di GitHub.
@@ -48,7 +48,7 @@ Metadata yang baik butuh lebih dari terjemahan harfiah. Bayangkan bagaimana peng
 
 ### 4. Kartu Pengantar Model
 
-Deskripsi tiap model yang berjalan di perangkat ada di `app/src/model-catalog/`. Setiap model punya berkas [JSON](https://en.wikipedia.org/wiki/JSON) sendiri, dan kode bahasa dipakai untuk menandai konten yang sudah diterjemahkan.
+Deskripsi tiap model yang berjalan di perangkat ada di `app/src/model-catalog/`. Setiap model punya berkas [JSON](https://id.wikipedia.org/wiki/JSON) sendiri, dan kode bahasa dipakai untuk menandai konten yang sudah diterjemahkan.
 
 Kamu bisa membantu memperjelas deskripsi sebuah model dengan mengedit berkas JSON-nya lalu mengirim PR. Tujuannya agar kemampuan dan ciri khas tiap model mudah dipahami pengguna.
 

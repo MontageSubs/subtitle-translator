@@ -31,7 +31,7 @@ Die Übersetzungen der Oberfläche werden über Weblate und Crowdin verwaltet un
 
 ### 2. Dokumentation
 
-Unsere Leitfäden und Community-Dokumente sind in [Markdown](https://en.wikipedia.org/wiki/Markdown) geschrieben und liegen im Verzeichnis `docs/` des Repositorys.
+Unsere Leitfäden und Community-Dokumente sind in [Markdown](https://de.wikipedia.org/wiki/Markdown) geschrieben und liegen im Verzeichnis `docs/` des Repositorys.
 
 * **Wo du beitragen kannst:** Bearbeite ein Dokument auf GitHub und reiche einen PR ein.
 * **Schnell bearbeiten:** Klicke oben auf einer Seite oder neben ihrem Titel auf „Diese Seite verbessern“, um die passende Datei auf GitHub zu öffnen.
@@ -48,7 +48,7 @@ Gute Metadaten brauchen mehr als eine wörtliche Übersetzung. Überlege, wie Sp
 
 ### 4. Modellkarten
 
-Die Beschreibungen der einzelnen lokalen Modelle liegen in `app/src/model-catalog/`. Jedes Modell hat eine eigene [JSON](https://en.wikipedia.org/wiki/JSON)-Datei, und Sprachcodes kennzeichnen die übersetzten Inhalte.
+Die Beschreibungen der einzelnen lokalen Modelle liegen in `app/src/model-catalog/`. Jedes Modell hat eine eigene [JSON](https://de.wikipedia.org/wiki/JSON)-Datei, und Sprachcodes kennzeichnen die übersetzten Inhalte.
 
 Du kannst die Beschreibung eines Modells verbessern, indem du seine JSON-Datei bearbeitest und einen PR einreichst. Ziel ist, dass die Fähigkeiten und Eigenschaften jedes Modells für Nutzer klar und leicht verständlich sind.
 

@@ -9,7 +9,7 @@ Bản địa hóa tốt không chỉ là dịch từng chữ. Quan trọng là l
 * **Dịch theo ý, không dịch từng chữ.** Hãy dành chút thời gian xem một nút hay một tùy chọn thực sự làm gì rồi hẵng dịch. Sau đó diễn đạt ý ấy rõ ràng và tự nhiên bằng ngôn ngữ của bạn.
 * **AI là công cụ hỗ trợ, không thay được con người rà soát.** AI giúp dịch nhanh, nhưng dễ trượt giọng điệu, sắc thái và ngữ cảnh. Chúng mình không nhận bản dịch hoàn toàn bằng máy mà chưa có người đọc lại.
 * **Chỗ nào chưa rõ, cứ hỏi.** Công cụ phụ đề có khá nhiều thuật ngữ chuyên ngành. Nếu chưa chắc một tính năng hay tùy chọn có nghĩa là gì, bạn hãy hỏi trong cộng đồng hoặc trên GitHub Discussions, rồi cùng nhau chọn cách diễn đạt phù hợp.
-* **Giữ mã ngôn ngữ nhất quán.** Chúng mình theo chuẩn [ISO 639](https://en.wikipedia.org/wiki/ISO_639) và [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Nếu được, hãy dùng mã ngôn ngữ hai chữ cái, ví dụ `en` cho tiếng Anh. Với biến thể theo vùng, hãy dùng thẻ BCP 47, ví dụ `pt-BR` cho tiếng Bồ Đào Nha ở Brazil.
+* **Giữ mã ngôn ngữ nhất quán.** Chúng mình theo chuẩn [ISO 639](https://vi.wikipedia.org/wiki/ISO_639) và [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Nếu được, hãy dùng mã ngôn ngữ hai chữ cái, ví dụ `en` cho tiếng Anh. Với biến thể theo vùng, hãy dùng thẻ BCP 47, ví dụ `pt-BR` cho tiếng Bồ Đào Nha ở Brazil.
 * **Biết về giấy phép.** Mọi đóng góp đều theo Giấy phép MIT. Bạn nhớ đọc [Bộ quy tắc ứng xử](../code-of-conduct/vi.md) trước khi đóng góp nhé.
 
 ---
@@ -31,7 +31,7 @@ Bản dịch giao diện được quản lý qua Weblate và Crowdin, thay vì s
 
 ### 2. Tài liệu
 
-Các hướng dẫn và tài liệu cộng đồng được viết bằng [Markdown](https://en.wikipedia.org/wiki/Markdown) và lưu trong thư mục `docs/` của kho mã.
+Các hướng dẫn và tài liệu cộng đồng được viết bằng [Markdown](https://vi.wikipedia.org/wiki/Markdown) và lưu trong thư mục `docs/` của kho mã.
 
 * **Đóng góp ở đâu:** sửa tài liệu ngay trên GitHub rồi gửi PR.
 * **Sửa nhanh:** bấm "Cải thiện trang này" ở đầu trang hoặc cạnh tiêu đề để mở đúng tệp tương ứng trên GitHub.
@@ -48,7 +48,7 @@ Siêu dữ liệu tốt cần hơn một bản dịch sát chữ. Hãy nghĩ xem
 
 ### 4. Thẻ giới thiệu mô hình
 
-Phần mô tả từng mô hình chạy trên máy nằm ở `app/src/model-catalog/`. Mỗi mô hình có một tệp [JSON](https://en.wikipedia.org/wiki/JSON) riêng, và mã ngôn ngữ dùng để đánh dấu nội dung đã dịch.
+Phần mô tả từng mô hình chạy trên máy nằm ở `app/src/model-catalog/`. Mỗi mô hình có một tệp [JSON](https://vi.wikipedia.org/wiki/JSON) riêng, và mã ngôn ngữ dùng để đánh dấu nội dung đã dịch.
 
 Bạn có thể giúp phần mô tả của một mô hình rõ ràng hơn bằng cách sửa tệp JSON của nó rồi gửi PR. Mục tiêu là để khả năng và đặc điểm của mỗi mô hình dễ hiểu với người dùng.
 

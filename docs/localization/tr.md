@@ -9,7 +9,7 @@ Montage Altyazı Çevirici, topluluğun birlikte sahip çıktığı açık kayna
 * **Sözcüğü değil anlamı çevirin.** Bir düğmenin ya da seçeneğin gerçekte ne yaptığını anlamak için biraz zaman ayırın, sonra o fikri kendi dilinizde açık ve doğal biçimde ifade edin.
 * **Yapay zekâ bir yardımcıdır, insan incelemesinin yerini tutmaz.** Yapay zekâ hızlı çeviri yapmaya yardım eder ama ton, nüans ve bağlamı kolayca kaçırır. İnsan gözünden geçmemiş, tamamen makine çevirisi katkıları kabul etmiyoruz.
 * **Emin değilseniz sorun.** Altyazı araçlarında epeyce teknik terim var. Bir özelliğin ya da seçeneğin ne anlama geldiğinden emin değilseniz toplulukta ya da GitHub Discussions'ta sorun, birlikte uygun ifadeyi bulalım.
-* **Dil kodlarında tutarlı olun.** [ISO 639](https://en.wikipedia.org/wiki/ISO_639) ve [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag) standartlarını izliyoruz. Mümkünse iki harfli dil kodlarını kullanın; örneğin İngilizce için `en`. Bölgesel varyantlar için BCP 47 etiketlerini kullanın; örneğin Brezilya Portekizcesi için `pt-BR`.
+* **Dil kodlarında tutarlı olun.** [ISO 639](https://tr.wikipedia.org/wiki/ISO_639) ve [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag) standartlarını izliyoruz. Mümkünse iki harfli dil kodlarını kullanın; örneğin İngilizce için `en`. Bölgesel varyantlar için BCP 47 etiketlerini kullanın; örneğin Brezilya Portekizcesi için `pt-BR`.
 * **Lisansı bilin.** Tüm katkılar MIT Lisansı kapsamındadır. Katkıda bulunmadan önce [Davranış Kuralları](../code-of-conduct/tr.md)'nı okuyun.
 
 ---
@@ -31,7 +31,7 @@ Arayüz çevirileri GitHub'da dosyaları doğrudan düzenleyerek değil, Weblate
 
 ### 2. Belgeler
 
-Rehberler ve topluluk belgeleri [Markdown](https://en.wikipedia.org/wiki/Markdown) ile yazılır ve deponun `docs/` klasöründe tutulur.
+Rehberler ve topluluk belgeleri [Markdown](https://tr.wikipedia.org/wiki/Markdown) ile yazılır ve deponun `docs/` klasöründe tutulur.
 
 * **Nerede katkı verilir:** Belgeleri doğrudan GitHub'da düzenleyip PR gönderin.
 * **Hızlı düzenleme:** Sayfanın üstündeki ya da başlığın yanındaki "Bu sayfayı geliştir" bağlantısına tıklayarak GitHub'da ilgili dosyayı açın.
@@ -48,7 +48,7 @@ Web sitesi üstverisi `app/src/metadata/` içinde, her dil için ayrı bir dosya
 
 ### 4. Model Tanıtım Kartları
 
-Cihazda çalışan her modelin açıklaması `app/src/model-catalog/` içinde yer alır. Her modelin kendi [JSON](https://en.wikipedia.org/wiki/JSON) dosyası vardır ve çevrilmiş içeriği işaretlemek için dil kodları kullanılır.
+Cihazda çalışan her modelin açıklaması `app/src/model-catalog/` içinde yer alır. Her modelin kendi [JSON](https://tr.wikipedia.org/wiki/JSON) dosyası vardır ve çevrilmiş içeriği işaretlemek için dil kodları kullanılır.
 
 Bir modelin JSON dosyasını düzenleyip PR göndererek açıklamasının daha anlaşılır olmasına yardım edebilirsiniz. Amaç, her modelin yeteneklerinin ve özelliklerinin kullanıcılar için kolay anlaşılır olmasıdır.
 

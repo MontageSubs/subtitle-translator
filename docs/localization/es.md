@@ -9,7 +9,7 @@ Una buena localización es mucho más que traducir palabras. Se trata de que la 
 * **Traduce el sentido, no palabra por palabra.** Tómate un momento para entender qué hace un botón o una opción antes de traducirlo. Luego exprésalo con claridad y naturalidad en tu idioma.
 * **Usa la IA como herramienta, no como sustituto de la revisión humana.** La IA puede ayudar a traducir, pero se le pueden escapar el tono, los matices y el contexto. No aceptamos traducciones hechas solo por máquina que no haya revisado una persona.
 * **Pregunta cuando algo no esté claro.** Las herramientas de subtitulado traen terminología especializada. Si no tienes claro qué significa una función o una opción, pregunta en la comunidad o en GitHub Discussions. Podemos decidir juntos cómo expresarlo.
-* **Mantén coherentes los códigos de idioma.** Seguimos los estándares [ISO 639](https://en.wikipedia.org/wiki/ISO_639) y [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Usa un código de dos letras siempre que sea posible, como `en` para el inglés. Para las variantes regionales, usa una etiqueta BCP 47, como `pt-BR` para el portugués de Brasil.
+* **Mantén coherentes los códigos de idioma.** Seguimos los estándares [ISO 639](https://en.wikipedia.org/wiki/ISO_639) y [BCP 47](https://es.wikipedia.org/wiki/C%C3%B3digo_de_idioma_IETF). Usa un código de dos letras siempre que sea posible, como `en` para el inglés. Para las variantes regionales, usa una etiqueta BCP 47, como `pt-BR` para el portugués de Brasil.
 * **Conoce la licencia.** Todas las contribuciones se hacen bajo la licencia MIT. Lee nuestro [Código de Conducta](../code-of-conduct/es.md) antes de contribuir.
 
 ---
@@ -31,7 +31,7 @@ Las traducciones de la interfaz se gestionan con Weblate y Crowdin, en lugar de 
 
 ### 2. Documentación
 
-Nuestras guías y documentos de la comunidad están escritos en [Markdown](https://en.wikipedia.org/wiki/Markdown) y se guardan en el directorio `docs/` del repositorio.
+Nuestras guías y documentos de la comunidad están escritos en [Markdown](https://es.wikipedia.org/wiki/Markdown) y se guardan en el directorio `docs/` del repositorio.
 
 * **Dónde contribuir:** edita un documento en GitHub y envía un PR.
 * **Edición rápida:** haz clic en «Mejorar esta página», en la parte superior de una página o junto a su título, para abrir el archivo correspondiente en GitHub.
@@ -48,7 +48,7 @@ Unos buenos metadatos piden algo más que una traducción literal. Piensa en có
 
 ### 4. Fichas de modelos
 
-Las descripciones de cada modelo local están en `app/src/model-catalog/`. Cada modelo tiene su propio archivo [JSON](https://en.wikipedia.org/wiki/JSON), y los códigos de idioma identifican el contenido traducido.
+Las descripciones de cada modelo local están en `app/src/model-catalog/`. Cada modelo tiene su propio archivo [JSON](https://es.wikipedia.org/wiki/JSON), y los códigos de idioma identifican el contenido traducido.
 
 Puedes ayudar a mejorar la descripción de un modelo editando su archivo JSON y enviando un PR. El objetivo es que las capacidades y características de cada modelo se entiendan con claridad y facilidad.
 

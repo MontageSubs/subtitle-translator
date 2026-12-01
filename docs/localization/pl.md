@@ -9,7 +9,7 @@ Dobra lokalizacja to nie tylko przekład słowo w słowo. Chodzi o to, żeby nar
 * **Tłumacz sens, a nie słowa.** Poświęć chwilę, żeby zrozumieć, co naprawdę robi dany przycisk czy opcja, zanim ją przetłumaczysz. Potem wyraź tę myśl jasno i naturalnie w swoim języku.
 * **AI to narzędzie, nie zamiennik ludzkiej weryfikacji.** AI pomaga tłumaczyć szybko, ale łatwo myli się w tonie, niuansach i kontekście. Nie przyjmujemy tłumaczeń wykonanych wyłącznie maszynowo, bez przeczytania przez człowieka.
 * **Pytaj, gdy masz wątpliwości.** Narzędzia do napisów mają sporo terminologii specjalistycznej. Jeśli nie masz pewności, co oznacza dana funkcja czy opcja, zapytaj w społeczności albo na GitHub Discussions, a wspólnie znajdziemy odpowiednie sformułowanie.
-* **Konsekwentnie stosuj kody języków.** Trzymamy się standardów [ISO 639](https://en.wikipedia.org/wiki/ISO_639) i [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Jeśli to możliwe, używaj dwuliterowych kodów języków, na przykład `en` dla angielskiego. Dla wariantów regionalnych używaj znaczników BCP 47, na przykład `pt-BR` dla brazylijskiego portugalskiego.
+* **Konsekwentnie stosuj kody języków.** Trzymamy się standardów [ISO 639](https://pl.wikipedia.org/wiki/ISO_639) i [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Jeśli to możliwe, używaj dwuliterowych kodów języków, na przykład `en` dla angielskiego. Dla wariantów regionalnych używaj znaczników BCP 47, na przykład `pt-BR` dla brazylijskiego portugalskiego.
 * **Znaj licencję.** Wszystkie wkłady podlegają licencji MIT. Przed rozpoczęciem przeczytaj [Kodeks postępowania](../code-of-conduct/pl.md).
 
 ---
@@ -31,7 +31,7 @@ Tłumaczenia interfejsu są zarządzane przez Weblate i Crowdin, a nie przez bez
 
 ### 2. Dokumentacja
 
-Przewodniki i dokumenty społeczności są pisane w [Markdownie](https://en.wikipedia.org/wiki/Markdown) i przechowywane w katalogu `docs/` repozytorium.
+Przewodniki i dokumenty społeczności są pisane w [Markdownie](https://pl.wikipedia.org/wiki/Markdown) i przechowywane w katalogu `docs/` repozytorium.
 
 * **Gdzie pracować:** edytuj dokumenty bezpośrednio na GitHubie i wyślij PR.
 * **Szybka edycja:** kliknij „Ulepsz tę stronę" u góry strony lub obok nagłówka, aby otworzyć odpowiedni plik na GitHubie.
@@ -48,7 +48,7 @@ Dobre metadane wymagają czegoś więcej niż dosłownego przekładu. Zastanów 
 
 ### 4. Karty opisujące modele
 
-Opisy poszczególnych modeli działających na urządzeniu znajdują się w `app/src/model-catalog/`. Każdy model ma własny plik [JSON](https://en.wikipedia.org/wiki/JSON), a kody języków służą do oznaczania przetłumaczonej treści.
+Opisy poszczególnych modeli działających na urządzeniu znajdują się w `app/src/model-catalog/`. Każdy model ma własny plik [JSON](https://pl.wikipedia.org/wiki/JSON), a kody języków służą do oznaczania przetłumaczonej treści.
 
 Możesz pomóc uczynić opis modelu jaśniejszym, edytując jego plik JSON i wysyłając PR. Chodzi o to, by możliwości i cechy każdego modelu były łatwe do zrozumienia dla użytkowników.
 

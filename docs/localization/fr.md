@@ -9,7 +9,7 @@ Une bonne localisation ne se résume pas à traduire des mots. Il s’agit de re
 * **Traduisez le sens, pas mot à mot.** Prenez le temps de comprendre à quoi sert un bouton ou une option avant de le traduire. Exprimez ensuite ce sens clairement et naturellement dans la langue cible.
 * **Utilisez l’IA comme un outil, pas comme un substitut à la relecture humaine.** L’IA peut aider à traduire, mais elle peut passer à côté du ton, des nuances et du contexte. Nous n’acceptons pas les traductions purement automatiques qui n’ont pas été relues par une personne.
 * **Demandez quand quelque chose n’est pas clair.** Les outils de sous-titrage ont leur terminologie spécialisée. Si vous hésitez sur le sens d’une fonction ou d’une option, posez la question dans la communauté ou sur GitHub Discussions. Nous trouverons la bonne formulation ensemble.
-* **Gardez des codes de langue cohérents.** Nous suivons les normes [ISO 639](https://en.wikipedia.org/wiki/ISO_639) et [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Utilisez un code à deux lettres dès que possible, comme `en` pour l’anglais. Pour les variantes régionales, utilisez une balise BCP 47, comme `pt-BR` pour le portugais du Brésil.
+* **Gardez des codes de langue cohérents.** Nous suivons les normes [ISO 639](https://fr.wikipedia.org/wiki/ISO_639) et [BCP 47](https://fr.wikipedia.org/wiki/%C3%89tiquette_d%27identification_de_langues_IETF). Utilisez un code à deux lettres dès que possible, comme `en` pour l’anglais. Pour les variantes régionales, utilisez une balise BCP 47, comme `pt-BR` pour le portugais du Brésil.
 * **Connaissez la licence.** Toutes les contributions sont publiées sous licence MIT. Lisez notre [Code de conduite](../code-of-conduct/fr.md) avant de contribuer.
 
 ---
@@ -31,7 +31,7 @@ Les traductions de l’interface sont gérées via Weblate et Crowdin, et non en
 
 ### 2. Documentation
 
-Nos guides et documents communautaires sont rédigés en [Markdown](https://en.wikipedia.org/wiki/Markdown) et stockés dans le répertoire `docs/` du dépôt.
+Nos guides et documents communautaires sont rédigés en [Markdown](https://fr.wikipedia.org/wiki/Markdown) et stockés dans le répertoire `docs/` du dépôt.
 
 * **Où contribuer :** modifiez un document sur GitHub et soumettez une PR.
 * **Modification rapide :** cliquez sur « Améliorer cette page », en haut d’une page ou à côté de son titre, pour ouvrir le fichier correspondant sur GitHub.
@@ -48,7 +48,7 @@ De bonnes métadonnées demandent plus qu’une traduction littérale. Pensez à
 
 ### 4. Fiches de modèles
 
-Les descriptions de chaque modèle local se trouvent dans `app/src/model-catalog/`. Chaque modèle a son propre fichier [JSON](https://en.wikipedia.org/wiki/JSON), et des codes de langue identifient le contenu traduit.
+Les descriptions de chaque modèle local se trouvent dans `app/src/model-catalog/`. Chaque modèle a son propre fichier [JSON](https://fr.wikipedia.org/wiki/JavaScript_Object_Notation), et des codes de langue identifient le contenu traduit.
 
 Vous pouvez contribuer à améliorer la description d’un modèle en modifiant son fichier JSON et en soumettant une PR. L’objectif est que les capacités et les caractéristiques de chaque modèle soient claires et faciles à comprendre pour les utilisateurs.
 
