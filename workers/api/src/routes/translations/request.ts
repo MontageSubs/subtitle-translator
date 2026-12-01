@@ -39,12 +39,16 @@ const MEAN_CHECK_MIN_CUES = 8;
 
 export type CueShape = "subtitle" | "oversized_cue" | "dense_cues";
 
-function isValidGlossary(value: unknown): value is Glossary {
+function isValidGlossary(value: unknown, maxChars: number): value is Glossary {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const entries = Object.entries(value);
+  let chars = 0;
   return (
     entries.length <= MAX_GLOSSARY_ENTRIES &&
-    entries.every(([key, term]) => typeof term === "string" && key.length <= MAX_GLOSSARY_ENTRY_CHARS && term.length <= MAX_GLOSSARY_ENTRY_CHARS)
+    entries.every(
+      ([key, term]) =>
+        typeof term === "string" && key.length <= MAX_GLOSSARY_ENTRY_CHARS && term.length <= MAX_GLOSSARY_ENTRY_CHARS && (chars += key.length + term.length) <= maxChars
+    )
   );
 }
 
@@ -102,7 +106,7 @@ export interface ParsedRequest {
   sceneSeconds: number | undefined;
 }
 
-export function parseRequest(body: TranslationRequestBody): ParsedRequest | null {
+export function parseRequest(body: TranslationRequestBody, maxGlossaryChars: number): ParsedRequest | null {
   const scan = scanCues(body.cues);
   if (!scan || !body.source || !body.target) return null;
   return {
@@ -110,7 +114,7 @@ export function parseRequest(body: TranslationRequestBody): ParsedRequest | null
     cues: scan.cues,
     chars: scan.chars,
     shape: scan.shape,
-    glossary: isValidGlossary(body.glossary) ? body.glossary : {},
+    glossary: isValidGlossary(body.glossary, maxGlossaryChars) ? body.glossary : {},
     source: body.source,
     target: body.target,
     providerName: body.provider ?? "",

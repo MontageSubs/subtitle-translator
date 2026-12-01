@@ -1,9 +1,10 @@
 import type { TermMatch } from "../../subtitle/types";
-import { escapeRegExp } from "../../subtitle/regex";
+import { escapeRegExp, matchesAt, splitsSurrogatePair } from "../../subtitle/regex";
 import { hasContent } from "./text";
 
 const WORD_CLASS = "[\\p{L}\\p{N}_]";
 const WORD_BOUNDARY = `(?:(?<=${WORD_CLASS})(?!${WORD_CLASS})|(?<!${WORD_CLASS})(?=${WORD_CLASS}))`;
+const WORD_BOUNDARY_AT = new RegExp(WORD_BOUNDARY, "uy");
 const WHITESPACE_BOUNDARY = "\\s*";
 const PATTERN_CACHE_LIMIT = 256;
 const patternCache = new Map<string, RegExp>();
@@ -16,18 +17,18 @@ function termPattern(literal: string, collapseWhitespace: boolean): RegExp {
   if (!pattern) {
     if (patternCache.size >= PATTERN_CACHE_LIMIT) patternCache.clear();
     const boundary = collapseWhitespace ? WHITESPACE_BOUNDARY : WORD_BOUNDARY;
-    patternCache.set(key, (pattern = new RegExp(boundary + escapeRegExp(literal) + boundary, scansWholeWords(literal, collapseWhitespace) ? "uy" : "gu")));
+    patternCache.set(key, (pattern = new RegExp(boundary + escapeRegExp(literal) + boundary, "gu")));
   }
   return pattern;
 }
 
+const isWordEdge = (text: string, at: number): boolean => !splitsSurrogatePair(text, at) && matchesAt(WORD_BOUNDARY_AT, text, at);
+
 function replaceWholeWords(text: string, literal: string, replacement: string): string {
-  const pattern = termPattern(literal, false);
   let result = "";
   let copied = 0;
   for (let at = text.indexOf(literal); at !== -1; ) {
-    pattern.lastIndex = at;
-    const matches = pattern.test(text);
+    const matches = isWordEdge(text, at) && isWordEdge(text, at + literal.length);
     if (matches) {
       result += text.slice(copied, at) + replacement;
       copied = at + literal.length;

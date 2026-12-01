@@ -1,7 +1,7 @@
 export const CUE_MARKER_PATTERN = /\u27e6c(\d+(?:\.\d+)?)\u27e7/gi;
 export const cueMarkerTag = (markerId: string | number) => `\u27e6c${markerId}\u27e7`;
 
-const MARKER_WHITESPACE_PATTERN = /\u27e6\s*([a-zA-Z]{1,3})\s*(\d+(?:\.\d+)?)\s*\u27e7/g;
+const MARKER_WHITESPACE_PATTERN = /\u27e6(?=[a-zA-Z]{0,3}(?:\d+(?:\.\d+)?)?\s)\s*([a-zA-Z]{1,3})\s*(\d+(?:\.\d+)?)\s*\u27e7/g;
 const VALID_CUE_MARKER_PATTERN = /\u27e6c\d+(?:\.\d+)?\u27e7/gi;
 const RESIDUAL_MARKER_PATTERN = /\u27e6[^\u27e6\u27e7]*\u27e7|[\u27e6\u27e7]/g;
 const PLACEHOLDER_DELIMITER = "\u0002";

@@ -34,10 +34,11 @@ export async function handleTranslations(rc: RequestContext): Promise<Response> 
     return invalidRequest(rc, reason, ipHash);
   };
 
-  const body = await readJsonBody<TranslationRequestBody>(rc.request, settingsFor(env).maxBodyBytes);
+  const { maxBodyBytes, maxContentChars: contentLimit } = settingsFor(env);
+  const body = await readJsonBody<TranslationRequestBody>(rc.request, maxBodyBytes);
   if (!body) return malformed("Failed to parse JSON body", "malformed_json");
   if (!readClientReport(rc, body)) return malformed("Invalid last status report", "last_status_invalid");
-  const request = parseRequest(body);
+  const request = parseRequest(body, contentLimit);
   if (!request) return malformed("Invalid cues or missing source/target language", "invalid_fields");
 
   if (!isKnownProvider(request.providerName)) {
@@ -55,7 +56,6 @@ export async function handleTranslations(rc: RequestContext): Promise<Response> 
 
   if (request.shape !== "subtitle") return rejectUnreadableSubtitle(rc, ledger, ipHash, request, `${sourceLang}>${targetLang}`);
 
-  const contentLimit = settingsFor(env).maxContentChars;
   const requestChars = request.chars;
   if (requestChars > contentLimit) {
     countJobError(ctx, env, MALFORMED_REQUEST_CODE);

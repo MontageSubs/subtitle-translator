@@ -5,7 +5,7 @@ import { cleanTranslatedFragment } from "./html";
 
 const SPAN_NAME_PATTERN = /<span/gi;
 const DIV_NAME_PATTERN = /<div/gi;
-const SPAN_ID_PATTERN = /(?=\bid=["']?([a-zA-Z0-9:]+))/gi;
+const LAST_SPAN_ID_PATTERN = /^.*\bid=["']?([a-zA-Z0-9:]+)/is;
 const SPAN_NAME_LENGTH = 5;
 const NUMERIC_PATTERN = /^\d+$/;
 
@@ -32,10 +32,7 @@ function* openingTags(html: string, namePattern: RegExp): Generator<{ start: num
 }
 
 function lastSpanId(html: string, tag: { start: number; end: number }): string | undefined {
-  let id: string | undefined;
-  const attributes = html.slice(tag.start + SPAN_NAME_LENGTH - 1, tag.end - 1);
-  for (const match of attributes.matchAll(SPAN_ID_PATTERN)) id = match[1];
-  return id;
+  return LAST_SPAN_ID_PATTERN.exec(html.slice(tag.start + SPAN_NAME_LENGTH - 1, tag.end - 1))?.[1];
 }
 
 function collectOpeners(html: string): Opener[] {

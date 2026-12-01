@@ -2,7 +2,7 @@ import type { Unit } from "../../../subtitle/types";
 import { cuesOfUnitIds } from "../cueIds";
 import { scriptOf } from "../../../subtitle/common/languageCodes";
 import { isPreservedLatinWord } from "../../../subtitle/common/preservedWords";
-import { scriptLeakPattern } from "../../../subtitle/languages/scripts";
+import { containsScript, scriptLeakPattern } from "../../../subtitle/languages/scripts";
 import { dispatchPayloads } from "../dispatch";
 import type { UnitTranslations } from "../../types";
 import { routeFor, type EngineSession } from "../session";
@@ -45,7 +45,7 @@ export async function repairLatinWordLeaks(session: EngineSession, results: Unit
 
   const leaksByUnit = new Map<number, string[]>();
   for (const [id, text] of results) {
-    if (!text) continue;
+    if (!containsScript("latin", text)) continue;
     const unit = unitById.get(id)!;
     const candidates = [...latinWordsOutsideMarkup(text)];
     if (!candidates.length) continue;

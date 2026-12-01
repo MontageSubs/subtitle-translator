@@ -105,12 +105,14 @@ export function sanitizeMarkersAgainstSource(text: string, source: string): stri
   if (!hasBrackets(text)) return foldWhitespace(text);
   const sourceMarked = hasBrackets(source);
   const allowedIn = (find: SpanFinder) => (sourceMarked ? countOccurrences(source, find) : NO_MARKERS);
-  let cleaned = keepAllowed(text, ANY_MARKER_SPANS, allowedIn(ANY_MARKER_SPANS));
-  cleaned = keepAllowed(cleaned, corruptInlineMarkerSpans, allowedIn(corruptInlineMarkerSpans));
-  const sourceBrackets = sourceMarked ? countBrackets(source) : 0;
-  if (countBrackets(cleaned) > sourceBrackets) {
-    let kept = 0;
-    cleaned = cleaned.replace(BRACKET_PATTERN, (bracket) => (kept++ < sourceBrackets ? bracket : ""));
+  let cleaned = sourceMarked ? keepAllowed(text, ANY_MARKER_SPANS, allowedIn(ANY_MARKER_SPANS)) : text.replace(ANY_MARKER_PATTERN, "");
+  if (hasBrackets(cleaned)) {
+    cleaned = keepAllowed(cleaned, corruptInlineMarkerSpans, allowedIn(corruptInlineMarkerSpans));
+    const sourceBrackets = sourceMarked ? countBrackets(source) : 0;
+    if (countBrackets(cleaned) > sourceBrackets) {
+      let kept = 0;
+      cleaned = cleaned.replace(BRACKET_PATTERN, (bracket) => (kept++ < sourceBrackets ? bracket : ""));
+    }
   }
   return foldWhitespace(cleaned);
 }
