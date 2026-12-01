@@ -9,7 +9,7 @@ Una buena localización es mucho más que traducir palabras. Se trata de que la 
 * **Traduce el sentido, no palabra por palabra.** Tómate un momento para entender qué hace un botón o una opción antes de traducirlo. Luego exprésalo con claridad y naturalidad en tu idioma.
 * **Usa la IA como herramienta, no como sustituto de la revisión humana.** La IA puede ayudar a traducir, pero se le pueden escapar el tono, los matices y el contexto. No aceptamos traducciones hechas solo por máquina que no haya revisado una persona.
 * **Pregunta cuando algo no esté claro.** Las herramientas de subtitulado traen terminología especializada. Si no tienes claro qué significa una función o una opción, pregunta en la comunidad o en GitHub Discussions. Podemos decidir juntos cómo expresarlo.
-* **Mantén coherentes los códigos de idioma.** Seguimos los estándares [ISO 639](https://en.wikipedia.org/wiki/ISO_639) y [BCP 47](https://es.wikipedia.org/wiki/C%C3%B3digo_de_idioma_IETF). Usa un código de dos letras siempre que sea posible, como `en` para el inglés. Para las variantes regionales, usa una etiqueta BCP 47, como `pt-BR` para el portugués de Brasil.
+* **Mantén coherentes los códigos de idioma.** Seguimos los estándares [ISO 639](https://es.wikipedia.org/wiki/ISO_639) y [BCP 47](https://es.wikipedia.org/wiki/C%C3%B3digo_de_idioma_IETF). Usa un código de dos letras siempre que sea posible, como `en` para el inglés. Para las variantes regionales, usa una etiqueta BCP 47, como `pt-BR` para el portugués de Brasil.
 * **Conoce la licencia.** Todas las contribuciones se hacen bajo la licencia MIT. Lee nuestro [Código de Conducta](../code-of-conduct/es.md) antes de contribuir.
 
 ---

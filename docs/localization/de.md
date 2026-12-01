@@ -9,7 +9,7 @@ Gute Lokalisierung ist mehr als das Übersetzen von Wörtern. Es geht darum, das
 * **Übersetze den Sinn, nicht Wort für Wort.** Nimm dir einen Moment, um zu verstehen, was eine Schaltfläche oder Option tut, bevor du sie übersetzt. Drücke diesen Sinn dann klar und natürlich in der Zielsprache aus.
 * **Nutze KI als Werkzeug, nicht als Ersatz für menschliche Prüfung.** KI kann beim Übersetzen helfen, aber Ton, Nuancen und Kontext können ihr entgehen. Rein maschinelle Übersetzungen, die kein Mensch geprüft hat, nehmen wir nicht an.
 * **Frag nach, wenn etwas unklar ist.** Untertitel-Tools haben Fachbegriffe. Wenn du dir nicht sicher bist, was eine Funktion oder Option bedeutet, frag in der Community oder in GitHub Discussions. Gemeinsam finden wir die passende Formulierung.
-* **Halte Sprachcodes einheitlich.** Wir folgen den Standards [ISO 639](https://en.wikipedia.org/wiki/ISO_639) und [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Verwende nach Möglichkeit einen zweibuchstabigen Code, etwa `en` für Englisch. Für regionale Varianten nimm ein BCP-47-Tag, etwa `pt-BR` für brasilianisches Portugiesisch.
+* **Halte Sprachcodes einheitlich.** Wir folgen den Standards [ISO 639](https://de.wikipedia.org/wiki/ISO_639) und [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag). Verwende nach Möglichkeit einen zweibuchstabigen Code, etwa `en` für Englisch. Für regionale Varianten nimm ein BCP-47-Tag, etwa `pt-BR` für brasilianisches Portugiesisch.
 * **Kenne die Lizenz.** Alle Beiträge stehen unter der MIT-Lizenz. Lies unseren [Verhaltenskodex](../code-of-conduct/de.md), bevor du beiträgst.
 
 ---
