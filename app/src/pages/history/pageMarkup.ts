@@ -17,7 +17,7 @@ export function renderHistoryPage(): string {
       <div class="page-header">
         <h1 class="page-title">${th("nav.history")}</h1>
         <div class="action-group">
-          <input type="file" id="history-import-input" accept=".zip,.json,application/zip,application/json" hidden />
+          <input type="file" id="history-import-input" accept=".zip,application/zip" hidden />
           ${renderActionPill("history-import-btn", "history.import", UPLOAD_ICON)}
           ${renderActionPill("history-export-btn", "history.export", DOWNLOAD_ICON)}
           ${renderActionPill("history-clear", "history.clearAll", TRASH_ICON, " action-pill--danger", "history-clear-label")}

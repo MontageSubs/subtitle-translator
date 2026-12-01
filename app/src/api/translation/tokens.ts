@@ -21,11 +21,14 @@ export interface SessionClaims {
   nonce: number;
   ttl: number;
   recipe: Recipe;
+  challengeKey: string;
 }
 
 export function readSessionClaims(token: string): SessionClaims | null {
-  const { ts, nonce, ttl, recipe } = readTokenPayload(token) ?? {};
-  return typeof ts === "number" && Number.isFinite(ts) && Number.isInteger(nonce) && typeof ttl === "number" && ttl > 0 && recipe && typeof recipe === "object" ? { ts, nonce: nonce as number, ttl, recipe: recipe as Recipe } : null;
+  const { ts, nonce, ttl, recipe, ck } = readTokenPayload(token) ?? {};
+  const readable =
+    typeof ts === "number" && Number.isFinite(ts) && Number.isInteger(nonce) && typeof ttl === "number" && ttl > 0 && typeof ck === "string" && recipe && typeof recipe === "object";
+  return readable ? { ts, nonce: nonce as number, ttl, recipe: recipe as Recipe, challengeKey: ck } : null;
 }
 
 export function isTokenFresh(token: string): boolean {

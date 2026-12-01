@@ -54,7 +54,7 @@ export async function postText(path: string, body: Record<string, unknown>, dead
     const response = await fetch(`${currentEndpoint()}${path}`, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify({ ...body, ...lastStatusField(), clientVersion: CLIENT_LABEL }),
+      body: JSON.stringify({ clientVersion: CLIENT_LABEL, ...lastStatusField(), ...body }),
       signal: deadline.signal,
     });
     recordNetworkSuccess();

@@ -14,6 +14,7 @@ export interface ImportSummary {
   updated: number;
   unreadable: number;
   skipped: number;
+  modified: boolean;
 }
 
 export async function exportHistoryBackup(): Promise<BackupFile> {
@@ -29,7 +30,7 @@ export async function importHistoryBackup(file: Blob): Promise<ImportSummary> {
   const backup = await openBackup(file);
 
   ensureHistoryId();
-  const summary: ImportSummary = { imported: 0, updated: 0, unreadable: 0, skipped: 0 };
+  const summary: ImportSummary = { imported: 0, updated: 0, unreadable: 0, skipped: 0, modified: backup.integrity === "modified" };
   let total = (await listHeads()).length;
 
   for (const item of backup.items) {

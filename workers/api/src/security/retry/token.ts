@@ -24,7 +24,7 @@ export interface RetryScope {
 }
 
 export interface RetryTokenPayload {
-  correlation_id: string;
+  nonce: string;
   exp: number;
   remaining: number;
   grant: RetryGrant;
@@ -40,7 +40,7 @@ export const issueRetryToken = (ring: SecretRing, scope: RetryScope, { cleared, 
   signToken(
     ring.current,
     RETRY_DOMAIN,
-    { correlation_id: crypto.randomUUID(), exp: Date.now() + ttlMs, remaining: scope.remaining, grant: { cleared, clearanceMultiplier, plainVariant } } satisfies RetryTokenPayload,
+    { nonce: crypto.randomUUID(), exp: Date.now() + ttlMs, remaining: scope.remaining, grant: { cleared, clearanceMultiplier, plainVariant } } satisfies RetryTokenPayload,
     ip,
     scope.bloomFilter
   );

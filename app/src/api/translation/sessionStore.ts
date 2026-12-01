@@ -30,10 +30,10 @@ function exclusively<T>(action: () => T): Promise<T> {
   return "locks" in navigator ? navigator.locks.request(TAKE_LOCK, action) : Promise.resolve(action());
 }
 
-export function sessionFrom({ token, challengeKey }: WorkerSessionPayload): Session {
+export function sessionFrom({ token }: WorkerSessionPayload): Session {
   const claims = readSessionClaims(token);
   if (!claims) throw new WorkerRequestError("worker issued an unreadable session", { code: "session_unreadable" });
-  return { token, challengeKey, ...claims, issuedAt: Date.now() };
+  return { token, ...claims, issuedAt: Date.now() };
 }
 
 export function storeSession(issued: Session): void {

@@ -2,7 +2,7 @@ import { WorkerRequestError, abortError } from "./errors";
 import { recordResponseFailure, postText, runInteraction } from "./transport";
 import type { TranslatedCue } from "../../lib/subtitle/types";
 import { formatEngineEvents } from "./engineEvents";
-import type { LogHandler, ProgressHandler, StreamEvent, TranslationResult, TranslationDelta, WorkerSessionPayload } from "./types";
+import type { LogHandler, ProgressHandler, StreamEvent, TranslationResult, TranslationDelta, WireCue, WorkerSessionPayload } from "./types";
 
 export interface StreamHandlers {
   onLog?: LogHandler;
@@ -11,7 +11,7 @@ export interface StreamHandlers {
 }
 
 function carriesSession(event: Partial<WorkerSessionPayload>): event is WorkerSessionPayload {
-  return Boolean(event.token && event.challengeKey);
+  return Boolean(event.token);
 }
 
 class StreamCollector {
@@ -21,7 +21,7 @@ class StreamCollector {
   workerVersion: string | undefined;
   result: TranslationResult | null = null;
 
-  constructor(wireCues: Pick<TranslatedCue, "id" | "start_ms" | "end_ms" | "text">[]) {
+  constructor(wireCues: WireCue[]) {
     wireCues.forEach(({ id, start_ms, end_ms, text }) => this.cues.set(id, { id, start_ms, end_ms, text, translation: null }));
   }
 
@@ -131,7 +131,7 @@ function interruption(error: unknown, collector: StreamCollector, timedOut: bool
 export function postStream(
   path: string,
   body: Record<string, unknown>,
-  wireCues: Pick<TranslatedCue, "id" | "start_ms" | "end_ms" | "text">[],
+  wireCues: WireCue[],
   handlers: StreamHandlers,
   signal?: AbortSignal
 ): Promise<TranslationResult> {

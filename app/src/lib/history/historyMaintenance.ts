@@ -1,7 +1,7 @@
 import { HEAD_STORE, LEGACY_BODY_STORE, runRequest, transactionDone } from "./historyDatabase";
 import { isLegacyJob, withCompactLayouts } from "./historyMigration";
-import { commitJob, isSameRevision, jobOfSnapshot, parseSubtitleRecord, readSnapshot, sealSubtitles, CommitGuard, SubtitleRecord } from "./historyRecords";
-import { readJob } from "./historySchema";
+import { commitJob, isHead, isSameRevision, jobOfSnapshot, parseSubtitleRecord, readSnapshot, sealSubtitles, CommitGuard, SubtitleRecord } from "./historyRecords";
+import { HISTORY_SCHEMA, readJob } from "./historySchema";
 import { isSameJson } from "../../utils/jsonEquality";
 import type { HistoryJob } from "./historyTypes";
 
@@ -54,16 +54,35 @@ export async function migrateLegacyBody(db: IDBDatabase, id: string): Promise<vo
   await commitVerified(db, withCompactLayouts(current), (stored, hasLegacyBody) => hasLegacyBody && unchanged(stored));
 }
 
+async function upgradeRecords(db: IDBDatabase, id: string): Promise<void> {
+  const snapshot = await readSnapshot(db, id);
+  const { head } = snapshot;
+  if (!head?.settings || head.schema === HISTORY_SCHEMA) return;
+  const current = await jobOfSnapshot(snapshot);
+  if (!current) return;
+  const unchanged = isSameRevision(head);
+  await commitVerified(db, current, (stored) => unchanged(stored));
+}
+
 const untilIdle = (): Promise<void> =>
   new Promise((resolve) => {
     if (typeof requestIdleCallback === "function") requestIdleCallback(() => resolve(), { timeout: IDLE_DEADLINE_MS });
     else setTimeout(resolve, IDLE_FALLBACK_MS);
   });
 
-export async function migrateLegacyBodies(db: IDBDatabase, serialize: Serializer): Promise<void> {
-  const ids = await runRequest(db.transaction(LEGACY_BODY_STORE).objectStore(LEGACY_BODY_STORE).getAllKeys());
-  for (const id of ids) {
+export async function upgradeStoredJobs(db: IDBDatabase, serialize: Serializer): Promise<void> {
+  const transaction = db.transaction([LEGACY_BODY_STORE, HEAD_STORE]);
+  const [legacyIds, heads] = await Promise.all([
+    runRequest(transaction.objectStore(LEGACY_BODY_STORE).getAllKeys()),
+    runRequest(transaction.objectStore(HEAD_STORE).getAll() as IDBRequest<unknown[]>),
+  ]);
+  const outdatedIds = heads.filter(isHead).filter((head) => head.settings && head.schema !== HISTORY_SCHEMA).map((head) => head.id);
+  for (const id of legacyIds) {
     await untilIdle();
     await serialize(() => migrateLegacyBody(db, String(id))).catch(reportDeferred);
+  }
+  for (const id of outdatedIds) {
+    await untilIdle();
+    await serialize(() => upgradeRecords(db, id)).catch(reportDeferred);
   }
 }

@@ -13,7 +13,6 @@ import { trace, type LogMessage } from "../../logging/trace";
 import type { ParsedRequest } from "./request";
 
 export interface Authorization extends RetryGrant {
-  correlationId: string;
   retry: RetryScope | null;
 }
 
@@ -56,7 +55,6 @@ async function authorizeRetryToken({ rc, ring, admission, request, scopedCues }:
       const ttlSeconds = Math.max(1, Math.ceil((payload.exp - Date.now()) / 1000) + RETRY_TOKEN_GRACE_SECONDS);
       if (await markRetryTokenConsumed(signature, ttlSeconds)) {
         return proceed({
-          correlationId: payload.correlation_id,
           ...payload.grant,
           clearanceMultiplier: Math.min(payload.grant.clearanceMultiplier, gate.clearanceMultiplier),
           retry: { bloomFilter, remaining: payload.remaining },
@@ -98,13 +96,13 @@ export async function authorizeSessionToken({ rc, ring, admission, credentials: 
 
   const plainVariant = body.proof?.variant === "plain";
   if (cleared) {
-    return proceed({ correlationId: crypto.randomUUID(), cleared: true, clearanceMultiplier: gate.clearanceMultiplier, plainVariant, retry: null });
+    return proceed({ cleared: true, clearanceMultiplier: gate.clearanceMultiplier, plainVariant, retry: null });
   }
   if (!(await verifyProofVector(payload.nonce, payload.recipe, body.proof))) {
     return demandVerification(() => `Client check failed (variant: ${body.proof?.variant || "none"})`, "client_check_failed");
   }
   if (plainVariant) return demandVerification("Clone fallback variant detected", "clone_fallback_variant");
-  return proceed({ correlationId: crypto.randomUUID(), cleared: false, clearanceMultiplier: 1, plainVariant, retry: null });
+  return proceed({ cleared: false, clearanceMultiplier: 1, plainVariant, retry: null });
 }
 
 export function authorize(input: AuthInput): Promise<Outcome<Authorization>> {

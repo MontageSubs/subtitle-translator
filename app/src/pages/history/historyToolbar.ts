@@ -30,7 +30,8 @@ export function mountHistoryToolbar(query: ScopedQuery, onChanged: () => Promise
     const file = importInput.files?.[0];
     if (!file) return;
     try {
-      const { imported, updated, unreadable, skipped } = await importHistoryBackup(file);
+      const { imported, updated, unreadable, skipped, modified } = await importHistoryBackup(file);
+      if (modified) showToast({ key: "history-import-modified", message: t("error.modifiedHistoryBackup"), priority: TOAST_PRIORITY.warning, durationMs: IMPORT_TOAST_MS });
       if (skipped) showToast({ key: "history-import-skipped", message: t("error.historyLimitSkipped", { count: skipped }), priority: TOAST_PRIORITY.warning, durationMs: IMPORT_TOAST_MS });
       if (unreadable) {
         showToast({ key: "history-import-newer", message: t("error.newerHistoryRecords"), priority: TOAST_PRIORITY.warning, durationMs: IMPORT_TOAST_MS });

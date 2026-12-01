@@ -1,7 +1,7 @@
 import { STORAGE_KEYS } from "../../config/storage";
 import { persistentStorage } from "../../utils/safeStorage";
 import { createId } from "../../utils/id";
-import { migrateLegacyBodies } from "./historyMaintenance";
+import { upgradeStoredJobs } from "./historyMaintenance";
 import { clearJobs, database, deleteJob, getHead, getJob, listHeads, putJob, updateJob } from "./historyStore";
 import type { HistoryJob, HistorySummary } from "./historyTypes";
 
@@ -60,7 +60,7 @@ let maintenance: Promise<void> | null = null;
 
 function startHistoryMaintenance(): void {
   maintenance ??= database()
-    .then((db) => migrateLegacyBodies(db, serializeWrite))
+    .then((db) => upgradeStoredJobs(db, serializeWrite))
     .catch(() => {
       maintenance = null;
     });

@@ -13,6 +13,7 @@ import { describeHandshake } from "../logging/handshakeFields";
 import { logRequest } from "../logging/requestLog";
 import { trace } from "../logging/trace";
 import { capabilitiesFor } from "../translation/capabilities";
+import { legacyChallengeKey } from "../compat/legacyChallengeKey";
 
 const SESSION_BODY_MAX_BYTES = 4096;
 
@@ -42,8 +43,8 @@ export async function handleSession(rc: RequestContext): Promise<Response> {
     return verificationRequired(rc, "clearance_required", ipHash);
   }
 
-  const { token, challengeKey } = await issueSession(ring, settingsFor(env).standbyTtlMs, ip);
+  const token = await issueSession(ring, settingsFor(env).standbyTtlMs, ip);
 
   logRequest(rc, "ok", describeHandshake(request, claim.hello), ipHash);
-  return jsonResponse(rc, { token, challengeKey, worker_version: rc.workerVersion, capabilities: capabilitiesFor(env) }, 200);
+  return jsonResponse(rc, { token, ...legacyChallengeKey(rc, token), worker_version: rc.workerVersion, capabilities: capabilitiesFor(env) }, 200);
 }

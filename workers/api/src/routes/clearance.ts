@@ -8,6 +8,7 @@ import { resolveSecretRing } from "../security/secretRing";
 import { issueSession } from "../security/session";
 import { issueClearance } from "../security/clearance";
 import { verifyTurnstileToken } from "../security/turnstile";
+import { legacyChallengeKey } from "../compat/legacyChallengeKey";
 import { logRequest } from "../logging/requestLog";
 import { trace } from "../logging/trace";
 
@@ -31,10 +32,10 @@ export async function handleClearance(rc: RequestContext): Promise<Response> {
   ledger.applyInBackground(() => ledger.recordCaptchaSolved());
 
   const ring = await resolveSecretRing(env);
-  const [clearance, session] = await Promise.all([
+  const [clearance, token] = await Promise.all([
     issueClearance(ring, ip, settingsFor(env).clearanceTtlMs),
     issueSession(ring, settingsFor(env).standbyTtlMs, ip),
   ]);
   logRequest(rc, "ok", "", ipHash);
-  return jsonResponse(rc, { clearance, ...session }, 200);
+  return jsonResponse(rc, { clearance, token, ...legacyChallengeKey(rc, token) }, 200);
 }

@@ -5,9 +5,10 @@ import { WorkerRequestError } from "./errors";
 import { withRetry } from "./retry";
 import { openSession, takeSession } from "./session";
 import { adoptSession, discardSession } from "./sessionStore";
+import { assembleTranslationBody } from "./requestBody";
 import { postStream } from "./stream";
 import { currentClearance, isTokenFresh } from "./tokens";
-import type { JobCallbacks, TranslationRequest, TranslationResult } from "./types";
+import type { JobCallbacks, TranslationRequest, TranslationResult, WireCue } from "./types";
 import { noteTranslationSuccess } from "./workerCooldown";
 
 export function isTokenRejection(error: unknown): boolean {
@@ -31,8 +32,8 @@ export async function buildSessionCredentials(signal?: AbortSignal): Promise<Rec
   return { token: active.token, answer, proof, ...(clearance ? { clearance } : {}) };
 }
 
-async function buildSessionBody(job: TranslationRequest, wireCues: Pick<TranslationRequest["cues"][number], "id" | "start_ms" | "end_ms" | "text">[], signal?: AbortSignal): Promise<Record<string, unknown>> {
-  return { ...(await buildSessionCredentials(signal)), ...job, retryToken: undefined, cues: wireCues };
+async function buildSessionBody(job: TranslationRequest, wireCues: WireCue[], signal?: AbortSignal): Promise<Record<string, unknown>> {
+  return assembleTranslationBody(await buildSessionCredentials(signal), { ...job, retryToken: undefined }, wireCues);
 }
 
 async function attemptTranslation(job: TranslationRequest, { onLog, onProgress, signal }: JobCallbacks): Promise<TranslationResult> {
@@ -42,7 +43,7 @@ async function attemptTranslation(job: TranslationRequest, { onLog, onProgress, 
   const useRetryToken = Boolean(job.retryToken && isTokenFresh(job.retryToken));
 
   try {
-    return await send(useRetryToken ? { ...job, cues: wireCues } : await buildSessionBody(job, wireCues, signal));
+    return await send(useRetryToken ? assembleTranslationBody({}, job, wireCues) : await buildSessionBody(job, wireCues, signal));
   } catch (error) {
     if (!isTokenRejection(error)) throw error;
     discardSession();

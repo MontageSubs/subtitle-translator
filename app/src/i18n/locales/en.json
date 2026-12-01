@@ -117,6 +117,7 @@
   "error.invalidHistoryBackup": "This isn’t a valid history backup, or it has no usable records.",
   "error.invalidRequest": "Something went wrong with this request. Please try again.",
   "error.invalidSubtitleFormat": "“{name}” isn’t a valid SRT, VTT or ASS file.",
+  "error.modifiedHistoryBackup": "This backup doesn’t match its signature. It may have been modified or be missing records. Everything readable was imported.",
   "error.networkError": "Can’t reach the service. Check your connection and try again.",
   "error.newerHistoryRecords": "Some records come from a newer version and were skipped. Update the app, then import again.",
   "error.noDialogueLines": "“{name}” has no subtitle lines to translate.",

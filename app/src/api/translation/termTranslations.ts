@@ -37,7 +37,8 @@ const isTermTranslation = (value: unknown): value is TermTranslation => {
 };
 
 async function sendTermTranslations(request: TermTranslationsRequest, signal?: AbortSignal): Promise<TermTranslationsPayload> {
-  return postJson("/term-translations", { ...(await buildSessionCredentials(signal)), ...request }, signal);
+  const { source, target, provider, depth, lexicon, terms } = request;
+  return postJson("/term-translations", { ...(await buildSessionCredentials(signal)), source, target, provider, depth, lexicon, terms }, signal);
 }
 
 async function attemptTermTranslations(request: TermTranslationsRequest, signal?: AbortSignal): Promise<TermTranslationsResponse> {

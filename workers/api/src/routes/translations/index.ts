@@ -84,7 +84,7 @@ export async function handleTranslations(rc: RequestContext): Promise<Response> 
   const nextRetryScope = auth.retry ? advanceRetryScope(auth.retry) : request.wantsRetryScope ? startRetryScope(buildCueBloomFilter(request.cues)) : null;
   const retryToken = nextRetryScope ? await issueRetryToken(ring, nextRetryScope, auth, ip, settingsFor(env).retryTokenTtlMs) : undefined;
 
-  const session = await issueSession(ring, settingsFor(env).activeTtlMs, ip);
+  const sessionToken = await issueSession(ring, settingsFor(env).activeTtlMs, ip);
 
   return streamNdjson(rc, (emit) =>
     streamTranslation(
@@ -101,7 +101,7 @@ export async function handleTranslations(rc: RequestContext): Promise<Response> 
         contextNeedsTranslation: !isRetryContinuation && Boolean(body.contextNeedsTranslation),
         retryToken,
         counted: isCountedJob(request),
-        firstFrame: session,
+        sessionToken,
       },
       emit
     )

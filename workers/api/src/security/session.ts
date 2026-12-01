@@ -18,11 +18,6 @@ export interface SessionPayload {
   recipe: Recipe;
 }
 
-export interface IssuedSession {
-  token: string;
-  challengeKey: string;
-}
-
 export interface VerifiedSession {
   payload: SessionPayload;
   signature: string;
@@ -30,12 +25,12 @@ export interface VerifiedSession {
 
 const nonceKey = (signature: string): string => `https://nonce.internal/${signature}`;
 
-export async function issueSession(ring: SecretRing, ttl: number, ip: string): Promise<IssuedSession> {
+export async function issueSession(ring: SecretRing, ttl: number, ip: string): Promise<string> {
   const challengeKey = base64url(bytesToBinary(crypto.getRandomValues(new Uint8Array(CHALLENGE_KEY_BYTES))));
   const payload: SessionPayload = { ts: Date.now(), ttl, nonce: crypto.getRandomValues(new Uint32Array(1))[0]!, cv: CHALLENGE_VERSION, ck: challengeKey, recipe: generateRecipe() };
   const token = await signToken(ring.current, SESSION_DOMAIN, payload, ip);
   await caches.default.put(nonceKey(signatureOf(token)), cacheEntry("1", Math.ceil(ttl / 1000)));
-  return { token, challengeKey };
+  return token;
 }
 
 export async function verifySession(ring: SecretRing, token: string | undefined, ip: string): Promise<VerifiedSession | null> {

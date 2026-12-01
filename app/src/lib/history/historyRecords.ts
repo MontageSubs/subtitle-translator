@@ -73,7 +73,7 @@ export async function commitJob(db: IDBDatabase, job: HistoryJob, records: Subti
   const [current, legacyCount] = await Promise.all([runRequest(heads.get(job.id) as IDBRequest<unknown>), runRequest(legacyBodies.count(job.id))]);
   const accepted = accepts(current, legacyCount > 0);
   if (accepted) {
-    heads.put({ ...headOfJob(job), revision: createId() });
+    heads.put({ ...headOfJob(job), revision: createId(), schema: HISTORY_SCHEMA });
     for (const record of records) subtitles.put(record);
     subtitles.delete(subtitleRange(job.id, job.subtitles.length));
     legacyBodies.delete(job.id);

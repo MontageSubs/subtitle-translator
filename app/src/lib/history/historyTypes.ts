@@ -78,4 +78,5 @@ export interface HistorySummary extends HistoryJobHead {
 export interface StoredHead extends HistorySummary {
   settings?: HistoryJobSettings;
   revision?: string;
+  schema?: number;
 }

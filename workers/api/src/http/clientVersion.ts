@@ -34,6 +34,14 @@ function isBelowMinimum(match: RegExpExecArray): boolean {
   return prerelease.localeCompare(MINIMUM_PRERELEASE, "en", { numeric: true }) < 0;
 }
 
+export const compareParts = (left: readonly number[], right: readonly number[]): number => {
+  for (let index = 0; index < left.length; index++) {
+    const difference = left[index]! - right[index]!;
+    if (difference) return difference;
+  }
+  return 0;
+};
+
 export function numericPartsOf(label: string): number[] | null {
   const match = matchLabel(label);
   return match ? Array.from({ length: PART_COUNT }, (_, index) => partOf(match, index)) : null;

@@ -2,7 +2,9 @@ import { isLegacyJob, upgradeLegacyJob, withCompactLayouts } from "./historyMigr
 import { packSubtitle, unpackSubtitle, PackedSubtitle } from "./subtitleCodec";
 import type { HistoryJob, HistoryJobBody, HistoryJobHead, HistoryJobSettings, StoredHead } from "./historyTypes";
 
-export const HISTORY_SCHEMA = 3;
+export const HISTORY_SCHEMA = 4;
+export const SIGNED_SCHEMA = 4;
+export const HISTORY_FORMAT = "Montage Subtitle Translator History";
 
 const PACKED_SCHEMA = 3;
 
@@ -28,13 +30,13 @@ export function readJob(raw: any): HistoryJob | undefined {
   const expanded = version >= PACKED_SCHEMA ? unpackJob(raw) : raw;
   if (!hasJobShape(expanded)) return undefined;
   if (isLegacyJob(expanded)) return withCompactLayouts(upgradeLegacyJob(expanded));
-  const { schema, ...job } = expanded;
+  const { schema, format, ...job } = expanded;
   return version < PACKED_SCHEMA ? withCompactLayouts(job) : job;
 }
 
-type PortableJob = Omit<HistoryJob, "subtitles"> & { schema: number; subtitles: PackedSubtitle[] };
+type PortableJob = Omit<HistoryJob, "subtitles"> & { format: string; schema: number; subtitles: PackedSubtitle[] };
 
-export const toPortableJob = (job: HistoryJob): PortableJob => ({ ...job, schema: HISTORY_SCHEMA, subtitles: job.subtitles.map(packSubtitle) });
+export const toPortableJob = (job: HistoryJob): PortableJob => ({ format: HISTORY_FORMAT, schema: HISTORY_SCHEMA, ...job, subtitles: job.subtitles.map(packSubtitle) });
 
 const HEAD_FIELDS = ["id", "historyId", "engine", "provider", "title", "sourceLang", "targetLang", "glossary", "contextText", "caseSensitiveTerms", "incomplete", "createdAt", "updatedAt"] as const;
 
@@ -61,13 +63,13 @@ export function headOfJob({ subtitles, ...fields }: HistoryJob): StoredHead {
 }
 
 export function joinJob(head: StoredHead, body: HistoryJobBody): HistoryJob {
-  const { cueCount, files, settings, revision, ...headFields } = head;
+  const { cueCount, files, settings, revision, schema, ...headFields } = head;
   return { ...headFields, ...settings, ...body };
 }
 
 export function amendStoredHead(stored: StoredHead, changes: Partial<JobFields>): StoredHead {
   if (!stored.settings) return { ...stored, ...changes };
-  const { cueCount, files, settings, revision, ...headFields } = stored;
+  const { cueCount, files, settings, revision, schema, ...headFields } = stored;
   const amended = splitFields({ ...headFields, ...settings, ...changes });
-  return { ...amended.head, settings: amended.settings, cueCount, files, revision };
+  return { ...amended.head, settings: amended.settings, cueCount, files, revision, schema };
 }

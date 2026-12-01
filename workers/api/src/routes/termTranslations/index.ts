@@ -5,6 +5,7 @@ import type { RequestContext } from "../../http/context";
 import { invalidRequest, jsonResponse, reject } from "../../http/responses";
 import { countJobError } from "../../counters/jobCounters";
 import { describeError } from "../../logging/fault";
+import { legacyChallengeKey } from "../../compat/legacyChallengeKey";
 import { logRequest } from "../../logging/requestLog";
 import { trace } from "../../logging/trace";
 import { admitRequest } from "../../security/admission";
@@ -67,7 +68,7 @@ export async function handleTermTranslations(rc: RequestContext): Promise<Respon
   const metered = await meterWorkload(rc, admission.value, { chars, cleared: auth.cleared, clearanceMultiplier: auth.clearanceMultiplier, plainVariant: auth.plainVariant, enforceQuota: true });
   if (!metered.ok) return metered.response;
 
-  const session = await issueSession(ring, settingsFor(env).activeTtlMs, ip);
+  const token = await issueSession(ring, settingsFor(env).activeTtlMs, ip);
 
   const limits = limitsFor(env, providerName);
   try {
@@ -86,7 +87,7 @@ export async function handleTermTranslations(rc: RequestContext): Promise<Respon
       startedAt: rc.startedAt,
     });
     logRequest(rc, "ok", `terms=${terms.length} translated=${outcome.results.length} failed=${outcome.failed.length} chars=${chars} provider=${providerName} lang=${sourceLang}>${targetLang} verified=${auth.cleared} depth=${request.depth ?? "-"} lexicon=${request.lexicon === null ? "-" : request.lexicon ? "yes" : "no"}`, ipHash, outcome.failed.length > 0 ? "warn" : "log");
-    return jsonResponse(rc, { ...session, worker_version: rc.workerVersion, provider: providerName, results: outcome.results, failed: outcome.failed }, 200);
+    return jsonResponse(rc, { token, ...legacyChallengeKey(rc, token), worker_version: rc.workerVersion, provider: providerName, results: outcome.results, failed: outcome.failed }, 200);
   } catch (error) {
     const code = classifyPipelineError(error, providerName);
     countJobError(ctx, env, code);

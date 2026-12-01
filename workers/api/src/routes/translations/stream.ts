@@ -3,6 +3,7 @@ import { settingsFor } from "../../config/settings";
 import { ClientDisconnectedError, type Emit } from "../../http/ndjson";
 import type { RequestContext } from "../../http/context";
 import { countCompletedJob, countJobError } from "../../counters/jobCounters";
+import { legacyChallengeKey } from "../../compat/legacyChallengeKey";
 import { createEngineTrace } from "../../logging/engineTrace";
 import { describeError } from "../../logging/fault";
 import { joinFields, type LogField } from "../../logging/fields";
@@ -13,7 +14,6 @@ import { paRegionFor } from "../../upstream/paRegion";
 import { limitsFor } from "../../translation/capabilities";
 import { runTranslation } from "../../translation/job";
 import type { JobProgress, MergeSummary } from "../../translation/types";
-import type { IssuedSession } from "../../security/session";
 import type { Authorization } from "./authorization";
 import { classifyPipelineError, isProviderErrorCode } from "./errorCodes";
 import { attemptFields, type ParsedRequest } from "./request";
@@ -32,7 +32,7 @@ export interface StreamPlan {
   contextNeedsTranslation: boolean;
   retryToken?: string;
   counted: boolean;
-  firstFrame: IssuedSession;
+  sessionToken: string;
 }
 
 interface Outcome {
@@ -90,7 +90,7 @@ function logCanceled(plan: StreamPlan, nativeSourceLang: string, progress: JobPr
 }
 
 export async function streamTranslation(plan: StreamPlan, emit: Emit): Promise<void> {
-  const { rc, request, authorization, firstFrame } = plan;
+  const { rc, request, sessionToken } = plan;
   const { env, ctx } = rc;
 
   const abortController = new AbortController();
@@ -112,10 +112,9 @@ export async function streamTranslation(plan: StreamPlan, emit: Emit): Promise<v
 
   await safeEmit({
     type: "init",
-    token: firstFrame.token,
-    challengeKey: firstFrame.challengeKey,
+    token: sessionToken,
+    ...legacyChallengeKey(rc, sessionToken),
     retry_token: plan.retryToken,
-    correlation_id: authorization.correlationId,
     worker_version: rc.workerVersion,
   });
 

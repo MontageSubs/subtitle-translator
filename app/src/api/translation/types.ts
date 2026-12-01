@@ -77,8 +77,9 @@ export interface WorkerCapabilities {
 
 export interface WorkerSessionPayload {
   token: string;
-  challengeKey: string;
 }
+
+export type WireCue = Pick<Cue, "id" | "start_ms" | "end_ms" | "text">;
 
 interface InitEvent extends Partial<WorkerSessionPayload> {
   type: "init";

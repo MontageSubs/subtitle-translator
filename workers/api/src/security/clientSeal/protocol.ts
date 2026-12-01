@@ -1,4 +1,4 @@
-import { numericPartsOf, splitLabel } from "../../http/clientVersion";
+import { compareParts, numericPartsOf, splitLabel } from "../../http/clientVersion";
 import { hmacHex, timingSafeEqual } from "../crypto";
 import type { Hello } from "./hello";
 
@@ -37,14 +37,6 @@ const SCHEMES: Readonly<Record<number, ProtocolScheme>> = {
     deriveSeal: (key, label) => hmacHex(key, splitLabel(label).version),
     claimedPrefix: (label) => splitLabel(label).buildId,
   },
-};
-
-const compareParts = (left: readonly number[], right: readonly number[]): number => {
-  for (let index = 0; index < left.length; index++) {
-    const difference = left[index]! - right[index]!;
-    if (difference) return difference;
-  }
-  return 0;
 };
 
 const starts = Object.entries(PROTOCOL_STARTS)
