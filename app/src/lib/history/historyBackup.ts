@@ -1,5 +1,4 @@
-import { compressToZip } from "../subtitle/archive";
-import { unpackText } from "./historyCodec";
+import { openBackup, packBackup } from "./backupArchive";
 import { ensureHistoryId, getHistoryId, getHistoryJob, serializeWrite } from "./history";
 import { HISTORY_MAX_JOBS } from "./historyQuota";
 import { HISTORY_SCHEMA, readJob, schemaOf } from "./historySchema";
@@ -17,30 +16,9 @@ export interface ImportSummary {
   skipped: number;
 }
 
-function backupStream(ids: string[], historyId: string | null): ReadableStream<Uint8Array> {
-  const encoder = new TextEncoder();
-  let index = 0;
-  return new ReadableStream<Uint8Array>({
-    async pull(controller) {
-      if (index === 0) controller.enqueue(encoder.encode(`{"schema":${HISTORY_SCHEMA},"historyId":${JSON.stringify(historyId)},"exportedAt":${Date.now()},"jobs":[`));
-      if (index >= ids.length) {
-        controller.enqueue(encoder.encode("]}"));
-        controller.close();
-        return;
-      }
-      const job = await getHistoryJob(ids[index]);
-      if (job) controller.enqueue(encoder.encode(`${index ? "," : ""}${JSON.stringify({ ...job, schema: HISTORY_SCHEMA })}`));
-      index++;
-    },
-  });
-}
-
-const BACKUP_ENTRY_NAME = "history.json";
-
 export async function exportHistoryBackup(): Promise<BackupFile> {
-  const stream = backupStream((await listHeads()).map((head) => head.id), getHistoryId());
-  const json = await new Response(stream).blob();
-  return { blob: await compressToZip([{ path: BACKUP_ENTRY_NAME, content: json }]), extension: "zip" };
+  const ids = (await listHeads()).map((head) => head.id);
+  return { blob: await packBackup(ids, getHistoryJob, getHistoryId()), extension: "zip" };
 }
 
 export function backupDeviceTag(): string {
@@ -48,21 +26,20 @@ export function backupDeviceTag(): string {
 }
 
 export async function importHistoryBackup(file: Blob): Promise<ImportSummary> {
-  const parsed = JSON.parse(await unpackText(file));
-  const items: unknown = parsed?.jobs;
-  if (!Array.isArray(items)) throw new Error("Invalid history backup format");
+  const backup = await openBackup(file);
 
   ensureHistoryId();
   const summary: ImportSummary = { imported: 0, updated: 0, unreadable: 0, skipped: 0 };
   let total = (await listHeads()).length;
 
-  for (const raw of items) {
+  for (const item of backup.items) {
+    const raw = await backup.resolve(item).catch(() => undefined);
     const job = readJob(raw);
     if (!job) {
       if (schemaOf(raw) > HISTORY_SCHEMA) summary.unreadable++;
       continue;
     }
-    if (!job.historyId && parsed.historyId) job.historyId = parsed.historyId;
+    if (!job.historyId && backup.historyId) job.historyId = backup.historyId;
     const existing = await getHead(job.id);
     if (existing && (job.updatedAt || 0) < existing.updatedAt) continue;
     if (!existing && total >= HISTORY_MAX_JOBS) {

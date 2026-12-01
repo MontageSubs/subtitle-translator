@@ -199,11 +199,19 @@ export async function compressToZip(entries: { path: string; content: string | B
   return zip.generateAsync({ type: "blob", ...ZIP_COMPRESSION });
 }
 
-export async function readFirstZipEntry(file: Blob): Promise<string> {
-  const zip = await (await loadJsZip()).loadAsync(file);
-  const [entry] = zip.file(/.*/);
-  if (!entry) throw new Error("Empty archive");
+export interface ZipTextReader {
+  readFirst(): Promise<string>;
+  read(path: string): Promise<string>;
+}
+
+async function textOf(entry: JSZip.JSZipObject | null | undefined): Promise<string> {
+  if (!entry) throw new Error("Missing archive entry");
   return entry.async("string");
+}
+
+export async function openZipTextReader(file: Blob): Promise<ZipTextReader> {
+  const zip = await (await loadJsZip()).loadAsync(file);
+  return { readFirst: () => textOf(zip.file(/.*/)[0]), read: (path) => textOf(zip.file(path)) };
 }
 
 function splitExtension(path: string): [stem: string, extension: string] {

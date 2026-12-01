@@ -1,8 +1,8 @@
 import { STORAGE_KEYS } from "../../config/storage";
 import { persistentStorage } from "../../utils/safeStorage";
 import { createId } from "../../utils/id";
-import { touchesBody } from "./historySchema";
-import { clearJobs, deleteJob, getHead, getJob, listHeads, putHead, putJob } from "./historyStore";
+import { migrateLegacyBodies } from "./historyMaintenance";
+import { clearJobs, database, deleteJob, getHead, getJob, listHeads, putJob, updateJob } from "./historyStore";
 import type { HistoryJob, HistorySummary } from "./historyTypes";
 
 export { isHistoryStorageAvailable } from "./historyStore";
@@ -52,23 +52,27 @@ export const hasHistoryJob = async (id: string): Promise<boolean> => (await getH
 export function updateHistoryJob(id: string, partial: Partial<Omit<HistoryJob, "id" | "createdAt">>): Promise<number | undefined> {
   return serializeWrite(async () => {
     const updatedAt = Date.now();
-    if (touchesBody(partial)) {
-      const current = await getJob(id);
-      if (!current) return undefined;
-      await putJob({ ...current, ...partial, updatedAt });
-      return updatedAt;
-    }
-    const head = await getHead(id);
-    if (!head) return undefined;
-    await putHead({ ...head, ...partial, updatedAt });
-    return updatedAt;
+    return (await updateJob(id, { ...partial, updatedAt })) ? updatedAt : undefined;
   });
 }
 
-export const listHistorySummaries = (): Promise<HistorySummary[]> => listHeads();
+let maintenance: Promise<void> | null = null;
+
+function startHistoryMaintenance(): void {
+  maintenance ??= database()
+    .then((db) => migrateLegacyBodies(db, serializeWrite))
+    .catch(() => {
+      maintenance = null;
+    });
+}
+
+export function listHistorySummaries(): Promise<HistorySummary[]> {
+  startHistoryMaintenance();
+  return listHeads();
+}
 
 export async function countHistoryJobs(): Promise<number> {
-  return (await listHeads()).length;
+  return (await listHistorySummaries()).length;
 }
 
 export async function countLocalHistoryJobs(): Promise<number> {

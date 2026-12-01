@@ -53,8 +53,7 @@ export interface HistoryJobHead {
   updatedAt: number;
 }
 
-export interface HistoryJobBody {
-  subtitles: HistorySubtitle[];
+export interface HistoryJobSettings {
   stripSdh?: boolean;
   skipLyrics?: boolean;
   fullWidthPunctuation?: boolean;
@@ -65,9 +64,18 @@ export interface HistoryJobBody {
   elapsedMs?: number;
 }
 
+export interface HistoryJobBody extends HistoryJobSettings {
+  subtitles: HistorySubtitle[];
+}
+
 export type HistoryJob = HistoryJobHead & HistoryJobBody;
 
 export interface HistorySummary extends HistoryJobHead {
   cueCount: number;
   files: { id: string; name: string; incomplete?: boolean; sourceLang?: string }[];
+}
+
+export interface StoredHead extends HistorySummary {
+  settings?: HistoryJobSettings;
+  revision?: string;
 }

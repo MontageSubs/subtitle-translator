@@ -7,15 +7,12 @@ import { hasUnsavedChanges, resetUnsavedChanges } from "../../lib/unsavedChanges
 import { applyPageMeta } from "../../config/head";
 import { buildPath, navigate } from "../../router/router";
 import { HOME_PAGE_ID } from "../../render/paths";
-import { mapWithConcurrency } from "../../utils/concurrency";
-import { offlineSearchMatch } from "../../utils/offlineSearch";
+import { createHistorySearch } from "../../lib/history/historySearch";
 import { downloadJob, downloadSubtitle } from "./exports";
 import { HistoryToolbarHandle, mountHistoryToolbar } from "./historyToolbar";
 import { renderJobRow } from "./jobRow";
 import { renderHistoryPage } from "./pageMarkup";
 import { openSubtitlePreview } from "./previewBridge";
-
-const SEARCH_LOAD_CONCURRENCY = 4;
 
 async function restoreJob(id: string): Promise<void> {
   if (hasUnsavedChanges() && !window.confirm(t("preview.unsavedWarning"))) return;
@@ -41,23 +38,9 @@ export function mount(container: HTMLElement, signal: AbortSignal): void {
   let countdownTicker: number | undefined;
   let renamingId: string | null = null;
   let visibleJobs: HistorySummary[] = [];
-  const searchIndex = new Map<string, { updatedAt: number; text: Promise<string> }>();
+  const search = createHistorySearch();
 
   const findJob = (id: string | undefined) => visibleJobs.find((job) => job.id === id);
-
-  function searchableContent(summary: HistorySummary): Promise<string> {
-    const cached = searchIndex.get(summary.id);
-    if (cached?.updatedAt === summary.updatedAt) return cached.text;
-    const text = getHistoryJob(summary.id).then((job) => job?.subtitles.flatMap((subtitle) => subtitle.cues.flatMap((cue) => [cue.sourceText, cue.translatedText])).join("\n") ?? "");
-    searchIndex.set(summary.id, { updatedAt: summary.updatedAt, text });
-    return text;
-  }
-
-  async function filterJobs(jobs: HistorySummary[], keyword: string): Promise<HistorySummary[]> {
-    const matches = await mapWithConcurrency(jobs, SEARCH_LOAD_CONCURRENCY, async (job) =>
-      offlineSearchMatch(keyword, job.title) || offlineSearchMatch(keyword, await searchableContent(job)));
-    return jobs.filter((_, index) => matches[index]);
-  }
 
   const isDeletePending = (jobId: string): boolean => isDeletionQueued(jobDeletionKey(jobId));
 
@@ -115,7 +98,7 @@ export function mount(container: HTMLElement, signal: AbortSignal): void {
       return;
     }
 
-    const matched = trimmed ? await filterJobs(allJobs, keyword) : allJobs;
+    const matched = trimmed ? await search.filter(allJobs, keyword, () => keyword !== searchInput.value) : allJobs;
     if (keyword !== searchInput.value) return;
     visibleJobs = matched;
     matchCount.textContent = trimmed ? t("history.matchCount", { count: visibleJobs.length }) : "";

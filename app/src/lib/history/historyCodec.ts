@@ -1,15 +1,9 @@
-import { readFirstZipEntry } from "../subtitle/archive";
-
 type BodyEncoding = "gzip" | "json";
 
-export interface EncodedBody {
+export interface EncodedText {
   encoding: BodyEncoding;
   data: ArrayBuffer | string;
 }
-
-const ZIP_MAGIC = [0x50, 0x4b];
-
-const startsWith = (bytes: Uint8Array, magic: number[]): boolean => magic.every((byte, index) => bytes[index] === byte);
 
 const supportsGzip = (): boolean => typeof CompressionStream !== "undefined" && typeof DecompressionStream !== "undefined";
 
@@ -17,17 +11,10 @@ async function transform(bytes: BlobPart, stream: CompressionStream | Decompress
   return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer();
 }
 
-export async function encodeBody(value: unknown): Promise<EncodedBody> {
-  const json = JSON.stringify(value);
-  return supportsGzip() ? { encoding: "gzip", data: await transform(json, new CompressionStream("gzip")) } : { encoding: "json", data: json };
+export async function encodeText(text: string): Promise<EncodedText> {
+  return supportsGzip() ? { encoding: "gzip", data: await transform(text, new CompressionStream("gzip")) } : { encoding: "json", data: text };
 }
 
-export async function decodeBody<T>({ encoding, data }: EncodedBody): Promise<T> {
-  const json = encoding === "gzip" ? new TextDecoder().decode(await transform(data as ArrayBuffer, new DecompressionStream("gzip"))) : (data as string);
-  return JSON.parse(json) as T;
-}
-
-export async function unpackText(file: Blob): Promise<string> {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  return startsWith(bytes, ZIP_MAGIC) ? readFirstZipEntry(file) : new TextDecoder().decode(bytes);
+export async function decodeText({ encoding, data }: EncodedText): Promise<string> {
+  return encoding === "gzip" ? new TextDecoder().decode(await transform(data as ArrayBuffer, new DecompressionStream("gzip"))) : (data as string);
 }
