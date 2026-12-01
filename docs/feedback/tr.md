@@ -62,7 +62,7 @@ Birincisi ağdır. Bağlantı zaman aşımına uğrayabilir ya da sunucularımı
 
 İkincisi reklam engelleyiciler ve DNS filtreleridir. Bu araçların bazıları arka uç sunucumuzun kullandığı alt alan adlarını yanlışlıkla engelleyip hizmetin çalışmasını durdurabilir.
 
-Bağlanamıyorsanız çözüm adımları için [Hizmete Ulaşamıyor musunuz? Sebebi DNS Filteriniz Olabilir](../service-access/tr.md) sayfasına bakın.
+Bağlanamıyorsanız çözüm adımları için [Hizmete Ulaşamıyor musunuz? Sebebi DNS Filtreniz Olabilir](../service-access/tr.md) sayfasına bakın.
 
 ## Arayüz ve İşlevler
 

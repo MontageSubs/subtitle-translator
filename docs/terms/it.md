@@ -14,11 +14,11 @@ Il servizio è mantenuto da membri della community che mettono volontariamente a
 
 Vogliamo che tutti possano trarre beneficio dagli strumenti e dalle conoscenze che abbiamo reso aperti:
 
-**Per i sottotitolatori**: funzioni come glossario, consapevolezza del contesto, riconoscimento delle scene, SDH, grassetto e impostazioni di stile ASS ti aiutano a produrre una bozza di traduzione automatica di alta qualità, con un'elaborazione aggiuntiva affidata a modelli eseguiti sul dispositivo. L'editor integrato, l'anteprima di confronto e il rilevamento automatico degli errori semplificano anche la revisione. Sei invitato a [unirti alla community](../community/it.md) e a condividere la tua esperienza con altri sottotitolatori.
+**Per i sottotitolatori**: funzioni come glossario, consapevolezza del contesto, riconoscimento delle scene, SDH, grassetto e impostazioni di stile ASS ti aiutano a produrre una bozza di traduzione automatica di alta qualità, con un'elaborazione aggiuntiva affidata a modelli eseguiti sul dispositivo. L'editor integrato, l'anteprima di confronto e il rilevamento automatico degli errori semplificano anche la revisione. Puoi [unirti alla community](../community/it.md) e condividere la tua esperienza con altri sottotitolatori.
 
 **Per gli appassionati di film e serie**: ottieni in pochi secondi una traduzione dei sottotitoli con formattazione professionale e tempi precisi. I sottotitoli bilingue rendono lo strumento utile anche per imparare le lingue. Speriamo che accenda l'interesse per i sottotitoli e ti spinga a provare a farne di tuoi.
 
-**Per gli sviluppatori**: esplora il codice sorgente per vedere come vengono gestiti nella pratica i formati dei sottotitoli e le regole tipografiche. Sei invitato a [unirti alla community](../community/it.md), contribuire ai progetti e aiutarci a realizzare nuove idee.
+**Per gli sviluppatori**: esplora il codice sorgente per vedere come vengono gestiti nella pratica i formati dei sottotitoli e le regole tipografiche. Puoi [unirti alla community](../community/it.md), contribuire ai progetti e aiutarci a realizzare nuove idee.
 
 **Per registi e creatori di contenuti**: speriamo di sostenere i creatori indipendenti con risorse di traduzione e sottotitolazione, perché le loro opere superino le barriere linguistiche e raggiungano il pubblico.
 
@@ -28,7 +28,7 @@ Se vuoi aiutare la community MontageSubs a crescere, visita la pagina [Contribui
 
 **Strumento web**: non richiede account né registrazione. Lo strumento web non ha pubblicità e non effettua tracciamento. I dettagli su come proteggiamo la tua privacy sono nell'[Informativa sulla privacy](../privacy/it.md).
 
-**Codice sorgente**: il progetto è rilasciato sotto Licenza MIT. Il codice sorgente, inclusi la logica di elaborazione dei sottotitoli e gli algoritmi di ottimizzazione, è pubblico. Sei libero di usarlo, modificarlo e contribuire.
+**Codice sorgente**: il progetto è rilasciato sotto Licenza MIT. Il codice sorgente, inclusi la logica di elaborazione dei sottotitoli e gli algoritmi di ottimizzazione, è pubblico. Puoi usarlo, modificarlo e contribuire liberamente.
 
 **Backend pubblico**: incoraggiamo gli sviluppatori a costruire sul nostro codice aperto. Tuttavia, il backend che ospitiamo e la quota API sono risorse limitate condivise dalla community. Per garantire un accesso equo e mantenere il servizio, l'accesso pubblico è attualmente disponibile solo tramite l'interfaccia web ufficiale. I client di terze parti non possono connettersi direttamente alla nostra API pubblica, perché un uso incontrollato potrebbe esaurire le risorse condivise e interrompere il servizio per tutti.
 

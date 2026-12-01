@@ -62,7 +62,7 @@ Jeśli znasz sposób robienia napisów albo normy społeczności widzów w swoim
 
 ## Twórzmy razem
 
-Jesteśmy ludźmi, którzy kochają napisy i lubią uczyć się od siebie nawzajem. Niezależnie od tego, czy jesteś doświadczonym tłumaczem, programistą zainteresowanym narzędziami do napisów, czy po prostu kimś, kto lubi starannie zrobione napisy, jesteś tu mile widziany.
+Jesteśmy ludźmi, którzy kochają napisy i lubią uczyć się od siebie nawzajem. Niezależnie od tego, czy tłumaczysz od lat, interesujesz się narzędziami do napisów, czy po prostu lubisz starannie zrobione napisy, znajdzie się tu miejsce dla ciebie.
 
 Wpadnij się przywitać, podziel się pomysłami i pomóż ułatwić tłumaczenie napisów wszystkim. Inne sposoby zaangażowania znajdziesz też na [stronie o wnoszeniu wkładu](../contribute/pl.md).
 

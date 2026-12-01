@@ -8,7 +8,7 @@ Una buona localizzazione non è tradurre parola per parola. Si tratta di rendere
 
 * **Traduci il senso, non le parole.** Prenditi un momento per capire cosa fa davvero un pulsante o un'opzione prima di tradurla. Poi esprimi quell'idea in modo chiaro e naturale nella tua lingua.
 * **L'IA è uno strumento, non sostituisce la revisione umana.** L'IA aiuta a tradurre in fretta, ma sbaglia facilmente tono, sfumature e contesto. Non accettiamo traduzioni solo automatiche che nessuno abbia riletto.
-* **Chiedi quando hai dubbi.** Gli strumenti per sottotitoli hanno parecchia terminologia tecnica. Se non sei sicuro di cosa significhi una funzione o un'opzione, chiedi nella community o su GitHub Discussions e troviamo insieme l'espressione giusta.
+* **Chiedi quando hai dubbi.** Gli strumenti per sottotitoli hanno parecchia terminologia tecnica. Se hai dubbi su cosa significhi una funzione o un'opzione, chiedi nella community o su GitHub Discussions e troviamo insieme l'espressione giusta.
 * **Usa i codici lingua in modo coerente.** Seguiamo gli standard [ISO 639](https://it.wikipedia.org/wiki/ISO_639) e [BCP 47](https://it.wikipedia.org/wiki/Codice_di_lingua_IETF). Se possibile, usa i codici lingua di due lettere, per esempio `en` per l'inglese. Per le varianti regionali usa i tag BCP 47, per esempio `pt-BR` per il portoghese del Brasile.
 * **Conosci la licenza.** Tutti i contributi sono sotto Licenza MIT. Leggi il [Codice di condotta](../code-of-conduct/it.md) prima di contribuire.
 
@@ -62,7 +62,7 @@ Se conosci il modo di fare sottotitoli o le abitudini del pubblico nella tua lin
 
 ## Costruiamo insieme
 
-Siamo persone che amano i sottotitoli e che hanno voglia di imparare le une dalle altre. Che tu sia un traduttore esperto, uno sviluppatore interessato agli strumenti per sottotitoli o solo qualcuno a cui piacciono i sottotitoli fatti con cura, qui sei il benvenuto.
+Siamo persone che amano i sottotitoli e che hanno voglia di imparare le une dalle altre. Che tu traduca da anni, ti interessino gli strumenti per sottotitoli o ti piacciano semplicemente i sottotitoli fatti con cura, qui c'è posto per te.
 
 Passa a salutare, condividi le tue idee e aiutaci a rendere la traduzione dei sottotitoli più semplice per tutti. Puoi anche dare un'occhiata alla [pagina dei contributi](../contribute/it.md) per altri modi di partecipare.
 
