@@ -118,6 +118,7 @@
   "error.invalidHistoryBackup": "Esta copia de seguridad del historial no es válida o no contiene registros utilizables.",
   "error.invalidRequest": "Algo salió mal con esta solicitud. Inténtalo de nuevo.",
   "error.invalidSubtitleFormat": "“{name}” no es un archivo SRT, VTT o ASS válido.",
+  "error.modifiedHistoryBackup": "Esta copia de seguridad no coincide con su firma. Puede que se haya modificado o que le falten registros. Se importó todo lo que se pudo leer.",
   "error.networkError": "No se puede conectar con el servicio. Comprueba tu conexión e inténtalo de nuevo.",
   "error.newerHistoryRecords": "Algunos registros proceden de una versión más reciente y se omitieron. Actualiza la aplicación y vuelve a importar.",
   "error.noDialogueLines": "“{name}” no tiene líneas de subtítulos que traducir.",

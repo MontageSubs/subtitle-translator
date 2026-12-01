@@ -117,6 +117,7 @@
   "error.invalidHistoryBackup": "Hii si nakala rudufu halali ya historia, au haina rekodi zinazoweza kutumika.",
   "error.invalidRequest": "Ombi hili lina hitilafu. Jaribu tena.",
   "error.invalidSubtitleFormat": "«{name}» si faili halali ya SRT, VTT au ASS.",
+  "error.modifiedHistoryBackup": "Nakala rudufu hii hailingani na saini yake. Huenda ilibadilishwa au kuna rekodi zinazokosekana. Kila kilichoweza kusomwa kimeingizwa.",
   "error.networkError": "Huduma haipatikani. Angalia muunganisho wako kisha ujaribu tena.",
   "error.newerHistoryRecords": "Baadhi ya rekodi zimetoka kwenye toleo jipya zaidi na zimerukwa. Sasisha programu kisha uingize tena.",
   "error.noDialogueLines": "«{name}» haina mistari ya kutafsiri.",

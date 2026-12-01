@@ -117,6 +117,7 @@
   "error.invalidHistoryBackup": "Hindi ito wastong backup ng history, o walang magagamit na record.",
   "error.invalidRequest": "May mali sa request na ito. Subukan ulit.",
   "error.invalidSubtitleFormat": "Hindi wastong SRT, VTT o ASS file ang “{name}”.",
+  "error.modifiedHistoryBackup": "Hindi tugma ang backup na ito sa signature nito. Posibleng binago ito o may kulang na record. Na-import ang lahat ng nabasa.",
   "error.networkError": "Hindi maabot ang serbisyo. Tingnan ang koneksyon mo at subukan ulit.",
   "error.newerHistoryRecords": "May mga record na galing sa mas bagong bersyon kaya nilaktawan ang mga ito. I-update ang app, saka mag-import ulit.",
   "error.noDialogueLines": "Walang linya ng subtitle na maisasalin sa “{name}”.",

@@ -117,6 +117,7 @@
   "error.invalidHistoryBackup": "Wannan ba ingantaccen ajiyar tarihi ba ne, ko kuma ba shi da rikodin da za a iya amfani da shi.",
   "error.invalidRequest": "An samu matsala da wannan buƙata. Sake gwadawa.",
   "error.invalidSubtitleFormat": "“{name}” ba ingantaccen fayil ɗin SRT, VTT ko ASS ba ne.",
+  "error.modifiedHistoryBackup": "Wannan ajiyar ba ta dace da sa hannunta ba. Wataƙila an canza ta, ko kuma wasu rikodi sun ɓace. An shigo da duk abin da za a iya karantawa.",
   "error.networkError": "Ba a iya isa ga sabis ɗin. Duba hanyar sadarwarka ka sake gwadawa.",
   "error.newerHistoryRecords": "Wasu rikodi daga sabuwar sigar suke, an kuma tsallake su. Sabunta manhajar, sannan ka sake shigo da su.",
   "error.noDialogueLines": "“{name}” ba shi da layukan rubutun fassara da za a fassara.",

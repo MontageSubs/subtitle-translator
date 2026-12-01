@@ -116,6 +116,7 @@
   "error.invalidHistoryBackup": "올바른 기록 백업이 아니거나, 사용할 수 있는 기록이 없습니다.",
   "error.invalidRequest": "요청을 처리하는 중 문제가 생겼습니다. 다시 시도해 주세요.",
   "error.invalidSubtitleFormat": "“{name}” 파일은 올바른 SRT, VTT, ASS 파일이 아닙니다.",
+  "error.modifiedHistoryBackup": "이 백업이 서명과 일치하지 않습니다. 수정되었거나 기록이 누락되었을 수 있습니다. 읽을 수 있는 내용은 모두 가져왔습니다.",
   "error.networkError": "서비스에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도해 주세요.",
   "error.newerHistoryRecords": "일부 기록은 더 새로운 버전에서 만들어져 건너뛰었습니다. 앱을 업데이트한 뒤 다시 가져와 주세요.",
   "error.noDialogueLines": "“{name}” 파일에는 번역할 자막 줄이 없습니다.",

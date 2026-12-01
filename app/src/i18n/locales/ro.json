@@ -118,6 +118,7 @@
   "error.invalidHistoryBackup": "Aceasta nu e o copie de rezervă validă a istoricului sau nu conține înregistrări utilizabile.",
   "error.invalidRequest": "Ceva n-a mers bine cu această cerere. Încearcă din nou.",
   "error.invalidSubtitleFormat": "„{name}” nu este un fișier SRT, VTT sau ASS valid.",
+  "error.modifiedHistoryBackup": "Această copie de rezervă nu corespunde semnăturii sale. Poate fi modificată sau îi pot lipsi înregistrări. A fost importat tot ce se putea citi.",
   "error.networkError": "Nu mă pot conecta la serviciu. Verifică rețeaua și încearcă din nou.",
   "error.newerHistoryRecords": "Unele înregistrări provin dintr-o versiune mai nouă și au fost omise. Actualizează aplicația, apoi importă din nou.",
   "error.noDialogueLines": "„{name}” nu are replici de tradus.",

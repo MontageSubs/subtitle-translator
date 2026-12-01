@@ -116,6 +116,7 @@
   "error.invalidHistoryBackup": "有効な履歴バックアップではないか、使用できる記録がありません。",
   "error.invalidRequest": "このリクエストで問題が発生しました。もう一度お試しください。",
   "error.invalidSubtitleFormat": "「{name}」は有効なSRT、VTT、ASSファイルではありません。",
+  "error.modifiedHistoryBackup": "このバックアップは署名と一致しません。改変されたか、記録が欠けている可能性があります。読み取れた内容はすべてインポートしました。",
   "error.networkError": "サービスに接続できません。接続を確認して、もう一度お試しください。",
   "error.newerHistoryRecords": "新しいバージョンで作成された記録の一部をスキップしました。アプリを更新してから、もう一度インポートしてください。",
   "error.noDialogueLines": "「{name}」には翻訳する字幕行がありません。",

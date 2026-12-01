@@ -118,6 +118,7 @@
   "error.invalidHistoryBackup": "Esta não é uma cópia de segurança de histórico válida, ou não tem registos utilizáveis.",
   "error.invalidRequest": "Algo deu errado com este pedido. Tente novamente.",
   "error.invalidSubtitleFormat": "“{name}” não é um ficheiro SRT, VTT ou ASS válido.",
+  "error.modifiedHistoryBackup": "Esta cópia de segurança não corresponde à sua assinatura. Pode ter sido modificada ou faltar-lhe registos. Foi importado tudo o que era legível.",
   "error.networkError": "Não foi possível aceder ao serviço. Verifique a sua ligação e tente novamente.",
   "error.newerHistoryRecords": "Alguns registos vêm de uma versão mais recente e foram ignorados. Atualize a aplicação e importe de novo.",
   "error.noDialogueLines": "“{name}” não tem linhas de legenda para traduzir.",

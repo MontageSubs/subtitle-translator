@@ -121,6 +121,7 @@
   "error.invalidHistoryBackup": "هذه ليست نسخة احتياطية صالحة للسجل، أو لا تحتوي على سجلات يمكن استخدامها.",
   "error.invalidRequest": "حدث خطأ في هذا الطلب. حاول مرة أخرى.",
   "error.invalidSubtitleFormat": "«{name}» ليس ملف SRT أو VTT أو ASS صالحًا.",
+  "error.modifiedHistoryBackup": "هذه النسخة الاحتياطية لا تطابق توقيعها. قد تكون عُدّلت أو ينقصها بعض السجلات. تم استيراد كل ما أمكن قراءته.",
   "error.networkError": "تعذّر الوصول إلى الخدمة. تحقق من اتصالك وحاول مرة أخرى.",
   "error.newerHistoryRecords": "بعض السجلات من إصدار أحدث فتم تخطيها. حدّث التطبيق ثم استورد مرة أخرى.",
   "error.noDialogueLines": "لا يحتوي «{name}» على أسطر ترجمة لترجمتها.",

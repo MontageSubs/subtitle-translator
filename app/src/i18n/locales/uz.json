@@ -117,6 +117,7 @@
   "error.invalidHistoryBackup": "Bu yaroqli tarix zaxirasi emas yoki undagi yozuvlardan foydalanib boʻlmaydi.",
   "error.invalidRequest": "Soʻrovda xatolik yuz berdi. Qayta urinib koʻring.",
   "error.invalidSubtitleFormat": "“{name}” yaroqli SRT, VTT yoki ASS fayli emas.",
+  "error.modifiedHistoryBackup": "Bu zaxira oʻz imzosiga mos kelmaydi. U oʻzgartirilgan boʻlishi yoki ayrim yozuvlar yetishmasligi mumkin. Oʻqib boʻladigan hamma narsa import qilindi.",
   "error.networkError": "Xizmatga ulanib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.",
   "error.newerHistoryRecords": "Ayrim yozuvlar yangiroq versiyadan olingan va oʻtkazib yuborildi. Ilovani yangilab, qayta import qiling.",
   "error.noDialogueLines": "“{name}” faylida tarjima qilinadigan subtitr qatorlari yoʻq.",

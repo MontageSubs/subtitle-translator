@@ -117,6 +117,7 @@
   "error.invalidHistoryBackup": "Das ist keine gültige Verlaufssicherung oder sie enthält keine verwendbaren Einträge.",
   "error.invalidRequest": "Mit dieser Anfrage ist etwas schiefgelaufen. Bitte versuche es erneut.",
   "error.invalidSubtitleFormat": "„{name}“ ist keine gültige SRT-, VTT- oder ASS-Datei.",
+  "error.modifiedHistoryBackup": "Diese Sicherung stimmt nicht mit ihrer Signatur überein. Sie wurde möglicherweise verändert, oder es fehlen Einträge. Alles Lesbare wurde importiert.",
   "error.networkError": "Der Dienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
   "error.newerHistoryRecords": "Einige Einträge stammen aus einer neueren Version und wurden übersprungen. Aktualisiere die App und importiere erneut.",
   "error.noDialogueLines": "„{name}“ enthält keine Untertitelzeilen zum Übersetzen.",

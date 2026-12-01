@@ -118,6 +118,7 @@
   "error.invalidHistoryBackup": "גיבוי ההיסטוריה הזה לא תקין, או שאין בו רשומות שאפשר להשתמש בהן.",
   "error.invalidRequest": "משהו השתבש בבקשה. אפשר לנסות שוב.",
   "error.invalidSubtitleFormat": "{name}: זה לא קובץ SRT, VTT או ASS תקין.",
+  "error.modifiedHistoryBackup": "הגיבוי הזה לא תואם לחתימה שלו. ייתכן שהוא שונה או שחסרות בו רשומות. כל מה שאפשר היה לקרוא יובא.",
   "error.networkError": "לא הצלחנו להתחבר לשירות. כדאי לבדוק את החיבור ולנסות שוב.",
   "error.newerHistoryRecords": "חלק מהרשומות הגיעו מגרסה חדשה יותר ולכן דולגו. כדאי לעדכן את האפליקציה ולייבא שוב.",
   "error.noDialogueLines": "{name}: אין בו שורות כתוביות לתרגום.",

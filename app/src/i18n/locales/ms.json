@@ -116,6 +116,7 @@
   "error.invalidHistoryBackup": "Ini bukan sandaran sejarah yang sah, atau tiada rekod yang boleh digunakan.",
   "error.invalidRequest": "Berlaku masalah dengan permintaan ini. Sila cuba lagi.",
   "error.invalidSubtitleFormat": "“{name}” bukan fail SRT, VTT atau ASS yang sah.",
+  "error.modifiedHistoryBackup": "Sandaran ini tidak sepadan dengan tandatangannya. Ia mungkin telah diubah atau ada rekod yang tiada. Semua yang boleh dibaca telah diimport.",
   "error.networkError": "Tidak dapat menghubungi perkhidmatan. Semak sambungan anda dan cuba lagi.",
   "error.newerHistoryRecords": "Sesetengah rekod datang daripada versi yang lebih baharu dan dilangkau. Kemas kini apl, kemudian import semula.",
   "error.noDialogueLines": "“{name}” tiada baris sari kata untuk diterjemah.",

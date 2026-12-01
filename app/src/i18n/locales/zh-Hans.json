@@ -116,6 +116,7 @@
   "error.invalidHistoryBackup": "这不是有效的历史记录备份，或其中没有可用的记录。",
   "error.invalidRequest": "这次请求出了点问题，请重试。",
   "error.invalidSubtitleFormat": "“{name}”不是有效的 SRT、VTT 或 ASS 文件。",
+  "error.modifiedHistoryBackup": "这份备份与其签名不匹配，可能被修改过或缺少记录。所有可读取的内容都已导入。",
   "error.networkError": "连不上服务，请检查网络后重试。",
   "error.newerHistoryRecords": "部分记录来自更新的版本，已跳过。请更新应用后重新导入。",
   "error.noDialogueLines": "“{name}”中没有可翻译的字幕。",

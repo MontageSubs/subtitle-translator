@@ -119,6 +119,7 @@
   "error.invalidHistoryBackup": "To nie jest prawidłowa kopia zapasowa historii albo nie ma w niej użytecznych rekordów.",
   "error.invalidRequest": "Coś poszło nie tak z tym żądaniem. Spróbuj ponownie.",
   "error.invalidSubtitleFormat": "Plik „{name}” nie jest prawidłowym plikiem SRT, VTT ani ASS.",
+  "error.modifiedHistoryBackup": "Ta kopia zapasowa nie zgadza się ze swoim podpisem. Mogła zostać zmodyfikowana lub brakować w niej rekordów. Zaimportowano wszystko, co dało się odczytać.",
   "error.networkError": "Nie można połączyć się z usługą. Sprawdź połączenie i spróbuj ponownie.",
   "error.newerHistoryRecords": "Część rekordów pochodzi z nowszej wersji i została pominięta. Zaktualizuj aplikację i zaimportuj ponownie.",
   "error.noDialogueLines": "W pliku „{name}” nie ma linijek do przetłumaczenia.",

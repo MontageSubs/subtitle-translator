@@ -117,6 +117,7 @@
   "error.invalidHistoryBackup": "Dit is geen geldige back-up van de geschiedenis of er staan geen bruikbare items in.",
   "error.invalidRequest": "Er ging iets mis met deze aanvraag. Probeer het opnieuw.",
   "error.invalidSubtitleFormat": "“{name}” is geen geldig SRT-, VTT- of ASS-bestand.",
+  "error.modifiedHistoryBackup": "Deze back-up komt niet overeen met zijn handtekening. Hij is mogelijk gewijzigd, of er ontbreken items. Alles wat leesbaar was, is geïmporteerd.",
   "error.networkError": "De dienst is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
   "error.newerHistoryRecords": "Sommige items komen uit een nieuwere versie en zijn overgeslagen. Werk de app bij en importeer opnieuw.",
   "error.noDialogueLines": "“{name}” bevat geen regels om te vertalen.",

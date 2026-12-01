@@ -116,6 +116,7 @@
   "error.invalidHistoryBackup": "Đây không phải bản sao lưu lịch sử hợp lệ, hoặc không có bản ghi nào dùng được.",
   "error.invalidRequest": "Yêu cầu này gặp sự cố. Vui lòng thử lại.",
   "error.invalidSubtitleFormat": "“{name}” không phải tệp SRT, VTT hoặc ASS hợp lệ.",
+  "error.modifiedHistoryBackup": "Bản sao lưu này không khớp với chữ ký của nó. Có thể nó đã bị chỉnh sửa hoặc thiếu bản ghi. Mọi nội dung đọc được đều đã được nhập.",
   "error.networkError": "Không kết nối được tới dịch vụ. Hãy kiểm tra mạng rồi thử lại.",
   "error.newerHistoryRecords": "Một số bản ghi đến từ phiên bản mới hơn nên đã bị bỏ qua. Hãy cập nhật ứng dụng rồi nhập lại.",
   "error.noDialogueLines": "“{name}” không có dòng phụ đề nào để dịch.",

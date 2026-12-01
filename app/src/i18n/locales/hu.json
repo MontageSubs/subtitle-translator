@@ -117,6 +117,7 @@
   "error.invalidHistoryBackup": "Ez az előzménymentés érvénytelen, vagy nem tartalmaz használható bejegyzést.",
   "error.invalidRequest": "Hiba történt a kérés feldolgozásakor. Próbáld újra.",
   "error.invalidSubtitleFormat": "{name}: nem érvényes SRT, VTT vagy ASS fájl.",
+  "error.modifiedHistoryBackup": "Ez a mentés nem egyezik az aláírásával. Lehet, hogy módosították, vagy hiányoznak belőle bejegyzések. Minden olvasható bejegyzés importálva lett.",
   "error.networkError": "A szolgáltatás nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra.",
   "error.newerHistoryRecords": "Egyes bejegyzések újabb verzióból származnak, ezért kimaradtak. Frissítsd az alkalmazást, és importáld újra.",
   "error.noDialogueLines": "{name}: nincsenek benne lefordítható feliratsorok.",

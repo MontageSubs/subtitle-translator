@@ -117,6 +117,7 @@
   "error.invalidHistoryBackup": "Bu geçerli bir geçmiş yedeği değil ya da kullanılabilir kayıt içermiyor.",
   "error.invalidRequest": "Bu istekte bir sorun oluştu. Lütfen yeniden deneyin.",
   "error.invalidSubtitleFormat": "“{name}” geçerli bir SRT, VTT veya ASS dosyası değil.",
+  "error.modifiedHistoryBackup": "Bu yedek imzasıyla eşleşmiyor. Değiştirilmiş olabilir ya da bazı kayıtlar eksik olabilir. Okunabilen her şey içe aktarıldı.",
   "error.networkError": "Hizmete ulaşılamıyor. Bağlantınızı kontrol edip yeniden deneyin.",
   "error.newerHistoryRecords": "Bazı kayıtlar daha yeni bir sürümden geldiği için atlandı. Uygulamayı güncelleyip yeniden içe aktarın.",
   "error.noDialogueLines": "“{name}” içinde çevrilecek altyazı satırı yok.",

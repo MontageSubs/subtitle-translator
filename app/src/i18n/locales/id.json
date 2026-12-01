@@ -116,6 +116,7 @@
   "error.invalidHistoryBackup": "Ini bukan cadangan riwayat yang valid, atau tidak berisi catatan yang bisa dipakai.",
   "error.invalidRequest": "Ada yang salah dengan permintaan ini. Silakan coba lagi.",
   "error.invalidSubtitleFormat": "“{name}” bukan file SRT, VTT, atau ASS yang valid.",
+  "error.modifiedHistoryBackup": "Cadangan ini tidak cocok dengan tanda tangannya. Mungkin sudah diubah atau ada catatan yang hilang. Semua yang bisa dibaca sudah diimpor.",
   "error.networkError": "Layanan tidak bisa dijangkau. Periksa koneksi, lalu coba lagi.",
   "error.newerHistoryRecords": "Sebagian catatan berasal dari versi yang lebih baru dan dilewati. Perbarui aplikasi, lalu impor lagi.",
   "error.noDialogueLines": "“{name}” tidak punya baris subtitle yang bisa diterjemahkan.",

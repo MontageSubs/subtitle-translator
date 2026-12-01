@@ -118,6 +118,7 @@
   "error.invalidHistoryBackup": "Questo non è un backup della cronologia valido, oppure non contiene record utilizzabili.",
   "error.invalidRequest": "Qualcosa è andato storto con questa richiesta. Riprova.",
   "error.invalidSubtitleFormat": "Il file «{name}» non è un file SRT, VTT o ASS valido.",
+  "error.modifiedHistoryBackup": "Questo backup non corrisponde alla sua firma. Potrebbe essere stato modificato o mancare di alcuni record. È stato importato tutto ciò che era leggibile.",
   "error.networkError": "Impossibile raggiungere il servizio. Controlla la connessione e riprova.",
   "error.newerHistoryRecords": "Alcuni record provengono da una versione più recente e sono stati saltati. Aggiorna l’app e importa di nuovo.",
   "error.noDialogueLines": "Il file «{name}» non ha righe da tradurre.",

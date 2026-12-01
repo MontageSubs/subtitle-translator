@@ -118,6 +118,7 @@
   "error.invalidHistoryBackup": "Ce fichier n’est pas une sauvegarde d’historique valide, ou il ne contient aucune entrée exploitable.",
   "error.invalidRequest": "Un problème est survenu avec cette requête. Veuillez réessayer.",
   "error.invalidSubtitleFormat": "« {name} » n’est pas un fichier SRT, VTT ou ASS valide.",
+  "error.modifiedHistoryBackup": "Cette sauvegarde ne correspond pas à sa signature. Elle a peut-être été modifiée, ou il lui manque des entrées. Tout ce qui était lisible a été importé.",
   "error.networkError": "Impossible de joindre le service. Vérifiez votre connexion et réessayez.",
   "error.newerHistoryRecords": "Certaines entrées proviennent d’une version plus récente et ont été ignorées. Mettez l’application à jour, puis importez à nouveau.",
   "error.noDialogueLines": "« {name} » ne contient aucune ligne de sous-titres à traduire.",
