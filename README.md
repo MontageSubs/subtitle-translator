@@ -18,7 +18,7 @@
 [![Translations in the last 24 hours](https://status.sub.qzz.io/badges/translations/24h.svg)](https://github.com/MontageSubs/subtitle-translator)
 
 [![App version](https://status.sub.qzz.io/badges/version/app.svg)](https://github.com/MontageSubs/subtitle-translator)
-[![App beta version](https://status.sub.qzz.io/badges/version/app-beta.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![App beta version](https://status.sub.qzz.io/badges/version/app-beta.svg)](https://github.com/MontageSubs/subtitle-translator/tree/beta)
 [![Translation API version](https://status.sub.qzz.io/badges/version/api.svg)](https://github.com/MontageSubs/subtitle-translator)
 
 </div><br/>

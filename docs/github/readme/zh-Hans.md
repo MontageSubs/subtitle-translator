@@ -14,7 +14,7 @@
 | :---: | :---: | :---: |
 
 [![服务状态](https://status.sub.qzz.io/badges/status/service.svg)](https://github.com/MontageSubs/subtitle-translator)
-[![累计翻译次数](https://status.sub.qzz.io/badges/translations/total.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![累计翻译次数](https://status.sub.qzz.io/badges/translations/total.svg)](https://github.com/MontageSubs/subtitle-translator/tree/beta)
 [![近 24 小时翻译次数](https://status.sub.qzz.io/badges/translations/24h.svg)](https://github.com/MontageSubs/subtitle-translator)
 
 [![应用版本](https://status.sub.qzz.io/badges/version/app.svg)](https://github.com/MontageSubs/subtitle-translator)
