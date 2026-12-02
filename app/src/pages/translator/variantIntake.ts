@@ -22,6 +22,7 @@ export interface IntakeContext {
   markUnsettled(fileId: string): void;
   chooseVariants(groups: VariantGroup[]): Promise<VariantChoiceResult | null>;
   reportSkippedTracks(name: string): void;
+  scanSettled(): void;
 }
 
 export interface IntakeResult {
@@ -160,6 +161,7 @@ export async function resolveVariantSources(stream: IntakeStream, context: Intak
     await items.return();
   }
   await context.flushAdded();
+  context.scanSettled();
 
   const undecided = [...queuedFileOf].filter(([group, fileId]) => needsChoice(group) && context.isQueued(fileId)).map(([group]) => group);
   const discarded: VariantGroup[] = [];

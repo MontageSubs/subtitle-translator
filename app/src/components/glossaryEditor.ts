@@ -227,6 +227,7 @@ export function mountGlossaryEditor(container: HTMLElement, initialEntries: Glos
       start: focused.selectionStart,
       end: focused.selectionEnd,
     };
+    const scrollTop = container.querySelector<HTMLElement>(".glossary__rows")?.scrollTop ?? 0;
     const body = renderGlossaryBody(entries, bulkMode, new Set(awaitingEntries()), footerSlot);
     const toolbar = container.querySelector<HTMLElement>(".glossary__toolbar");
     const currentBody = container.querySelector(".glossary__body");
@@ -242,9 +243,11 @@ export function mountGlossaryEditor(container: HTMLElement, initialEntries: Glos
     mountRemoveButtons();
     mountBulkClearButtons();
     footerSlot?.mounted();
+    const rows = container.querySelector<HTMLElement>(".glossary__rows");
+    if (rows) rows.scrollTop = scrollTop;
     if (!restore) return;
     const field = container.querySelector<HTMLInputElement>(`.glossary__row[data-index="${entries.indexOf(restore.entry)}"] ${restore.selector}`);
-    field?.focus();
+    field?.focus({ preventScroll: true });
     field?.setSelectionRange(restore.start, restore.end);
   }
 

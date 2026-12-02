@@ -140,7 +140,7 @@ export function mountFileQueue(ctx: WorkspaceContext): FileQueueHandle {
   let choicesApplied = false;
   let addedAwaitingFlow = false;
 
-  const intakeContext: IntakeContext = {
+  const intakeContext: Omit<IntakeContext, "scanSettled"> = {
     scanRows: mountScanRows(scanHost, signal),
     lifecycle: signal,
     languagePreference: variantLanguagePreference,
@@ -266,7 +266,7 @@ export function mountFileQueue(ctx: WorkspaceContext): FileQueueHandle {
     if (clearedSnapshot) clearedSnapshot.files = swap(clearedSnapshot.files);
   }
 
-  async function ingest(stream: IntakeStream): Promise<void> {
+  async function ingest(stream: IntakeStream, releaseBusy: () => void): Promise<void> {
     duplicateNotices = [];
     limitReached = false;
     choicesApplied = false;
@@ -275,7 +275,7 @@ export function mountFileQueue(ctx: WorkspaceContext): FileQueueHandle {
     ctx.task.updateHeader();
     let resolved: IntakeResult;
     try {
-      resolved = await resolveVariantSources(stream, intakeContext);
+      resolved = await resolveVariantSources(stream, { ...intakeContext, scanSettled: releaseBusy });
     } finally {
       unsettledFileIds.clear();
       state.intakeActive = false;
@@ -298,13 +298,17 @@ export function mountFileQueue(ctx: WorkspaceContext): FileQueueHandle {
   function enqueueIngest(stream: IntakeStream): void {
     activeIntakes += 1;
     dropzone.dataset.intake = "busy";
-    pendingIntake = pendingIntake.then(() => ingest(stream)).catch((error: unknown) => {
-      console.error("[subtitle-translator] Adding files failed", error);
-      showToast({ key: "import-failed", message: t("error.importFailed"), priority: TOAST_PRIORITY.warning, durationMs: 6000 });
-    }).finally(() => {
+    let released = false;
+    const releaseBusy = (): void => {
+      if (released) return;
+      released = true;
       activeIntakes -= 1;
       if (activeIntakes === 0) delete dropzone.dataset.intake;
-    });
+    };
+    pendingIntake = pendingIntake.then(() => ingest(stream, releaseBusy)).catch((error: unknown) => {
+      console.error("[subtitle-translator] Adding files failed", error);
+      showToast({ key: "import-failed", message: t("error.importFailed"), priority: TOAST_PRIORITY.warning, durationMs: 6000 });
+    }).finally(releaseBusy);
   }
 
   async function repickLanguages(fileIds: readonly string[]): Promise<void> {
