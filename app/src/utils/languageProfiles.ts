@@ -60,7 +60,7 @@ const LINGUISTIC_AFFINITIES: Record<string, readonly string[]> = {
   ca: ["ca", "es", "fr", "oc", "it", "pt", "gl"],
   gl: ["gl", "es", "pt", "ca", "fr"],
   eu: ["eu", "es", "fr", "ca"],
-  fr: ["fr", "fr-CA", "ar", "ht", "wo", "ln", "bm", "nl", "br"],
+  fr: ["fr", "fr-FR", "fr-CA", "ar", "ht", "wo", "ln", "bm", "nl", "br"],
   it: ["it", "scn", "lmo", "lij", "ro", "sq", "ar", "uk"],
   pt: ["pt", "pt-BR", "pt-PT", "es", "fr", "it"],
   "pt-br": ["pt-BR", "es", "ja", "it", "de"],
