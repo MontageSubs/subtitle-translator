@@ -48,7 +48,7 @@ const LINGUISTIC_AFFINITIES: Record<string, readonly string[]> = {
   pag: ["pag", "fil", "ilo", "ceb", "pam", "hil", "bik"],
   id: ["id", "jv", "su", "ms", "ko", "ja", "ar"],
   ms: ["ms", "en", "zh-Hans", "id", "ta", "ar", "ms-Arab", "jv", "min"],
-  th: ["th", "zh-Hans", "ko", "ja", "zh-Hant", "lo", "my"],
+  th: ["th", "en", "lo", "zh-Hans", "ja", "ko", "zh-Hant", "my"],
   vi: ["vi", "zh-Hans", "ko", "ja", "fr", "ru", "de"],
   my: ["my", "th", "zh-Hans", "shn"],
   km: ["km", "th", "vi", "fr"],
