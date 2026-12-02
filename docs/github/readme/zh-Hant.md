@@ -14,11 +14,11 @@
 | :---: | :---: | :---: |
 
 [![服務狀態](https://status.sub.qzz.io/badges/status/service.svg)](https://github.com/MontageSubs/subtitle-translator)
-[![累計翻譯次數](https://status.sub.qzz.io/badges/translations/total.svg)](https://github.com/MontageSubs/subtitle-translator/tree/beta)
+[![累計翻譯次數](https://status.sub.qzz.io/badges/translations/total.svg)](https://github.com/MontageSubs/subtitle-translator)
 [![近 24 小時翻譯次數](https://status.sub.qzz.io/badges/translations/24h.svg)](https://github.com/MontageSubs/subtitle-translator)
 
 [![應用程式版本](https://status.sub.qzz.io/badges/version/app.svg)](https://github.com/MontageSubs/subtitle-translator)
-[![應用程式 Beta 版本](https://status.sub.qzz.io/badges/version/app-beta.svg)](https://github.com/MontageSubs/subtitle-translator)
+[![應用程式 Beta 版本](https://status.sub.qzz.io/badges/version/app-beta.svg)](https://github.com/MontageSubs/subtitle-translator/tree/beta)
 [![翻譯 API 版本](https://status.sub.qzz.io/badges/version/api.svg)](https://github.com/MontageSubs/subtitle-translator)
 
 </div><br/>
