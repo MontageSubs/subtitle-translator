@@ -5,6 +5,7 @@ import { LanguageModule, OrthographyRule, Script } from "../shared/types";
 import { ARABIC_SCRIPT_NO_LINE_START, defineArabicScriptLanguage } from "./arabic";
 import { defineCyrillicLanguage } from "./cyrillic";
 import { defineLatinLanguage } from "./latin";
+import { defineThaiLanguage } from "./thai";
 
 type GenericScript = Exclude<Script, "cjk">;
 
@@ -29,6 +30,7 @@ export function defineListedLanguage(code: string, script: Script | undefined): 
   if (script === "latin") return defineLatinLanguage(code, UNIVERSAL_ORTHOGRAPHY);
   if (script === "cyrillic") return defineCyrillicLanguage(code, UNIVERSAL_ORTHOGRAPHY);
   if (script === "arabic") return defineArabicScriptLanguage(code, ARABIC_SCRIPT_ORTHOGRAPHY);
+  if (script === "thai") return defineThaiLanguage(code);
   return script && script !== "cjk" ? defineGenericLanguage(script, code) : undefined;
 }
 
