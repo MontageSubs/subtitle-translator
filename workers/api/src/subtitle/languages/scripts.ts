@@ -11,6 +11,7 @@ const SCRIPT_CHAR_RANGES: Record<Script, string> = {
   greek: "\u0370-\u03ff\u1f00-\u1fff",
   cjk: "\u3400-\u4dbf\u4e00-\u9fff\u3040-\u30ff\u31f0-\u31ff\u1100-\u11ff\u3130-\u318f\uac00-\ud7af",
   thai: "\u0e00-\u0e7f",
+  myanmar: "\u1000-\u109f\ua9e0-\ua9ff\uaa60-\uaa7f",
 };
 
 const LEAK_PATTERNS = Object.fromEntries(

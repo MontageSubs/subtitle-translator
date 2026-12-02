@@ -22,6 +22,7 @@ const PROFILES: Readonly<Record<string, ReadingProfile>> = {
   te: { cps: 22, maxCharsPerLine: 42, metric: "plain" },
   ru: { cps: 17, maxCharsPerLine: 39, metric: "plain" },
   th: { cps: 17, maxCharsPerLine: 35, metric: "base" },
+  my: { cps: 17, maxCharsPerLine: 35, metric: "base" },
 };
 
 const DEFAULT_PROFILE: ReadingProfile = { cps: 17, maxCharsPerLine: 42, metric: "plain" };

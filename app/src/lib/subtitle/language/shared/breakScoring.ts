@@ -6,9 +6,9 @@ export interface BreakScoringOptions {
 }
 
 const CLOSERS = `['"”’»›」』）\\)\\}\\]】]*`;
-const TERMINAL_PUNCT_PATTERN = new RegExp(`(?:\\.{2,}|[.…‥。۔।॥?!？！؟‽])${CLOSERS}$`, "u");
+const TERMINAL_PUNCT_PATTERN = new RegExp(`(?:\\.{2,}|[.…‥。۔।॥။?!？！؟‽])${CLOSERS}$`, "u");
 const CLAUSE_PUNCT_PATTERN = new RegExp(`[:;：；؛—–]${CLOSERS}$`, "u");
-const MINOR_PUNCT_PATTERN = new RegExp(`[,，、،]${CLOSERS}$`, "u");
+const MINOR_PUNCT_PATTERN = new RegExp(`[,，、،၊]${CLOSERS}$`, "u");
 const ABBREVIATION_PATTERN = new RegExp(
   `(?:^|\\s)(?:[A-Za-z]{1,3}\\.|[A-Z][a-z]{1,4}\\.|etc\\.|vs\\.|e\\.g\\.|i\\.e\\.|approx\\.|dept\\.|fig\\.|gen\\.|gov\\.|inc\\.|jr\\.|sr\\.|ltd\\.|st\\.|vol\\.)${CLOSERS}$`,
   "i"

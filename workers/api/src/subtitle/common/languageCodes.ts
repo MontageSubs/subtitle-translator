@@ -1,4 +1,4 @@
-export type Script = "latin" | "cjk" | "cyrillic" | "arabic" | "devanagari" | "hebrew" | "greek" | "thai";
+export type Script = "latin" | "cjk" | "cyrillic" | "arabic" | "devanagari" | "hebrew" | "greek" | "thai" | "myanmar";
 
 export const SCRIPT_LANGUAGES: Record<Script, readonly string[]> = {
   latin: [
@@ -12,6 +12,7 @@ export const SCRIPT_LANGUAGES: Record<Script, readonly string[]> = {
   hebrew: ["he"],
   greek: ["el"],
   thai: ["th"],
+  myanmar: ["my"],
 };
 
 const ALIASES: Record<string, string> = { cantonese: "yue", lzh: "zh-hant", iw: "he", in: "id", nb: "no", nn: "no", fil: "tl" };
@@ -49,7 +50,7 @@ export const baseLanguage = (code: string | null | undefined): string => {
 };
 
 const SCRIPT_BY_SUBTAG: ReadonlyMap<string, Script> = new Map([
-  ["latn", "latin"], ["cyrl", "cyrillic"], ["arab", "arabic"], ["deva", "devanagari"], ["hebr", "hebrew"], ["grek", "greek"], ["thai", "thai"],
+  ["latn", "latin"], ["cyrl", "cyrillic"], ["arab", "arabic"], ["deva", "devanagari"], ["hebr", "hebrew"], ["grek", "greek"], ["thai", "thai"], ["mymr", "myanmar"],
 ]);
 const scriptCache = new Map<string, Script | undefined>();
 

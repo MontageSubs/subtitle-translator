@@ -7,6 +7,7 @@ import { cyrillicFamily } from "./modules/cyrillic";
 import { arabicFamily } from "./modules/arabic";
 import { devanagariFamily } from "./modules/devanagari";
 import { thaiFamily } from "./modules/thai";
+import { burmeseFamily } from "./modules/burmese";
 import { hebrewFamily } from "./modules/hebrew";
 import { greekFamily } from "./modules/greek";
 import { baseLanguage, scriptOf } from "../common/languageCodes";
@@ -14,7 +15,7 @@ import type { LanguageFamily, LanguageModule, SourceRules, TargetRules } from ".
 
 const FAMILIES: readonly LanguageFamily[] = [
   latinFamily, classicalLatinFamily, chineseFamily, cantoneseFamily, japaneseFamily, koreanFamily,
-  cyrillicFamily, arabicFamily, devanagariFamily, thaiFamily, hebrewFamily, greekFamily,
+  cyrillicFamily, arabicFamily, devanagariFamily, thaiFamily, burmeseFamily, hebrewFamily, greekFamily,
 ];
 
 const MODULES = new Map<string, LanguageModule>(
