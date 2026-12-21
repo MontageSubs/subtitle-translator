@@ -44,7 +44,7 @@ function routeTo(ctx: ShellContext, locale: LocaleCode, page: PageId): string {
 
 function localeSwitchRoute(ctx: ShellContext, locale: LocaleCode): string {
   const available = ctx.availableLocales?.includes(locale) ?? true;
-  return pageRoutePath(ctx.basePath, locale, ctx.page, available ? ctx.rest : undefined);
+  return available ? pageRoutePath(ctx.basePath, locale, ctx.page, ctx.rest) : pageRoutePath(ctx.basePath, locale, "docs");
 }
 
 function docRoute(ctx: ShellContext, slug: string): string {

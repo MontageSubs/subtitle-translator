@@ -1,5 +1,6 @@
 import { relative, resolve as resolvePath, isAbsolute } from "node:path";
 import { pathWithinSite } from "../../src/config/site";
+import { documentFallbackChain } from "../../src/i18n/locales.config";
 import { HOME_PAGE_ID, joinPath, pageRoutePath } from "../../src/render/paths";
 import { PAGE_IDS, PageId } from "../../src/router/router.pages";
 import { downloadDocImage, importLocalDocImage } from "./gitMeta";
@@ -40,7 +41,7 @@ function resolveDocTarget(targetSlug: string, explicitLocale: string | undefined
   const info = context.slugInfo.get(targetSlug);
   if (!info) throw new Error(`Unresolvable document "${targetSlug}" referenced from ${describeSource(context)}`);
   const desiredLocale = explicitLocale || context.locale;
-  const targetLocale = info.locales.includes(desiredLocale) ? desiredLocale : context.defaultLocale;
+  const targetLocale = documentFallbackChain(desiredLocale, context.defaultLocale).find((candidate) => info.locales.includes(candidate)) ?? context.defaultLocale;
   if (!info.published.includes(targetLocale)) throw new Error(`Document "${targetSlug}" has no page in ${targetLocale}, referenced from ${describeSource(context)}`);
   return pageRoutePath(context.basePath, targetLocale, info.route, info.route === "docs" ? [targetSlug] : []);
 }

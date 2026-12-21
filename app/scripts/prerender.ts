@@ -80,8 +80,9 @@ function writePage(routeSegments: string[], html: string): void {
 
 function writeMarkdownPages({ ssr, assetsHtml }: Prerender, locale: LocaleCode): void {
   for (const page of MARKDOWN_PAGES) {
-    const content = ssr.staticPages[page].find((candidate) => candidate.locale === locale)
-      ?? ssr.staticPages[page].find((candidate) => candidate.locale === DEFAULT_LOCALE);
+    const variants = ssr.staticPages[page];
+    const content = variants.find((candidate) => candidate.locale === locale);
+    if (!content) continue;
     const body = ssr.renderStaticPageBody(locale, content, `page.${page}.placeholder` as const, BASE_PATH);
     const { title, description, keywords } = ssr.pageMetadata(locale, page);
     const meta = {
@@ -89,12 +90,13 @@ function writeMarkdownPages({ ssr, assetsHtml }: Prerender, locale: LocaleCode):
       description,
       keywords,
       routeSegments: [page],
-      restrictions: content?.restrictions,
-      translatedLocales: ssr.translatedLocales(ssr.staticPages[page], LOCALES),
-      article: { publishedTime: content?.createdAt, modifiedTime: content?.updatedAt },
-      jsonLd: content ? ssr.buildDocStructuredData(SITE_URL, `${SITE_URL}/${content.sourceLocale}/${page}/`, { ...content, route: page, keywords }) : undefined,
+      restrictions: content.restrictions,
+      translatedLocales: ssr.translatedLocales(variants, LOCALES),
+      article: { publishedTime: content.createdAt, modifiedTime: content.updatedAt },
+      jsonLd: ssr.buildDocStructuredData(SITE_URL, `${SITE_URL}/${content.sourceLocale}/${page}/`, { ...content, route: page, keywords }),
     };
-    writePage([locale, page], ssr.renderDocument({ locale, page, basePath: BASE_PATH }, meta, body, assetsHtml, SITE_URL));
+    const context = { locale, page, basePath: BASE_PATH, availableLocales: variants.map((variant) => variant.locale) };
+    writePage([locale, page], ssr.renderDocument(context, meta, body, assetsHtml, SITE_URL));
   }
 }
 
@@ -169,8 +171,10 @@ function writeGatewayPages(prerender: Prerender): void {
   const gateway: GatewayWriter = (subPath, canonicalSubPath = subPath, restrictions = [], locales = LOCALES, defaultLocale = DEFAULT_LOCALE) =>
     renderLanguageGatewayPage({ basePath: BASE_PATH, siteUrl: SITE_URL, subPath, canonicalSubPath, brand, shortName: ssr.metadata(DEFAULT_LOCALE, "app.shortName") ?? brand, locales, defaultLocale, storageKey: storageKeyOf(CHANNEL, "locale"), indexable: CHANNEL.indexable, restrictions, localeNames });
   for (const segment of GATEWAY_SEGMENTS) {
-    const restrictions = ssr.staticPages[segment]?.find((page) => page.locale === DEFAULT_LOCALE)?.restrictions ?? ssr.PAGE_CRAWL_RESTRICTIONS[segment];
-    writePage([segment], gateway(`${segment}/`, `${segment}/`, restrictions));
+    const variants = ssr.staticPages[segment];
+    const { published, primary } = variants ? publishedLocalesOf(variants) : { published: LOCALES, primary: DEFAULT_LOCALE };
+    const restrictions = variants?.find((page) => page.locale === primary)?.restrictions ?? ssr.PAGE_CRAWL_RESTRICTIONS[segment];
+    writePage([segment], gateway(`${segment}/`, `${segment}/`, restrictions, published, primary));
   }
   writePage(["docs"], gateway("docs/"));
   for (const slug of new Set(ssr.docPages.map((page) => page.slug))) {

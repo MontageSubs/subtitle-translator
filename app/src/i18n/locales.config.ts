@@ -12,6 +12,14 @@ const GISCUS_LANGUAGES: Readonly<Record<string, string>> = {
   fa: "fa", fr: "fr", he: "he", hr: "hbs", hu: "hu", id: "id", it: "it", ja: "ja", km: "kh", ko: "ko", nl: "nl", pl: "pl", pt: "pt",
   ro: "ro", ru: "ru", sr: "hbs", th: "th", tr: "tr", uk: "uk", uz: "uz", vi: "vi",
 };
+const DOCUMENT_FALLBACKS: Readonly<Record<LocaleCode, readonly LocaleCode[]>> = {
+  "pt-PT": ["pt-BR"],
+  "pt-BR": ["pt-PT"],
+  "zh-Hans": ["zh-Hant"],
+  "zh-Hant": ["zh-Hans"],
+  id: ["ms"],
+  ms: ["id"],
+};
 const GISCUS_TRADITIONAL_CHINESE_REGIONS: Readonly<Record<string, string>> = { HK: "zh-HK", MO: "zh-HK" };
 
 export const primaryLanguage = (locale: LocaleCode): string => parseLanguageTag(locale).language;
@@ -22,6 +30,10 @@ export function isWellFormedLocale(code: string): boolean {
   } catch {
     return false;
   }
+}
+
+export function documentFallbackChain(locale: LocaleCode, defaultLocale: LocaleCode = DEFAULT_LOCALE): LocaleCode[] {
+  return [...new Set([locale, ...(DOCUMENT_FALLBACKS[locale] ?? []), defaultLocale])];
 }
 
 export function orderLocales(codes: Iterable<string>): LocaleCode[] {

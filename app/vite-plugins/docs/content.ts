@@ -7,6 +7,7 @@ import { repoFileUrl, SiteConfig } from "../../src/config/site";
 import { escapeHtml } from "../../src/utils/escapeHtml";
 import type { Announcement, BannerConfig, BannerTone, DocPage, DocRedirect, DocsContent, StaticPage } from "../../src/types/docs";
 import { ANNOUNCEMENT_SLUG } from "../../src/config/announcement";
+import { documentFallbackChain } from "../../src/i18n/locales.config";
 import { assertVersionRange } from "../../src/utils/versionRange";
 import { readLocaleText } from "../i18n/locales";
 import { resolveDocGitMeta } from "./gitMeta";
@@ -151,7 +152,7 @@ async function buildManifestPages(options: DocsBuildOptions, manifest: ManifestE
     const anchorsOfLocale = new Map(await Promise.all(authored.map(async (locale) => [locale, sharedAnchors ?? (await readHeadingAnchors(markdownOf.get(locale) as string))] as const)));
     anchorsBySlug.set(entry.slug, [...new Set([...anchorsOfLocale.values()].flatMap((anchors) => anchors.all))]);
     const pages = await Promise.all(publishedLocales(options, authored).map(async (locale) => {
-      const sourceLocale = authored.includes(locale) ? locale : defaultLocale;
+      const sourceLocale = documentFallbackChain(locale, defaultLocale).find((candidate) => authored.includes(candidate)) as string;
       const filePath = resolve(docsRoot, entry.slug, `${sourceLocale}.md`);
       const context: LinkContext = { fromSlug: entry.slug, locale, locales, defaultLocale, basePath, assetCacheDir, docsRoot, siteUrl: site.siteUrl, slugInfo };
       const markdown = markdownOf.get(sourceLocale) as string;
