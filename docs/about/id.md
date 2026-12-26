@@ -6,7 +6,7 @@ Penerjemah Subtitle Montage adalah penerjemah subtitle sumber terbuka yang grati
 
 MontageSubs adalah komunitas nirlaba para pencinta film dan serial, pembuat subtitle, dan pengembang. Kami peduli pada detail subtitle: kualitas terjemahan, ketepatan waktu, dan typesetting yang profesional.
 
-Tim inti kami membuat fansub sepenuhnya secara manual. Pekerjaan ini teliti dan lambat, satu judul bisa memakan waktu berminggu-minggu. Akibatnya, banyak film dan serial tidak pernah mendapat fansub, sehingga penonton harus menunggu atau terpaksa memakai terjemahan mesin berkualitas rendah.
+Komunitas kami juga punya grup fansub sendiri, MontageSubs, yang mengerjakan subtitle sepenuhnya secara manual. Pekerjaan ini teliti dan lambat, satu judul bisa memakan waktu berminggu-minggu. Akibatnya, banyak film dan serial tidak pernah mendapat fansub, sehingga penonton harus menunggu atau terpaksa memakai terjemahan mesin berkualitas rendah.
 
 ## Mengapa Kami Membuat Penerjemah Subtitle
 
@@ -56,7 +56,7 @@ Satu hal perlu ditegaskan: alat ini tidak bisa menggantikan keahlian penerjemah 
 
 ## Ikut Terlibat
 
-MontageSubs adalah proyek komunitas, dan semua bentuk kontribusi disambut: kode, laporan bug, ide, terjemahan antarmuka, kerja komunitas, kuota API, atau sekadar memperkenalkan alat ini ke orang lain.
+Penerjemah Subtitle Montage adalah proyek komunitas, dan semua bentuk kontribusi disambut: kode, laporan bug, ide, terjemahan antarmuka, kerja komunitas, kuota API, atau sekadar memperkenalkan alat ini ke orang lain.
 
 - **Kode sumber:** [Repositori GitHub](https://github.com/MontageSubs/subtitle-translator)
 - **Komunitas:** [Gabung dengan Komunitas](../community/id.md)

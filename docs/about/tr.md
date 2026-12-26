@@ -6,7 +6,7 @@ Montage Altyazı Çevirici, MontageSubs topluluğu tarafından geliştirilen ve 
 
 MontageSubs; sinema ve dizi tutkunlarından, altyazı yapımcılarından ve geliştiricilerden oluşan kâr amacı gütmeyen bir topluluktur. Altyazının ayrıntılarına önem veririz: çeviri kalitesi, doğru zamanlama ve profesyonel dizgi.
 
-Çekirdek ekibimiz fansub'ı tamamen elle yapar. Bu iş titiz ve yavaştır; tek bir yapım haftalar sürebilir. Sonuç olarak birçok film ve dizi hiçbir zaman fansub alamaz; izleyiciler ya beklemek ya da düşük kaliteli makine çevirisine razı olmak zorunda kalır.
+Topluluğumuzun MontageSubs adlı kendi fansub grubu da var; bu grup altyazıları tamamen elle hazırlar. Bu iş titiz ve yavaştır; tek bir yapım haftalar sürebilir. Sonuç olarak birçok film ve dizi hiçbir zaman fansub alamaz; izleyiciler ya beklemek ya da düşük kaliteli makine çevirisine razı olmak zorunda kalır.
 
 ## Altyazı Çeviriciyi Neden Yaptık
 
@@ -56,7 +56,7 @@ Proje gönüllüler tarafından boş zamanlarında sürdürülür. Hizmeti karar
 
 ## Katılın
 
-MontageSubs bir topluluk projesidir ve her tür katkıya açıktır: kod, hata bildirimi, fikir, arayüz çevirisi, topluluk işleri, API kotası ya da sadece aracı başkalarına anlatmak.
+Montage Altyazı Çevirici bir topluluk projesidir ve her tür katkıya açıktır: kod, hata bildirimi, fikir, arayüz çevirisi, topluluk işleri, API kotası ya da sadece aracı başkalarına anlatmak.
 
 - **Kaynak kodu:** [GitHub deposu](https://github.com/MontageSubs/subtitle-translator)
 - **Topluluk:** [Topluluğa Katılın](../community/tr.md)

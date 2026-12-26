@@ -6,7 +6,7 @@ Tłumacz napisów Montage to darmowy tłumacz napisów open source, tworzony i u
 
 MontageSubs to non-profitowa społeczność miłośników filmów i seriali, twórców napisów i programistów. Zależy nam na szczegółach napisów: jakości tłumaczenia, dokładnym czasie i profesjonalnym typesettingu.
 
-Nasz główny zespół robi fansuby w całości ręcznie. To praca staranna i powolna, jeden tytuł może zająć tygodnie. W efekcie wiele filmów i seriali nigdy nie doczekuje się fansubu, a widzowie muszą czekać albo zadowolić się niskiej jakości tłumaczeniem maszynowym.
+Nasza społeczność ma też własną grupę fansubową, MontageSubs, która tworzy napisy w całości ręcznie. To praca staranna i powolna, jeden tytuł może zająć tygodnie. W efekcie wiele filmów i seriali nigdy nie doczekuje się fansubu, a widzowie muszą czekać albo zadowolić się niskiej jakości tłumaczeniem maszynowym.
 
 ## Dlaczego zbudowaliśmy tłumacza napisów
 
@@ -56,7 +56,7 @@ Trzeba też powiedzieć jasno: to narzędzie nie zastąpi umiejętności profesj
 
 ## Dołącz do nas
 
-MontageSubs to projekt społeczności i każda forma wkładu jest mile widziana: kod, zgłoszenia błędów, pomysły, tłumaczenie interfejsu, praca w społeczności, limity API albo po prostu opowiedzenie o narzędziu innym.
+Tłumacz napisów Montage to projekt społeczności i każda forma wkładu jest mile widziana: kod, zgłoszenia błędów, pomysły, tłumaczenie interfejsu, praca w społeczności, limity API albo po prostu opowiedzenie o narzędziu innym.
 
 - **Kod źródłowy:** [Repozytorium na GitHubie](https://github.com/MontageSubs/subtitle-translator)
 - **Społeczność:** [Dołącz do społeczności](../community/pl.md)

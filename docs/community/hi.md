@@ -4,8 +4,11 @@ Montage सबटाइटल ट्रांसलेटर खुले मे
 
 ## हम कहाँ मिलते हैं
 
+Montage सबटाइटल ट्रांसलेटर को MontageSubs कम्युनिटी ने बनाया है। इससे जुड़े हमारे ठिकाने ये रहे।
+
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
 - [Discord](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs) (Libera.Chat, `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

@@ -6,7 +6,7 @@ Traducătorul de subtitrări Montage este un instrument gratuit și open-source,
 
 MontageSubs este o comunitate non-profit de pasionați de filme și seriale, subtitrători și dezvoltatori. Ne pasă de detaliile care fac o subtitrare bună: calitatea traducerii, sincronizarea exactă și un typesetting îngrijit.
 
-Nucleul nostru face fansub-uri complet manual. E o muncă migăloasă și lentă, iar un singur titlu poate dura săptămâni. Din cauza asta, multe filme și seriale nu primesc niciodată subtitrare, iar spectatorii fie așteaptă, fie se mulțumesc cu o traducere automată șchioapă.
+Comunitatea noastră are și propria echipă de fansub, MontageSubs, care face subtitrările complet manual. E o muncă migăloasă și lentă, iar un singur titlu poate dura săptămâni. Din cauza asta, multe filme și seriale nu primesc niciodată subtitrare, iar spectatorii fie așteaptă, fie se mulțumesc cu o traducere automată șchioapă.
 
 ## De ce am făcut un traducător de subtitrări
 
@@ -56,7 +56,7 @@ Să fim sinceri și în privința asta: instrumentul nu poate înlocui meșteșu
 
 ## Alătură-te
 
-MontageSubs e un proiect de comunitate și orice fel de contribuție e binevenită: cod, rapoarte de erori, idei, traduceri ale interfeței, muncă în comunitate, credite API sau pur și simplu un cuvânt bun despre instrument.
+Traducătorul de subtitrări Montage e un proiect de comunitate și orice fel de contribuție e binevenită: cod, rapoarte de erori, idei, traduceri ale interfeței, muncă în comunitate, credite API sau pur și simplu un cuvânt bun despre instrument.
 
 - **Cod sursă:** [Repository-ul GitHub](https://github.com/MontageSubs/subtitle-translator)
 - **Comunitate:** [Intră în comunitatea noastră](../community/ro.md)

@@ -6,7 +6,7 @@ A Montage Feliratfordító egy ingyenes, nyílt forráskódú feliratfordító, 
 
 A MontageSubs egy nonprofit közösség, amelyet film- és sorozatrajongók, feliratkészítők és fejlesztők alkotnak. Fontosak nekünk a feliratozás apró részletei: a fordítás minősége, a pontos időzítés és a gondos tipográfia.
 
-A magcsapatunk teljesen kézzel készít fansubokat. Ez aprólékos és lassú munka, egyetlen címen akár heteket is el lehet tölteni. Emiatt rengeteg filmhez és sorozathoz soha nem készül felirat, a nézők pedig vagy várnak, vagy beérik egy gyenge gépi fordítással.
+Közösségünknek saját fansubcsapata is van, a MontageSubs, amely teljesen kézzel készíti a feliratait. Ez aprólékos és lassú munka, egyetlen címen akár heteket is el lehet tölteni. Emiatt rengeteg filmhez és sorozathoz soha nem készül felirat, a nézők pedig vagy várnak, vagy beérik egy gyenge gépi fordítással.
 
 ## Miért építettük a Feliratfordítót
 
@@ -56,7 +56,7 @@ Azt is őszintén ki kell mondani, hogy az eszköz nem helyettesíti egy hivatá
 
 ## Vegyél részt te is
 
-A MontageSubs közösségi projekt, és minden hozzájárulásnak örülünk: kódnak, hibajelentésnek, ötletnek, a felület fordításának, közösségi segítségnek, API-krediteknek, vagy akár annyinak is, hogy másoknak ajánlod az eszközt.
+A Montage Feliratfordító közösségi projekt, és minden hozzájárulásnak örülünk: kódnak, hibajelentésnek, ötletnek, a felület fordításának, közösségi segítségnek, API-krediteknek, vagy akár annyinak is, hogy másoknak ajánlod az eszközt.
 
 - **Forráskód:** [GitHub-tároló](https://github.com/MontageSubs/subtitle-translator)
 - **Közösség:** [Csatlakozz a közösségünkhöz](../community/hu.md)

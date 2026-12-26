@@ -4,8 +4,11 @@ Montage 字幕翻訳ツールは、字幕、翻訳、映画が好きな人たち
 
 ## 私たちの居場所
 
+Montage 字幕翻訳ツールは、MontageSubs コミュニティが開発したツールです。交流の場は以下のとおりです。
+
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
 - [Discord](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs)（Libera.Chat、`#MontageSubs`）
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

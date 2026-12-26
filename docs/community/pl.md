@@ -4,8 +4,11 @@ Tłumacz napisów Montage tworzą otwarcie ludzie, którzy kochają napisy, tłu
 
 ## Gdzie nas znaleźć
 
+Oto kanały Tłumacza napisów Montage – narzędzia stworzonego przez społeczność MontageSubs.
+
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
 - [Discord](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs) (Libera.Chat, `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

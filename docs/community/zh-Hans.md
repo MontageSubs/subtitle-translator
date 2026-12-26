@@ -4,8 +4,11 @@
 
 ## 在哪里找到我们
 
+蒙太奇字幕翻译器由蒙太奇字幕社区开发，相关交流渠道如下。
+
 - [Telegram](https://t.me/+8x4oY25znpQ0NTMx)
 - [Discord](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs)（Libera.Chat，`#MontageSubs`）
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

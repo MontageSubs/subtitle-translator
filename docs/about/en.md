@@ -6,7 +6,7 @@ Montage Subtitle Translator is a free, open-source subtitle translator developed
 
 MontageSubs is a non-profit community of film and TV enthusiasts, subtitlers and developers. We care about the details of subtitling: translation quality, accurate timing and professional typesetting.
 
-Our core group produces fansubs entirely by hand. This work is meticulous and slow, and a single title can take weeks to finish. As a result, many films and shows never receive a fansub, and viewers have to either wait or settle for low-quality machine translation.
+Our community also has its own fansub group, MontageSubs, which creates its subtitles entirely by hand. This work is meticulous and slow, and a single title can take weeks to finish. As a result, many films and shows never receive a fansub, and viewers have to either wait or settle for low-quality machine translation.
 
 ## Why We Built a Subtitle Translator
 
@@ -56,7 +56,7 @@ It is also important to be clear that the tool cannot replace the craft of a pro
 
 ## Get Involved
 
-MontageSubs is a community project, and every kind of contribution is welcome: code, bug reports, ideas, interface translations, community work, API credits, or simply sharing the tool with others.
+Montage Subtitle Translator is a community project, and every kind of contribution is welcome: code, bug reports, ideas, interface translations, community work, API credits, or simply sharing the tool with others.
 
 - **Source code:** [GitHub repository](https://github.com/MontageSubs/subtitle-translator)
 - **Community:** [Join the Community](../community/en.md)

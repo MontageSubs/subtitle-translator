@@ -4,8 +4,11 @@ Montage Subtitle Translator is built in the open by people who care about subtit
 
 ## Where to Find Us
 
+Below are the channels for Montage Subtitle Translator, a tool made by the MontageSubs community.
+
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
 - [Discord](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs) (Libera.Chat, `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

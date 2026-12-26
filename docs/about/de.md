@@ -6,7 +6,7 @@ Der Montage Untertitel-Übersetzer ist ein kostenloser Open-Source-Übersetzer f
 
 MontageSubs ist eine gemeinnützige Community aus Film- und Serienfans, Untertitlern und Entwicklern. Uns liegen die Details der Untertitelung am Herzen: die Qualität der Übersetzung, präzises Timing und professioneller Satz.
 
-Unsere Kerngruppe erstellt Fansub-Untertitel komplett von Hand. Das ist sorgfältige, langsame Arbeit: Ein einziger Titel kann Wochen dauern. Deshalb bekommen viele Filme und Serien nie Fan-Untertitel, und wer sie sehen will, muss warten oder sich mit einer schlechten maschinellen Übersetzung begnügen.
+Zu unserer Community gehört auch die Fansub-Gruppe MontageSubs, die ihre Untertitel komplett von Hand erstellt. Das ist sorgfältige, langsame Arbeit: Ein einziger Titel kann Wochen dauern. Deshalb bekommen viele Filme und Serien nie Fan-Untertitel, und wer sie sehen will, muss warten oder sich mit einer schlechten maschinellen Übersetzung begnügen.
 
 ## Warum wir einen Untertitel-Übersetzer gebaut haben
 
@@ -56,7 +56,7 @@ Außerdem möchten wir klar sagen: Das Tool ersetzt nicht das Handwerk eines pro
 
 ## Mach mit
 
-MontageSubs ist ein Community-Projekt, und jede Form von Hilfe ist willkommen: Code, Fehlermeldungen, Ideen, Übersetzungen der Oberfläche, Arbeit in der Community, API-Guthaben oder einfach, anderen von dem Tool zu erzählen.
+Der Montage Untertitel-Übersetzer ist ein Community-Projekt, und jede Form von Hilfe ist willkommen: Code, Fehlermeldungen, Ideen, Übersetzungen der Oberfläche, Arbeit in der Community, API-Guthaben oder einfach, anderen von dem Tool zu erzählen.
 
 - **Quellcode:** [GitHub-Repository](https://github.com/MontageSubs/subtitle-translator)
 - **Community:** [Komm in unsere Community](../community/de.md)

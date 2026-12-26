@@ -6,7 +6,7 @@ El Traductor de subtítulos Montage es un traductor de subtítulos gratuito y de
 
 MontageSubs es una comunidad sin ánimo de lucro de aficionados al cine y las series, subtituladores y desarrolladores. Nos importan los detalles del subtitulado: la calidad de la traducción, la sincronización exacta y una maquetación profesional.
 
-Nuestro grupo de base hace los subtítulos completamente a mano. Es un trabajo minucioso y lento: un solo título puede llevar semanas. Por eso, muchas películas y series se quedan sin subtítulos de fans, y quien quiere verlas tiene que esperar o conformarse con una traducción automática de baja calidad.
+Nuestra comunidad cuenta además con su propio grupo de fansub, MontageSubs, que subtitula completamente a mano. Es un trabajo minucioso y lento: un solo título puede llevar semanas. Por eso, muchas películas y series se quedan sin subtítulos de fans, y quien quiere verlas tiene que esperar o conformarse con una traducción automática de baja calidad.
 
 ## Por qué creamos un traductor de subtítulos
 
@@ -56,7 +56,7 @@ También queremos ser claros en que la herramienta no puede sustituir el oficio 
 
 ## Participa
 
-MontageSubs es un proyecto comunitario y toda forma de ayuda es bienvenida: código, informes de errores, ideas, traducciones de la interfaz, tareas de la comunidad, créditos de API o simplemente hablar de la herramienta a otras personas.
+El Traductor de subtítulos Montage es un proyecto comunitario y toda forma de ayuda es bienvenida: código, informes de errores, ideas, traducciones de la interfaz, tareas de la comunidad, créditos de API o simplemente hablar de la herramienta a otras personas.
 
 - **Código fuente:** [repositorio de GitHub](https://github.com/MontageSubs/subtitle-translator)
 - **Comunidad:** [Únete a la comunidad](../community/es.md)

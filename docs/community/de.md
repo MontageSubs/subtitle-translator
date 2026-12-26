@@ -4,8 +4,11 @@ Der Montage Untertitel-Übersetzer entsteht offen, gemeinsam mit Menschen, denen
 
 ## Wo du uns findest
 
+Hier findest du die Kanäle zum Montage Untertitel-Übersetzer, einem Tool der MontageSubs-Community.
+
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
 - [Discord](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs) (Libera.Chat, `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

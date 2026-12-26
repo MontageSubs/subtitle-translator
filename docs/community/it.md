@@ -4,8 +4,11 @@ Il Traduttore di sottotitoli Montage è fatto alla luce del sole da chi ama i so
 
 ## Dove trovarci
 
+Ecco i canali del Traduttore di sottotitoli Montage, uno strumento creato dalla community MontageSubs.
+
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
 - [Discord](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs) (Libera.Chat, `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

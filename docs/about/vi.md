@@ -6,7 +6,7 @@ Trình dịch phụ đề Montage là công cụ dịch phụ đề mã nguồn 
 
 MontageSubs là cộng đồng phi lợi nhuận của những người mê phim ảnh, người làm phụ đề và lập trình viên. Chúng tôi để tâm đến từng chi tiết của phụ đề: chất lượng bản dịch, thời gian khớp chuẩn xác và cách trình bày chuyên nghiệp.
 
-Nhóm nòng cốt làm fansub hoàn toàn bằng tay. Công việc này tỉ mỉ và chậm, một tác phẩm có khi mất cả tuần mới xong. Vì thế nhiều phim và series chưa bao giờ có fansub, người xem hoặc phải chờ, hoặc đành chịu bản dịch máy chất lượng thấp.
+Cộng đồng chúng tôi còn có một nhóm fansub riêng mang tên MontageSubs, chuyên làm phụ đề hoàn toàn thủ công. Công việc này tỉ mỉ và chậm, một tác phẩm có khi mất vài tuần mới xong. Vì thế nhiều phim và series chưa bao giờ có fansub, người xem hoặc phải chờ, hoặc đành chịu bản dịch máy chất lượng thấp.
 
 ## Vì sao chúng tôi làm trình dịch phụ đề
 
@@ -56,7 +56,7 @@ Cũng cần nói rõ: công cụ này không thể thay thế tay nghề của m
 
 ## Cùng tham gia
 
-MontageSubs là dự án của cộng đồng, và mọi hình thức đóng góp đều được chào đón: viết mã, báo lỗi, góp ý tưởng, dịch giao diện, phụ giúp cộng đồng, tặng hạn mức API, hay đơn giản là giới thiệu công cụ cho người khác.
+Trình dịch phụ đề Montage là dự án của cộng đồng, và mọi hình thức đóng góp đều được chào đón: viết mã, báo lỗi, góp ý tưởng, dịch giao diện, phụ giúp cộng đồng, tặng hạn mức API, hay đơn giản là giới thiệu công cụ cho người khác.
 
 - **Mã nguồn:** [Kho mã trên GitHub](https://github.com/MontageSubs/subtitle-translator)
 - **Cộng đồng:** [Tham gia cộng đồng](../community/vi.md)

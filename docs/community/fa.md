@@ -4,8 +4,11 @@
 
 ## کجا پیدایمان کنید
 
+مترجم زیرنویس Montage ساختهٔ جامعهٔ MontageSubs است و از این راه‌ها می‌توانید با ما در ارتباط باشید.
+
 - [تلگرام](https://t.me/+q3jiRo5uOGRkYmYx)
 - [دیسکورد](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs) (در Libera.Chat، کانال `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

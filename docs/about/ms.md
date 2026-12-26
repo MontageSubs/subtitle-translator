@@ -6,7 +6,7 @@ Penterjemah Sari Kata Montage ialah alat terjemahan sari kata yang percuma dan b
 
 MontageSubs ialah komuniti bukan untung yang dianggotai peminat filem dan drama, penyari kata serta pembangun. Kami cerewet tentang perkara kecil yang menjadikan sari kata sedap ditonton: mutu terjemahan, timing yang tepat dan typesetting yang kemas.
 
-Teras kumpulan kami menghasilkan fansub secara manual sepenuhnya. Kerjanya teliti dan memakan masa, satu tajuk sahaja boleh mengambil beberapa minggu. Sebab itu banyak filem dan siri tidak pernah mendapat fansub, dan penonton terpaksa sama ada menunggu atau menelan terjemahan mesin yang tunggang-langgang.
+Komuniti kami turut mempunyai kumpulan fansub sendiri, MontageSubs, yang menghasilkan sari kata secara manual sepenuhnya. Kerjanya teliti dan memakan masa, satu tajuk sahaja boleh mengambil beberapa minggu. Sebab itu banyak filem dan siri tidak pernah mendapat fansub, dan penonton terpaksa sama ada menunggu atau menelan terjemahan mesin yang tunggang-langgang.
 
 ## Kenapa Kami Bina Penterjemah Ini
 
@@ -56,7 +56,7 @@ Perlu juga kami berterus terang: alat ini tidak boleh menggantikan seni seorang 
 
 ## Jom Terlibat
 
-MontageSubs ialah projek komuniti, dan setiap bentuk sumbangan dialu-alukan: kod, laporan pepijat, idea, terjemahan antara muka, kerja komuniti, kredit API, atau sekadar berkongsi alat ini dengan orang lain.
+Penterjemah Sari Kata Montage ialah projek komuniti, dan setiap bentuk sumbangan dialu-alukan: kod, laporan pepijat, idea, terjemahan antara muka, kerja komuniti, kredit API, atau sekadar berkongsi alat ini dengan orang lain.
 
 - **Kod sumber:** [Repositori GitHub](https://github.com/MontageSubs/subtitle-translator)
 - **Komuniti:** [Sertai komuniti kami](../community/ms.md)

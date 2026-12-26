@@ -4,8 +4,11 @@ Montage 자막 번역기는 자막, 번역, 영화를 아끼는 사람들이 열
 
 ## 저희를 찾을 수 있는 곳
 
+Montage 자막 번역기는 MontageSubs 커뮤니티가 만든 도구입니다. 아래 채널에서 저희를 만나실 수 있습니다.
+
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
 - [Discord](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs) (Libera.Chat, `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)

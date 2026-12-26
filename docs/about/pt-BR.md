@@ -6,7 +6,7 @@ O Tradutor de legendas Montage é um tradutor de legendas gratuito e de código 
 
 A MontageSubs é uma comunidade sem fins lucrativos de apaixonados por cinema e séries, legendistas e desenvolvedores. A gente se importa com os detalhes da legendagem: a qualidade da tradução, a sincronia certinha e uma diagramação profissional.
 
-O nosso núcleo faz legendas de fã totalmente à mão. É um trabalho minucioso e demorado: um único título pode levar semanas. Por isso, muitos filmes e séries nunca chegam a ganhar uma legenda de fã, e quem quer assistir precisa esperar ou se contentar com uma tradução automática de baixa qualidade.
+Nossa comunidade também tem seu próprio grupo de fansub, o MontageSubs, que faz as legendas totalmente à mão. É um trabalho minucioso e demorado: um único título pode levar semanas. Por isso, muitos filmes e séries nunca chegam a ganhar uma legenda de fã, e quem quer assistir precisa esperar ou se contentar com uma tradução automática de baixa qualidade.
 
 ## Por que criamos um tradutor de legendas
 
@@ -56,7 +56,7 @@ Também é importante deixar claro que a ferramenta não substitui o ofício de 
 
 ## Participe
 
-A MontageSubs é um projeto comunitário, e toda forma de ajuda é bem-vinda: código, relatos de bugs, ideias, tradução da interface, trabalho na comunidade, créditos de API ou simplesmente indicar a ferramenta para outras pessoas.
+O Tradutor de legendas Montage é um projeto comunitário, e toda forma de ajuda é bem-vinda: código, relatos de bugs, ideias, tradução da interface, trabalho na comunidade, créditos de API ou simplesmente indicar a ferramenta para outras pessoas.
 
 - **Código-fonte:** [repositório no GitHub](https://github.com/MontageSubs/subtitle-translator)
 - **Comunidade:** [Entre na comunidade](../community/pt-BR.md)

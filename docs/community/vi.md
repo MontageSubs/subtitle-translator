@@ -4,8 +4,11 @@ Trình dịch phụ đề Montage được làm ra công khai bởi những ngư
 
 ## Tìm chúng mình ở đâu
 
+Dưới đây là các kênh của Trình dịch phụ đề Montage, công cụ do cộng đồng MontageSubs xây dựng.
+
 - [Telegram](https://t.me/+q3jiRo5uOGRkYmYx)
 - [Discord](https://discord.com/invite/sFxTzbP5gQ)
+- [Bluesky](https://bsky.app/profile/subtitletranslator.bsky.social)
 - [IRC](https://web.libera.chat/#MontageSubs) (Libera.Chat, `#MontageSubs`)
 - [GitHub Discussions](https://github.com/MontageSubs/subtitle-translator/discussions)
 - [GitHub Issues](https://github.com/MontageSubs/subtitle-translator/issues)
